@@ -1,4 +1,4 @@
-import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261202-day2';
+import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261202-checklist';
 import { categories, places } from './places.js?v=20261124-dining';
 
 const $ = (selector) => document.querySelector(selector);
@@ -224,6 +224,19 @@ try {
   // The source statuses remain available with storage disabled.
 }
 
+// Apply verified status changes once, preserving all other manual checks.
+try {
+  const migration = 'tokyo2026.checklist.verified-20261202';
+  if (!localStorage.getItem(migration)) {
+    saved.set('apa-reply', true);
+    saved.set('robata-dinner', false);
+    localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(saved)));
+    localStorage.setItem(migration, '1');
+  }
+} catch {
+  saved.set('apa-reply', true);
+  saved.set('robata-dinner', false);
+}
 const taskList = $('#tasks');
 taskList.innerHTML = tasks.map(([id, title, status, note, url]) => `
   <label class="task">
