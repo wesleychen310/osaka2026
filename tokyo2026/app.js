@@ -1,4 +1,4 @@
-import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261126-gpt-menu';
+import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261202-day2';
 import { categories, places } from './places.js?v=20261124-dining';
 
 const $ = (selector) => document.querySelector(selector);
