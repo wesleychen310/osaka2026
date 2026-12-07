@@ -109,10 +109,11 @@ export const days = [
   { date: '12/23', weekday: '三', title: '抵達六本木・櫸坂與中城夜景', stops: [
     confirmed('03:15', '蘆洲送機', '全鋒已確認航班 IT200；已預約，待派車。'),
     confirmed('06:10 → 10:35', '台灣虎航 IT200', '桃園 T1 → 成田 T2。時間均為當地時間。', flights[0].airport),
+    option('搭 13:10 直達車時', '成田 T2 午餐', '若搭 13:10 直達六本木的利木津，領完行李先在成田 T2 吃午餐，再到 16 號站牌候車。', '成田空港 第2ターミナル レストラン'),
+    { ...option('若改搭東京站巴士', '仙臺たんや 利久 グランスタ八重洲店', '若改搭 TYO-NRT 到東京站，就在八重洲用餐。牛舌可選 Gransta 八重洲的仙臺たんや 利久，位於 JR 閘門外，吃完再去六本木。', '仙臺たんや 利久 グランスタ八重洲店'), restaurant: true, official: 'https://www.gransta.jp/mall/gransta_yaesu/sendai_tanya_rikyu/' },
     option('13:10 → 15:00', '成田 T2 → Grand Hyatt Tokyo → 六本木 APA', arrivalRoute, hotelQuery),
-    { ...option('提早進市區的午餐備案', '蟹道樂 銀座八丁目店', '銀座ナイン 2 號館 2 樓。午間蟹御膳供應到 16:00，「紫翠」含蟹肉焗烤與蟹肉釜飯，每人 ¥4,180。', 'かに道楽 銀座八丁目店'), restaurant: true, official: 'https://douraku.co.jp/area/shop/menu/?category=3&shop_id=30' },
-    { ...option('提早進市區的午餐備案', '日比谷松本樓 日比谷本店', '往日比谷公園散步，在本店一樓吃洋食。牛肉咖哩 ¥1,350、洋蔥牛肉醬蛋包飯 ¥1,800，室內午餐現場候位。', '日比谷松本楼 日比谷本店 グリル＆ガーデンテラス'), restaurant: true, official: 'https://matsumotoro.co.jp/restaurant-1fgrill/grill-lunch/' },
     confirmed('15:00 起', hotel.name + ' 入住', 'Agoda 已付 NT$23,871.15，兩位成人、禁菸雙人房，六晚。', hotelQuery),
+    { ...option('入住後用餐候選', '仙台牛舌 青葉 六本木 Hills 店', '入住後若想吃牛舌，可選六本木 Hills North Tower B1 的仙台牛舌 青葉。', '仙台牛たん 青葉 六本木ヒルズ店'), restaurant: true, official: 'https://www.roppongihills.com/gourmet_shops/0545.html' },
     lightStop(0, '17:00 後', '視抵達後體力決定。飯店步行到櫸坂，從東京中城步行回住宿。櫸坂點燈至 12/25。'),
     lightStop(5, '17:00 後', '看完櫸坂可接毛利庭園，兩處都在六本木 Hills。'),
     lightStop(1, '23:00 前', '體力許可可到中城觀賞主秀。'),
