@@ -116,6 +116,9 @@ export const days = [
     { ...option('入住後用餐候選', '仙台牛舌 青葉 六本木 Hills 店', '入住後若想吃牛舌，可選六本木 Hills North Tower B1 的仙台牛舌 青葉。', '仙台牛たん 青葉 六本木ヒルズ店'), restaurant: true, official: 'https://www.roppongihills.com/gourmet_shops/0545.html' },
     lightStop(0, '17:00 後', '視抵達後體力決定。飯店步行到櫸坂，從東京中城步行回住宿。櫸坂點燈至 12/25。'),
     lightStop(5, '17:00 後', '看完櫸坂可接毛利庭園，兩處都在六本木 Hills。'),
+    { ...option('17:30 晚餐候選', 'まるや本店 東京ミッドタウン店', 'Garden Terrace 3F。名古屋鰻魚飯三吃「まる」¥5,180、「上」¥6,500。 三家擇一，餐後可到 Midtown Garden 看燈。', 'まるや本店 東京ミッドタウン店'), restaurant: true, official: 'https://www.maruya-honten.com/shop/tokyo-midtown/' },
+    { ...option('17:30 晚餐候選', '鈴波 東京ミッドタウン六本木店', 'Galleria B1。味醂粕漬烤魚定食，御膳參考 ¥2,200。16:30 起供應晚餐，20:30 最後點餐，現場候位。 三家擇一，餐後可到 Midtown Garden 看燈。', '鈴波 東京ミッドタウン六本木店'), restaurant: true, official: 'https://www.tokyo-midtown.com/jp/restaurants/SOP0000033/' },
+    { ...option('17:30 晚餐候選', '酢重ダイニング 六角', 'Garden Terrace 2F。可分食烤銀鱈、信州豬肉黑醋炒，搭銅釜飯。晚餐每人約 ¥4,000–10,000，可訂位。 三家擇一，餐後可到 Midtown Garden 看燈。', '酢重ダイニング 六角 東京ミッドタウン'), restaurant: true, official: 'https://www.tokyo-midtown.com/jp/restaurants/SOP0000059/' },
     lightStop(1, '23:00 前', '體力許可可到中城觀賞主秀。'),
   ]},
   { date: '12/24', weekday: '四', title: '平安夜・明治神宮、代官山與惠比壽', stops: [
