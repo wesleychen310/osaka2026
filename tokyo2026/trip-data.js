@@ -104,7 +104,6 @@ const lightStop = (index, time, note) => {
 };
 const hotelQuery = hotel.query + ' ' + hotel.address;
 const arrivalRoute = 'TYO-NRT 有停銀座站的班次在數寄屋橋下車，再走數寄屋通至飯店。若先在東京站午餐，在日本橋口下車，走北自由通路到丸之內側，搭丸之內線一站至銀座，從數寄屋橋交差點改札循地面電梯。';
-const departureOptions = 'SKY ACCESS＋Airporter 約 ¥8,053；利木津巴士兩人 ¥7,200，帝國飯店 15:00／銀座東武萬怡 15:15 → T2 16:50；TYO-NRT＋Airporter ¥8,225。回程未定，Airporter 已付費只列帳一次。';
 
 export const days = [
   { date: '12/23', weekday: '三', title: '抵達東京・六本木夜景', stops: [
@@ -159,17 +158,14 @@ export const days = [
     { ...confirmed('17:00–19:00', '炉端焼 うだつ 新橋店', '11/24 有食べログ訂位確認信，但 Notion 曾記載取消，現行訂位待核對。若仍有效，2 位爐端吧檯，現場付款；小菜費 ¥690／人。', '炉端焼 うだつ 新橋店'), status: '待確認', official: 'https://udatsu-shinbashi.owst.jp/', gptMenu: "https://chatgpt.com/?q=%E8%AB%8B%E6%9F%A5%E7%82%89%E7%AB%AF%E7%84%BC%20%E3%81%86%E3%81%A0%E3%81%A4%20%E6%96%B0%E6%A9%8B%E5%BA%97%E6%9C%80%E6%96%B0%E5%85%AC%E9%96%8B%E8%8F%9C%E5%96%AE%EF%BC%8C%E4%BB%A5%E5%85%A9%E6%AC%84%E8%A1%A8%E6%A0%BC%E5%88%97%E6%97%A5%E6%96%87%E5%93%81%E5%90%8D%E8%88%87%E5%83%B9%E6%A0%BC%E3%80%81%E7%B9%81%E4%B8%AD%E7%BF%BB%E8%AD%AF%E8%88%87%E7%B4%84%E6%96%B0%E5%8F%B0%E5%B9%A3%EF%BC%8C%E6%8E%A8%E8%96%A6%E7%82%AD%E7%83%A4%E7%86%9F%E9%A3%9F%E3%80%82" },
     lightStop(4, '夜間備案', '若改去惠比壽，可搭日比谷線往返銀座。從新橋用餐後可沿外堀通、數寄屋通步行回飯店。'),
   ]},
-  { date: '12/29', weekday: '二', title: '回程交通備選・成田山候選・返台', stops: [
-    pending('如採配送，09:00 前', 'Airporter 交付行李', '已付 ¥5,225，現行取件點為 APA 赤坂見附，改至銀座 Bellevue 待確認。'),
-    confirmed('11:00 前', '銀座 Bellevue 退房', '當天行李隨車或交件，依最終回程方案。', hotelQuery),
-    pending('17:30 前到 T2', '三種回程備選', departureOptions, flights[1].airport),
-    option('上午候選', '成田山動線', '若前往成田山，從飯店步行至新橋搭都營淺草線接京成本線到京成成田。依班次於青砥或京成高砂轉車，並核對抵達航廈時間。', '京成成田駅'),
-    { ...option('中午', '成田山表參道・鰻魚飯午餐', '保留鰻魚午餐候選；四家候選，年末營業及候位待確認，依候位情況與參拜互換順序。', '成田山表参道 うなぎ'), mapLinks: [['川豊 本店', '成田 川豊本店'], ['夢香台 駿河屋', '夢香台 駿河屋'], ['日本料理 菊屋', '成田 日本料理 菊屋'], ['近江屋', '成田山 近江屋']] },
-    option('午後', '成田山新勝寺', '參拜與表參道散步，預計 14:30 結束遊覽。', '成田山新勝寺'),
-    pending('如遊成田山，15:00 前後', 'JR 成田→空港第2ビル', '目標搭車時間，京成成田往機場為備援；班次待確認。', 'JR 成田駅'),
-    option('如採配送，16:00 起', '成田 T2 領行李', '出境樓層 3F JALABC 櫃檯，領取兩件行李後，先用 iPhone／VJW 完成免稅商品海關確認（如有免稅購物），再前往虎航報到及託運。', flights[1].airport),
+  { date: '12/29', weekday: '二', title: '帝國飯店搭利木津・返台', stops: [
+    confirmed('11:00 前', '銀座 Bellevue 退房', '需要寄放時可先放銀座 Bellevue 櫃檯，帝國飯店的寄放詢問待人工回覆。', hotelQuery),
+    option('14:40 左右', '東京帝國飯店乘車處', '建議帶兩件行李提前到乘車處，準備在訂位確認信開啟乘車 QR。', 'Imperial Hotel Tokyo Airport Limousine Bus Stop'),
+    confirmed('15:00 → 16:50', '利木津巴士｜東京帝國飯店 → 成田 T2', '兩位已訂，¥7,200，行李隨車。16:50 為表定抵達時間。', 'Imperial Hotel Tokyo Airport Limousine Bus Stop'),
+    confirmed('抵達 T2 後', '取行李、海關確認、報到', '從巴士取回行李。若有免稅購物，先完成海關確認，再至虎航報到及託運。', flights[1].airport),
     confirmed('20:25 → 23:25', '台灣虎航 IT203', '成田 T2 → 桃園 T1。時間均為當地時間。', flights[1].airport),
     confirmed('抵達後', '桃園接機', '已預約，待派車。領完行李後依司機指示候車。'),
+    { ...option('景點收藏', '成田山表參道・鰻魚飯', '保留成田山新勝寺及四家鰻魚店的收藏，12/29 行程改在銀座退房後到東京帝國飯店搭車。', '成田山表参道 うなぎ'), mapLinks: [['川豊 本店', '成田 川豊本店'], ['夢香台 駿河屋', '夢香台 駿河屋'], ['日本料理 菊屋', '成田 日本料理 菊屋'], ['近江屋', '成田山 近江屋']] },
   ]},
 ];
 
@@ -180,7 +176,6 @@ export const tasks = [
   ['apa-cancel', 'APA 赤坂見附取消', '待本人處理', '原訂單待自行取消，已從有效旅費排除，原款待退款對帳。'],
   ['bellevue-reply', '銀座 Bellevue 訂房確認信', '等飯店回覆', '12/07 已寄詢問，等待人工回覆。'],
   ['bellevue-paypay', 'PayPay 付款確認', '等飯店回覆', '官網通知為現場支付。PayPay 待飯店確認。'],
-  ['bellevue-airporter', 'Airporter 合作及行李交付', '等飯店回覆', '12/07 已一併詢問飯店是否能交件。'],
   ['bellevue-payment', '住宿費付款', '尚未付款', '現場支付，預估 ¥151,600，含住宿稅。'],
   ['imperial-storage', '帝國飯店行李寄放', '等飯店回覆', '已收系統收件通知，等待人工回覆。'],
   ['apa-reply', 'APA 原住宿聯繫紀錄', '已確認', '11/24 已收到原飯店回覆，留作舊訂單對帳。'],
@@ -193,10 +188,9 @@ export const tasks = [
   ['esim-purchased', 'eSIM 購買', '已確認', '兩張皆已購買：寰宇 KDDI＋JetFi，開通通知已收。'],
   ['esim-install', 'eSIM 安裝', '待處理', '分配手機，核對計時規則，出發前安裝。'],
   ['arrival-bellevue', '成田 → 銀座 Bellevue', '已確認', arrivalRoute],
-  ['departure-bellevue', '12/29 回程交通', '尚未決定', departureOptions],
-  ['airporter-booked', 'Airporter 既有訂單', '已確認', '保留兩件、實付 ¥5,225。現行訂單的取件點為 APA 赤坂見附，尚待改址確認。'],
-  ['airporter-change-bellevue', 'Airporter 取件飯店變更', '待確認', '待確認銀座 Bellevue 能否交件；東京變更原則 12/28 23:00 前聯繫 Airporter（日本時間）。'],
-  ['airporter-followup', 'Airporter 後續準備', '待處理', '核對行李尺寸與預約登記、上傳要求的資料，入住後補房號並向櫃檯確認吊牌和交件方式。'],
+  ['departure-limousine', '12/29 利木津巴士', '已預約', '東京帝國飯店 15:00 發車，表定 16:50 抵達成田 T2。兩人 ¥7,200，行李隨車。'],
+  ['airporter-cancelled', 'Airporter 取消與退刷', '已確認', '12/07 已取消，商家已發放 ¥5,225 全額退款，銀行入帳待對帳。'],
+  ['limousine-luggage', '利木津行李與乘車 QR', '待處理', '量兩件行李的外部尺寸與重量，當天提前到東京帝國飯店乘車處，從確認信開啟 QR。'],
   ['french-dinner', '12/27 法式晚餐', '已預約', '18:00 國立新美術館，2 人，現場付款。'],
   ['robata-dinner', '12/28 爐端燒晚餐', '待確認', '11/24 收到新橋うだつ 17:00 兩人訂位確認；Notion 曾記載取消，未查得取消信，須確認訂位有效性。'],
   ['other-food', '本次想吃', '待安排', '安排其他餐廳日期及必要訂位。'],
