@@ -1,5 +1,5 @@
-import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261202-checklist';
-import { categories, places } from './places.js?v=20261124-dining';
+import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261207-bellevue';
+import { categories, places } from './places.js?v=20261207-bellevue';
 
 const $ = (selector) => document.querySelector(selector);
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
@@ -111,7 +111,7 @@ function placeCard(place) {
   const query = place.mapQuery || place.japanese + ' ' + place.address;
   const travelmode = place.travelmode || (place.walk ? 'walking' : 'transit');
   const walk = place.insideHotel ? '飯店 1F'
-    : place.walk && `自 APA 赤坂見附出發 · 約 ${place.walk.minutes} 分／${place.walk.meters} 公尺`;
+    : place.walk && `自銀座 Bellevue 出發 · 約 ${place.walk.minutes} 分／${place.walk.meters} 公尺`;
   const details = [
     ['地址', place.address],
     ['適合時段', place.visit],
@@ -125,7 +125,7 @@ function placeCard(place) {
     ${walk ? `<p class="walk-text">${escape(walk)}</p>` : ''}
     <p>${escape(place.note)}</p>
     ${place.order ? `<p><strong>推薦</strong> ${escape(place.order)}</p>` : ''}
-    <p class="muted">${escape(place.hours || '營業時間待確認，出發前請查官方頁。')}</p>
+    ${place.hours || !place.kinds.includes('車站') ? `<p class="muted">${escape(place.hours || '營業時間待確認，出發前請查官方頁。')}</p>` : ''}
     <div class="actions">${link('Google Maps', maps(query), true)}
       ${place.kinds.some(kind => diningKinds.has(kind)) ? link('GPT 菜單介紹', gptMenuUrl(query)) : ''}
       ${place.insideHotel ? '' : link(travelmode === 'walking' ? '飯店出發步行' : '從飯店查路線', directions(hotelQuery, place.routeQuery || query, travelmode))}
