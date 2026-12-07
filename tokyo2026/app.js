@@ -1,5 +1,5 @@
-import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261207-shibuya-lion';
-import { categories, places } from './places.js?v=20261207-ginza-lunch';
+import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261208-roppongi';
+import { categories, places } from './places.js?v=20261208-roppongi';
 
 const $ = (selector) => document.querySelector(selector);
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
@@ -53,6 +53,7 @@ function showDay(index, focus = false) {
       ${stop.mapLinks?.length ? `<p class="muted"><strong>鰻魚名店候選</strong></p>${stop.mapLinks.map(([name, query]) => `<p><strong>${escape(name)}</strong></p><div class="actions">${link('Google Maps', maps(query))}${link('GPT 菜單介紹', gptMenuUrl(query))}</div>`).join('')}` : ''}
       ${!stop.mapLinks?.length && (stop.query || stop.official || stop.gptMenu || stop.restaurant) ? `<div class="actions">${stop.query ? link('Google Maps', maps(stop.query)) : ''}${(stop.gptMenu || stop.restaurant) ? link('GPT 菜單介紹', gptMenuUrl(stop.query || stop.title)) : ''}${stop.official ? link('官方公告', stop.official) : ''}</div>` : ''}
     </li>`).join('')}</ol>`;
+  if (index === 6) panel.insertAdjacentHTML('afterbegin', '<p class="actions"><a class="primary" href="#accessible-route">最後一天｜飯店至帝國飯店無障礙路線</a></p>');
   if (focus) tabs[index].focus();
 }
 
@@ -86,8 +87,8 @@ const walkLimit = $('#walk-limit');
 let category = '';
 let quickCategory = '';
 const quickGroups = {
-  '午餐': ['蟹料理', '洋食'], '咖啡與甜點': ['咖啡', '甜點'],
-  '日常採買': ['超市', '便利商店', '藥妝'], '逛街與散步': ['購物', '書店', '散步'],
+  '午餐': ['牛舌', '鰻魚', '洋食', '燒肉', '拉麵'], '早餐與咖啡': ['早餐', '咖啡'],
+  '日常採買': ['超市', '便利商店', '藥妝'], '逛街與散步': ['購物', '散步', '燈飾'],
   '交通': ['車站', '機場巴士'],
 };
 const filterButtons = (values, all) => ['', ...values].map((value) => `
@@ -105,11 +106,11 @@ const searchText = places.map((place) => normalize([
   place.name, place.japanese, place.aliases, place.mapQuery, place.area, place.address, place.note, place.order, place.kinds.join(' '),
 ].join(' ')));
 
-const diningKinds = new Set(['蟹料理', '洋食', '咖啡', '甜點']);
+const diningKinds = new Set(['牛舌', '鰻魚', '洋食', '燒肉', '拉麵', '咖啡', '甜點']);
 function placeCard(place) {
   const query = place.mapQuery || place.japanese + ' ' + place.address;
   const travelmode = place.travelmode || (place.walk ? 'walking' : 'transit');
-  const walk = place.walk && `自銀座 Bellevue 出發 · 步行約 ${place.walk.minutes} 分`;
+  const walk = place.walk && `自六本木 APA 出發 · 步行約 ${place.walk.minutes} 分`;
   const details = [
     ['地址', place.address],
     ['適合時段', place.visit],

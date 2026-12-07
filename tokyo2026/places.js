@@ -1,222 +1,269 @@
-export const categories = ["便利商店","車站","購物","書店","蟹料理","洋食","咖啡","甜點","超市","藥妝","散步","機場巴士"];
+export const categories = ["便利商店","藥妝","早餐","咖啡","牛舌","鰻魚","洋食","燒肉","拉麵","超市","購物","散步","燈飾","車站"];
 
 export const places = [
   {
-    "name": "FamilyMart 銀座みゆき通り店",
-    "japanese": "ファミリーマート 銀座みゆき通り店",
-    "area": "銀座",
+    "name": "FamilyMart 地下鐵六本木站店",
+    "japanese": "ファミリーマート 地下鉄六本木駅店",
+    "area": "六本木交差點",
     "kinds": [
       "便利商店"
     ],
-    "address": "東京都中央区銀座5-9-13",
     "walk": {
-      "minutes": 6,
-      "meters": 450
+      "minutes": 2
     },
-    "note": "銀座中央通一側的補給點。",
-    "mapQuery": "ファミリーマート 銀座みゆき通り店",
-    "official": "https://store.family.co.jp/points/77133",
-    "hours": "24 小時"
+    "note": "3 號出口附近，24 小時，可買早餐、飲水。",
+    "mapQuery": "ファミリーマート 地下鉄六本木駅店 港区六本木6-1-24",
+    "address": "港区六本木6-1-24",
+    "official": "https://store.family.co.jp/points/24781"
   },
   {
-    "name": "銀座站",
-    "japanese": "銀座駅",
-    "area": "銀座",
+    "name": "松本清 六本木店",
+    "japanese": "マツモトキヨシ 六本木店",
+    "area": "六本木交差點",
     "kinds": [
-      "車站"
+      "藥妝"
     ],
     "walk": {
-      "minutes": 3,
-      "meters": 220
+      "minutes": 3
     },
-    "note": "C2 或 C3 步行約 3 分；拉大行李走數寄屋橋交差點改札的地面電梯專用口。可搭銀座線、丸之內線、日比谷線。",
-    "mapQuery": "銀座駅 C2 出口",
-    "official": "https://www.tokyometro.jp/station/ginza/accessibility/index.html"
+    "note": "就在六本木交叉口，買日用品可與便利商店排在一起。",
+    "mapQuery": "マツモトキヨシ 六本木店 港区六本木6-1-26",
+    "address": "港区六本木6-1-26",
+    "official": "https://www.matsukiyococokara-online.com/map?kid=10000440"
   },
   {
-    "name": "有樂町站銀座口",
-    "japanese": "JR有楽町駅 銀座口",
-    "area": "有樂町",
+    "name": "Bricolage Bread & Co.",
+    "japanese": "ブリコラージュ ブレッド アンド カンパニー 六本木",
+    "area": "六本木 Hills",
     "kinds": [
-      "車站"
+      "早餐",
+      "咖啡"
     ],
     "walk": {
-      "minutes": 5,
-      "meters": 360
+      "minutes": 10
     },
-    "note": "飯店官網列步行約 5 分，山手線、京濱東北線。",
-    "mapQuery": "有楽町駅 銀座口",
-    "official": "https://www.ginza-bellevue.com/access/"
+    "note": "櫸坂通 1F，地面層有麵包、咖啡與內用座位。",
+    "mapQuery": "ブリコラージュ ブレッド アンド カンパニー 六本木",
+    "official": "https://www.roppongihills.com/gourmet_shops/0287.html"
   },
   {
-    "name": "日比谷站",
-    "japanese": "日比谷駅",
-    "area": "日比谷",
+    "name": "仙台牛舌 青葉",
+    "japanese": "仙台 牛たん 青葉 六本木ヒルズ店",
+    "area": "六本木 Hills",
     "kinds": [
-      "車站"
+      "牛舌"
     ],
     "walk": {
-      "minutes": 6,
-      "meters": 430
+      "minutes": 6
     },
-    "note": "千代田線直達乃木坂，亦可搭日比谷線及都營三田線。",
-    "mapQuery": "日比谷駅 A13"
+    "note": "North Tower B1。牛舌御膳附麥飯、山藥泥、牛尾湯，11:00 開店。",
+    "mapQuery": "仙台 牛たん 青葉 六本木ヒルズ店 港区六本木6-2-31",
+    "address": "港区六本木6-2-31",
+    "official": "https://www.royal-shoji.co.jp/shop/75/"
   },
   {
-    "name": "GinzaNovo",
-    "japanese": "GinzaNovo",
-    "area": "銀座",
+    "name": "まるや本店",
+    "japanese": "まるや本店 東京ミッドタウン店",
+    "area": "東京中城",
     "kinds": [
-      "購物"
-    ],
-    "address": "東京都中央区銀座5-2-1",
-    "walk": {
-      "minutes": 3,
-      "meters": 200
-    },
-    "note": "數寄屋橋旁商場，原東急 Plaza 銀座。",
-    "mapQuery": "GinzaNovo 銀座"
-  },
-  {
-    "name": "銀座三越",
-    "japanese": "銀座三越",
-    "area": "銀座",
-    "kinds": [
-      "購物"
-    ],
-    "address": "東京都中央区銀座4-6-16",
-    "walk": {
-      "minutes": 7,
-      "meters": 520
-    },
-    "note": "銀座四丁目交叉口，可逛地下食品樓層。",
-    "mapQuery": "銀座三越"
-  },
-  {
-    "name": "GINZA SIX",
-    "japanese": "GINZA SIX",
-    "area": "銀座",
-    "kinds": [
-      "購物",
-      "書店"
-    ],
-    "address": "東京都中央区銀座6-10-1",
-    "walk": {
-      "minutes": 7,
-      "meters": 500
-    },
-    "note": "銀座六丁目百貨與銀座蔦屋書店。",
-    "mapQuery": "GINZA SIX"
-  },
-  {
-    "name": "蟹道樂 銀座八丁目店",
-    "japanese": "かに道楽 銀座八丁目店",
-    "area": "銀座",
-    "kinds": [
-      "蟹料理"
+      "鰻魚"
     ],
     "walk": {
-      "minutes": 8
+      "minutes": 11
     },
-    "note": "從飯店往新橋方向走，餐廳在銀座ナイン 2 號館 2 樓。午間蟹御膳供應至 16:00。",
-    "mapQuery": "かに道楽 銀座八丁目店",
-    "address": "東京都中央区銀座8-7 ギンザナイン2号館 2F",
-    "order": "紫翠御膳含蟹肉焗烤與蟹肉釜飯",
-    "price": "紫翠 ¥4,180／人",
-    "hours": "11:30–22:00，最後點餐 21:30",
-    "official": "https://douraku.co.jp/kanto/ginza/",
-    "menu": "https://douraku.co.jp/area/shop/menu/?category=3&shop_id=30"
+    "note": "名古屋式鰻魚飯三吃，可與中城逛街排在同一餐。",
+    "mapQuery": "まるや本店 東京ミッドタウン店 東京都港区赤坂9-7-4 東京ミッドタウン ガーデンテラス 3F",
+    "address": "東京都港区赤坂9-7-4 東京ミッドタウン ガーデンテラス 3F",
+    "reference": "https://app.notion.com/p/4247bd2341248195b522c4eb82039899"
   },
   {
-    "name": "日比谷松本樓 日比谷本店",
-    "japanese": "日比谷松本楼 日比谷本店",
-    "area": "日比谷",
+    "name": "六本木 Sicily",
+    "japanese": "シシリア 六本木店（Sicilia）",
+    "area": "六本木交差點",
+    "kinds": [
+      "洋食"
+    ],
+    "walk": {
+      "minutes": 4
+    },
+    "note": "老派義式洋食，披薩、義大利麵。",
+    "mapQuery": "シシリア 六本木店（Sicilia） 東京都港区六本木6-1-26 六本木天城ビル B1F",
+    "address": "東京都港区六本木6-1-26 六本木天城ビル B1F",
+    "reference": "https://app.notion.com/p/4247bd23412481cab766c3fcf071acbe"
+  },
+  {
+    "name": "Steak House Hama",
+    "japanese": "ステーキハウス ハマ 六本木本店",
+    "area": "六本木",
+    "kinds": [
+      "洋食"
+    ],
+    "walk": {
+      "minutes": 13
+    },
+    "note": "鐵板燒牛排，適合安排午餐。",
+    "mapQuery": "ステーキハウス ハマ 六本木本店 東京都港区六本木7-2-10",
+    "address": "東京都港区六本木7-2-10",
+    "reference": "https://app.notion.com/p/4247bd234124816b90a4e6b088a92442"
+  },
+  {
+    "name": "叙々苑 六本木本店",
+    "japanese": "叙々苑 六本木本店",
+    "area": "六本木交差點",
+    "kinds": [
+      "燒肉"
+    ],
+    "walk": {
+      "minutes": 5
+    },
+    "note": "燒肉候選，可點牛舌。",
+    "mapQuery": "叙々苑 六本木本店 東京都港区六本木7-14-4 レム六本木ビル2F",
+    "address": "東京都港区六本木7-14-4 レム六本木ビル2F",
+    "reference": "https://app.notion.com/p/4237bd234124819a8383f694ff708e14"
+  },
+  {
+    "name": "Brasserie Paul Bocuse Le Musée",
+    "japanese": "ブラッスリー ポール・ボキューズ ミュゼ",
+    "area": "國立新美術館",
     "kinds": [
       "洋食"
     ],
     "walk": {
       "minutes": 15
     },
-    "note": "走進日比谷公園，往園中央的大銀杏走。一樓供應咖哩與蛋包飯，室內午餐現場候位。",
-    "mapQuery": "日比谷松本楼 日比谷本店",
-    "address": "東京都千代田区日比谷公園1-2",
-    "order": "牛肉咖哩、洋蔥牛肉醬蛋包飯",
-    "price": "牛肉咖哩 ¥1,350，蛋包飯 ¥1,800 起",
-    "official": "https://matsumotoro.co.jp/hibiya-access/",
-    "menu": "https://matsumotoro.co.jp/restaurant-1fgrill/grill-lunch/"
+    "note": "12/27 18:00 已訂兩位，位於國立新美術館 3F。",
+    "mapQuery": "ブラッスリー ポール・ボキューズ ミュゼ 東京都港区六本木7-22-2 国立新美術館 3F",
+    "address": "東京都港区六本木7-22-2 国立新美術館 3F",
+    "reference": "https://app.notion.com/p/4237bd2341248185a3b5e58423160c13"
   },
   {
-    "name": "銀座 West 本店",
-    "japanese": "銀座ウエスト 銀座本店",
-    "area": "銀座",
+    "name": "銀座 篝 六本木 Hills 店",
+    "japanese": "銀座 篝 六本木ヒルズ店",
+    "area": "六本木 Hills",
     "kinds": [
-      "咖啡",
-      "甜點"
-    ],
-    "walk": {
-      "minutes": 3
-    },
-    "note": "沿外堀通往銀座七丁目走。這間老喫茶店供應咖啡與西式糕點，內用現場候位。",
-    "mapQuery": "銀座ウエスト 銀座本店",
-    "address": "東京都中央区銀座7-3-6",
-    "official": "https://www.ginza-west.com/hpgen/HPB/categories/17547.html"
-  },
-  {
-    "name": "OK 超市 銀座店",
-    "japanese": "オーケー 銀座店",
-    "area": "銀座",
-    "kinds": [
-      "超市"
+      "拉麵"
     ],
     "walk": {
       "minutes": 8
     },
-    "note": "位於 Marronnier Gate 銀座 2 地下，可買熟食、飲料與水果。",
-    "mapQuery": "オーケー 銀座店",
-    "address": "東京都中央区銀座3-2-1 マロニエゲート銀座2 B1・B2",
-    "official": "https://ok-corporation.jp/shop/ginnza.html"
+    "note": "雞白湯拉麵，逛 Hills 時可順路。",
+    "mapQuery": "銀座 篝 六本木ヒルズ店 東京都港区六本木6-4-1 六本木ヒルズ メトロハット ハリウッドプラザ B2F",
+    "address": "東京都港区六本木6-4-1 六本木ヒルズ メトロハット ハリウッドプラザ B2F",
+    "reference": "https://app.notion.com/p/4237bd23412481ca91fdcc5672d12d50"
   },
   {
-    "name": "松本清 銀座みゆき Ave. 店",
-    "japanese": "マツモトキヨシ 銀座みゆきAve.店",
-    "area": "銀座",
+    "name": "Precce Premium 超市",
+    "japanese": "プレッセプレミアム 東京ミッドタウン店",
+    "area": "東京中城",
     "kinds": [
-      "藥妝"
+      "超市"
     ],
     "walk": {
-      "minutes": 5
+      "minutes": 10
     },
-    "note": "沿みゆき通り往中央通方向走，可補日用品與藥妝。",
-    "mapQuery": "マツモトキヨシ 銀座みゆきAve.店",
-    "official": "https://www.matsukiyococokara-online.com/map?kid=10001752"
+    "note": "Galleria B1。可買水果、便當、熟食，公告營業 08:00–23:00。",
+    "mapQuery": "プレッセプレミアム 東京ミッドタウン店",
+    "official": "https://www.tokyo-midtown.com/jp/restaurants/SOP0000136/"
   },
   {
-    "name": "東京中城日比谷",
-    "japanese": "東京ミッドタウン日比谷",
-    "area": "日比谷",
+    "name": "六本木 Hills",
+    "japanese": "六本木ヒルズ 森タワー",
+    "area": "六本木 Hills",
     "kinds": [
       "購物",
       "散步"
     ],
     "walk": {
-      "minutes": 7
+      "minutes": 9
     },
-    "note": "可先逛商場，再步行前往日比谷公園。",
-    "mapQuery": "東京ミッドタウン日比谷",
-    "official": "https://www.hibiya.tokyo-midtown.com/jp/access/"
+    "note": "依館內樓層圖找 North Tower、毛利庭園與櫸坂。",
+    "mapQuery": "六本木ヒルズ 森タワー",
+    "official": "https://www.roppongihills.com/floor_map/"
   },
   {
-    "name": "東京帝國飯店 本館",
-    "japanese": "帝国ホテル 東京 本館",
-    "area": "日比谷",
+    "name": "東京中城（六本木）",
+    "japanese": "東京ミッドタウン 六本木 ガレリア",
+    "area": "東京中城",
     "kinds": [
-      "機場巴士"
+      "購物",
+      "散步"
+    ],
+    "walk": {
+      "minutes": 10
+    },
+    "note": "Galleria 連接超市、鰻魚餐廳與 Midtown Garden。",
+    "mapQuery": "東京ミッドタウン 六本木 ガレリア",
+    "official": "https://www.tokyo-midtown.com/jp/"
+  },
+  {
+    "name": "六本木櫸坂通",
+    "japanese": "六本木けやき坂通り",
+    "area": "六本木 Hills",
+    "kinds": [
+      "燈飾",
+      "散步"
+    ],
+    "walk": {
+      "minutes": 10
+    },
+    "note": "12/23 可與毛利庭園一起看。",
+    "mapQuery": "六本木けやき坂通り"
+  },
+  {
+    "name": "毛利庭園",
+    "japanese": "毛利庭園 六本木ヒルズ",
+    "area": "六本木 Hills",
+    "kinds": [
+      "燈飾",
+      "散步"
     ],
     "walk": {
       "minutes": 8
     },
-    "note": "12/29 回程搭利木津巴士的飯店。帶兩件大行李可先開步行導航，抵達後依訂位通知到乘車處。",
-    "mapQuery": "帝国ホテル 東京 本館",
-    "official": "https://www.imperialhotel.co.jp/tokyo/facility-access/direction"
+    "note": "沿池畔看燈，飯店步行可達。",
+    "mapQuery": "毛利庭園 六本木ヒルズ"
   },
+  {
+    "name": "中城花園",
+    "japanese": "東京ミッドタウン ミッドタウンガーデン",
+    "area": "東京中城",
+    "kinds": [
+      "燈飾",
+      "散步"
+    ],
+    "walk": {
+      "minutes": 13
+    },
+    "note": "中城聖誕主秀與散步道。",
+    "mapQuery": "東京ミッドタウン ミッドタウンガーデン"
+  },
+  {
+    "name": "六本木站 4a 地面電梯",
+    "japanese": "メトロシティ六本木",
+    "area": "六本木交差點",
+    "kinds": [
+      "車站"
+    ],
+    "walk": {
+      "minutes": 5
+    },
+    "note": "過六本木通，找 4a 的電梯標誌，進站後選 2 番線北千住方面。",
+    "mapQuery": "メトロシティ六本木 港区六本木7-14-11",
+    "address": "港区六本木7-14-11",
+    "official": "https://www.tokyometro.jp/news/2021/212036.html"
+  },
+  {
+    "name": "六本木站 1c 電梯",
+    "japanese": "六本木ヒルズ メトロハット",
+    "area": "六本木 Hills",
+    "kinds": [
+      "車站"
+    ],
+    "walk": {
+      "minutes": 8
+    },
+    "note": "西麻布方面改札，往 Hills 館內電梯；設備時段 06:00–翌日 00:20。",
+    "mapQuery": "六本木ヒルズ メトロハット",
+    "official": "https://www.tokyometro.jp/station/roppongi/accessibility/index.html"
+  }
 ];
