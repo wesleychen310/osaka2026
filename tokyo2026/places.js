@@ -14,7 +14,7 @@ export const places = [
     "note": "3 號出口附近，24 小時，可買早餐、飲水。",
     "mapQuery": "ファミリーマート 地下鉄六本木駅店 港区六本木6-1-24",
     "address": "港区六本木6-1-24",
-    "official": "https://store.family.co.jp/points/24781"
+    "official": "https://map.yahoo.co.jp/v3/place/PEqA6L6ACxg"
   },
   {
     "name": "松本清 六本木店",
