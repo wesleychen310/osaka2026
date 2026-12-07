@@ -103,17 +103,15 @@ const lightStop = (index, time, note) => {
   return { ...option(time, name, note, query), official };
 };
 const hotelQuery = hotel.query + ' ' + hotel.address;
-const arrivalRoute = 'TYO-NRT 有停銀座站的班次在數寄屋橋下車，再走數寄屋通至飯店。若先在東京站午餐，在日本橋口下車，走北自由通路到丸之內側，搭丸之內線一站至銀座，從數寄屋橋交差點改札循地面電梯。';
+const arrivalRoute = '在成田 T2 搭停靠銀座站的 TYO-NRT 機場巴士，在銀座站（數寄屋橋）下車，沿數寄屋通走到銀座 Bellevue 先寄放行李，再步行去吃午餐。';
 
 export const days = [
-  { date: '12/23', weekday: '三', title: '抵達東京・六本木夜景', stops: [
+  { date: '12/23', weekday: '三', title: '直達銀座・午餐二選一・六本木夜景', stops: [
     confirmed('03:15', '蘆洲送機', '全鋒已確認航班 IT200；已預約，待派車。'),
     confirmed('06:10 → 10:35', '台灣虎航 IT200', '桃園 T1 → 成田 T2。時間均為當地時間。', flights[0].airport),
-    option('抵達後', '成田 T2 → 銀座 Bellevue', arrivalRoute, hotelQuery),
-    { ...option('13:30 左右', '午餐候選｜宮崎料理 万作（KITTE 5F）', '宮崎牛排御膳約 ¥2,980・午餐 L.O. 14:30。', '宮崎料理 万作 KITTE丸の内店'), gptMenu: "https://chatgpt.com/?q=%E8%AB%8B%E6%9F%A5%E5%AE%AE%E5%B4%8E%E6%96%99%E7%90%86%20%E4%B8%87%E4%BD%9C%20KITTE%E4%B8%B8%E3%81%AE%E5%86%85%E5%BA%97%E6%9C%80%E6%96%B0%E5%8D%88%E9%A4%90%E8%8F%9C%E5%96%AE%EF%BC%8C%E5%88%97%E6%97%A5%E6%96%87%E5%83%B9%E6%A0%BC%E5%8F%8A%E7%B9%81%E4%B8%AD%E5%8F%B0%E5%B9%A3%E7%BF%BB%E8%AD%AF%EF%BC%8C%E6%8E%A8%E8%96%A6%E5%AE%AE%E5%B4%8E%E7%89%9B%E5%AE%9A%E9%A3%9F%E3%80%82" },
-    { ...option('13:30 左右', '午餐候選｜できたて屋（KITTE B1F）', '三種烤魚定食約 ¥2,024（參考價）・下午營業待確認。', '一夜干しと海鮮丼 できたて屋 KITTE丸の内店'), gptMenu: "https://chatgpt.com/?q=%E8%AB%8B%E4%BB%8B%E7%B4%B9%E4%B8%80%E5%A4%9C%E5%B9%B2%E3%81%97%E3%81%A8%E6%B5%B7%E9%AE%AE%E4%B8%BC%20%E3%81%A7%E3%81%8D%E3%81%9F%E3%81%A6%E5%B1%8B%20KITTE%E4%B8%B8%E3%81%AE%E5%86%85%E5%BA%97%EF%BC%8C%E6%9F%A5%E6%9C%80%E6%96%B0%E5%85%AC%E9%96%8B%E8%8F%9C%E5%96%AE%EF%BC%8C%E4%BB%A5%E5%85%A9%E6%AC%84%E8%A1%A8%E6%A0%BC%E5%88%97%E6%97%A5%E6%96%87%E5%93%81%E5%90%8D%E8%88%87%E6%97%A5%E5%9C%93%E5%83%B9%E6%A0%BC%E3%80%81%E7%B9%81%E4%B8%AD%E7%BF%BB%E8%AD%AF%E8%88%87%E7%B4%84%E6%96%B0%E5%8F%B0%E5%B9%A3%EF%BC%8C%E6%8E%A8%E8%96%A6%E7%86%9F%E9%A3%9F%E7%83%A4%E9%AD%9A%E5%AE%9A%E9%A3%9F%EF%BC%8C%E7%A2%BA%E8%AA%8D%E7%87%9F%E6%A5%AD%E6%99%82%E9%96%93%E3%80%82" },
-    { ...option('13:30 左右', '午餐候選｜どん薩摩（丸ビル 6F）', '黑豬炸豬排／和牛牛排 ¥2,300；午餐 L.O. 13:30–14:00，當日確認。', 'どん薩摩 丸ビル店'), gptMenu: "https://chatgpt.com/?q=%E8%AB%8B%E6%9F%A5%E3%81%A9%E3%82%93%E8%96%A9%E6%91%A9%20%E4%B8%B8%E3%83%93%E3%83%AB%E5%BA%97%E6%9C%80%E6%96%B0%E5%8D%88%E9%A4%90%E8%8F%9C%E5%96%AE%EF%BC%8C%E5%88%97%E6%97%A5%E6%96%87%E5%83%B9%E6%A0%BC%E5%8F%8A%E7%B9%81%E4%B8%AD%E5%8F%B0%E5%B9%A3%E7%BF%BB%E8%AD%AF%EF%BC%8C%E6%8E%A8%E8%96%A6%E7%86%9F%E9%A3%9F%EF%BC%8C%E7%A2%BA%E8%AA%8D%E6%9C%80%E5%BE%8C%E9%BB%9E%E9%A4%90%E6%99%82%E9%96%93%E3%80%82" },
-    { ...option('13:30 左右', '午餐候選｜青ゆず 寅（丸ビル 6F）', '銀鱈西京燒、天婦羅；參考價 ¥1,850，現價及午餐最後點餐時間待確認。', '青ゆず 寅 丸ビル店'), gptMenu: "https://chatgpt.com/?q=%E8%AB%8B%E6%9F%A5%E9%9D%92%E3%82%86%E3%81%9A%20%E5%AF%85%20%E4%B8%B8%E3%83%93%E3%83%AB%E5%BA%97%E6%9C%80%E6%96%B0%E5%8D%88%E9%A4%90%E8%8F%9C%E5%96%AE%EF%BC%8C%E5%88%97%E6%97%A5%E6%96%87%E5%83%B9%E6%A0%BC%E5%8F%8A%E7%B9%81%E4%B8%AD%E5%8F%B0%E5%B9%A3%E7%BF%BB%E8%AD%AF%EF%BC%8C%E4%BB%8B%E7%B4%B9%E9%8A%80%E9%B1%88%E8%A5%BF%E4%BA%AC%E7%87%92%E4%B8%A6%E7%A2%BA%E8%AA%8D%E6%9C%80%E5%BE%8C%E9%BB%9E%E9%A4%90%E6%99%82%E9%96%93%E3%80%82" },
+    confirmed('抵達後', '成田 T2 → 銀座站（數寄屋橋）→ 銀座 Bellevue', arrivalRoute, hotelQuery),
+    { ...option('約 13:30・二選一', '蟹道樂 銀座八丁目店', '銀座ナイン 2 號館 2 樓。午間蟹御膳供應到 16:00，「紫翠」含蟹肉焗烤與蟹肉釜飯，每人 ¥4,180。', 'かに道楽 銀座八丁目店'), restaurant: true, official: 'https://douraku.co.jp/area/shop/menu/?category=3&shop_id=30' },
+    { ...option('約 13:30・二選一', '日比谷松本樓 日比谷本店', '往日比谷公園散步，在本店一樓吃洋食。牛肉咖哩 ¥1,350、洋蔥牛肉醬蛋包飯 ¥1,800，室內午餐現場候位。', '日比谷松本楼 日比谷本店 グリル＆ガーデンテラス'), restaurant: true, official: 'https://matsumotoro.co.jp/restaurant-1fgrill/grill-lunch/' },
     confirmed('14:00 起', hotel.name + ' 入住', '官網已訂房，兩位成人、禁菸大床房、含免費早餐，現場支付。', hotelQuery),
     lightStop(0, '17:00 後', '視抵達後體力決定。銀座站搭日比谷線直達六本木，晚間原線回銀座。櫸坂點燈至 12/25。'),
     lightStop(5, '17:00 後', '看完櫸坂可接毛利庭園，兩處都在六本木 Hills。'),

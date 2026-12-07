@@ -1,5 +1,5 @@
-import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261207-limousine';
-import { categories, places } from './places.js?v=20261207-bellevue';
+import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261207-ginza-lunch';
+import { categories, places } from './places.js?v=20261207-ginza-lunch';
 
 const $ = (selector) => document.querySelector(selector);
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
@@ -86,10 +86,9 @@ const walkLimit = $('#walk-limit');
 let category = '';
 let quickCategory = '';
 const quickGroups = {
-  '熟食餐廳': ['牛舌', '鰻魚', '定食', '拉麵', '烏龍麵', '燒肉', '炸豬排', '壽喜燒', '關東煮', '洋食', '中華熟食'],
-  '壽司': ['壽司'], '咖啡・甜點': ['咖啡', '甜點'], '早餐與早午餐': ['早餐'],
-  '日常採買': ['超市', '便利商店', '藥妝', '購物'],
-  '書店・美術館': ['書店', '美術館'], '散步景點': ['散步'],
+  '午餐': ['蟹料理', '洋食'], '咖啡與甜點': ['咖啡', '甜點'],
+  '日常採買': ['超市', '便利商店', '藥妝'], '逛街與散步': ['購物', '書店', '散步'],
+  '交通': ['車站', '機場巴士'],
 };
 const filterButtons = (values, all) => ['', ...values].map((value) => `
   <button type="button" data-category="${escape(value)}" aria-pressed="${value === ''}">${escape(value || all)}</button>`).join('');
@@ -106,12 +105,11 @@ const searchText = places.map((place) => normalize([
   place.name, place.japanese, place.aliases, place.mapQuery, place.area, place.address, place.note, place.order, place.kinds.join(' '),
 ].join(' ')));
 
-const diningKinds = new Set(['牛舌','鰻魚','壽司','定食','拉麵','烏龍麵','燒肉','炸豬排','壽喜燒','關東煮','洋食','咖啡','早餐','甜點','中華熟食']);
+const diningKinds = new Set(['蟹料理', '洋食', '咖啡', '甜點']);
 function placeCard(place) {
   const query = place.mapQuery || place.japanese + ' ' + place.address;
   const travelmode = place.travelmode || (place.walk ? 'walking' : 'transit');
-  const walk = place.insideHotel ? '飯店 1F'
-    : place.walk && `自銀座 Bellevue 出發 · 約 ${place.walk.minutes} 分／${place.walk.meters} 公尺`;
+  const walk = place.walk && `自銀座 Bellevue 出發 · 步行約 ${place.walk.minutes} 分`;
   const details = [
     ['地址', place.address],
     ['適合時段', place.visit],
@@ -125,10 +123,10 @@ function placeCard(place) {
     ${walk ? `<p class="walk-text">${escape(walk)}</p>` : ''}
     <p>${escape(place.note)}</p>
     ${place.order ? `<p><strong>推薦</strong> ${escape(place.order)}</p>` : ''}
-    ${place.hours || !place.kinds.includes('車站') ? `<p class="muted">${escape(place.hours || '營業時間待確認，出發前請查官方頁。')}</p>` : ''}
+    ${place.hours ? `<p class="muted">${escape(place.hours)}</p>` : ''}
     <div class="actions">${link('Google Maps', maps(query), true)}
       ${place.kinds.some(kind => diningKinds.has(kind)) ? link('GPT 菜單介紹', gptMenuUrl(query)) : ''}
-      ${place.insideHotel ? '' : link(travelmode === 'walking' ? '飯店出發步行' : '從飯店查路線', directions(hotelQuery, place.routeQuery || query, travelmode))}
+      ${link(travelmode === 'walking' ? '飯店出發步行' : '從飯店查路線', directions(hotelQuery, place.routeQuery || query, travelmode))}
       ${place.official ? link('官方網站', place.official) : ''}${place.menu ? link('官方菜單', place.menu) : ''}
       ${place.reference ? link('查證來源', place.reference) : ''}</div>
     <details><summary>地址、時段與提醒</summary>
