@@ -1,5 +1,5 @@
 import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261208-cultural';
-import { categories, places } from './places.js?v=20261208-roppongi';
+import { categories, places } from './places.js?v=20261208-nearby66';
 
 const $ = (selector) => document.querySelector(selector);
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
@@ -89,8 +89,11 @@ const walkLimit = $('#walk-limit');
 let category = '';
 let quickCategory = '';
 const quickGroups = {
-  '午餐': ['牛舌', '鰻魚', '洋食', '燒肉', '拉麵'], '早餐與咖啡': ['早餐', '咖啡'],
-  '日常採買': ['超市', '便利商店', '藥妝'], '逛街與散步': ['購物', '散步', '燈飾'],
+  '正餐': ['牛舌', '鰻魚', '牡蠣', '海鮮', '蟹料理', '和食', '定食', '洋食', '燒肉', '鐵板燒', '烏龍麵', '拉麵', '速食'],
+  '早餐與咖啡': ['早餐', '咖啡', '甜點', '麵包', '下午茶'],
+  '日常採買': ['超市', '便利商店', '藥妝', 'ATM'],
+  '美術與文化': ['美術館', '文化', '神社', '建築', '展望台'],
+  '逛街與散步': ['購物', '散步', '燈飾', '老舖', '工藝'],
   '交通': ['車站', '機場巴士'],
 };
 const filterButtons = (values, all) => ['', ...values].map((value) => `
@@ -108,7 +111,7 @@ const searchText = places.map((place) => normalize([
   place.name, place.japanese, place.aliases, place.mapQuery, place.area, place.address, place.note, place.order, place.kinds.join(' '),
 ].join(' ')));
 
-const diningKinds = new Set(['牛舌', '鰻魚', '洋食', '燒肉', '拉麵', '咖啡', '甜點']);
+const diningKinds = new Set(['牛舌', '鰻魚', '洋食', '燒肉', '拉麵', '咖啡', '甜點', '牡蠣', '海鮮', '蟹料理', '和食', '定食', '鐵板燒', '烏龍麵', '速食', '早餐', '麵包', '下午茶']);
 function placeCard(place) {
   const query = place.mapQuery || place.japanese + ' ' + place.address;
   const travelmode = place.travelmode || (place.walk ? 'walking' : 'transit');
@@ -127,7 +130,7 @@ function placeCard(place) {
     <p>${escape(place.note)}</p>
     ${place.order ? `<p><strong>推薦</strong> ${escape(place.order)}</p>` : ''}
     ${place.hours ? `<p class="muted">${escape(place.hours)}</p>` : ''}
-    <div class="actions">${link('Google Maps', maps(query), true)}
+    <div class="actions">${link('Google Maps', maps(query), true)}${link('Apple 地圖', 'https://maps.apple.com/?q=' + encodeURIComponent(query))}
       ${place.kinds.some(kind => diningKinds.has(kind)) ? link('GPT 菜單介紹', gptMenuUrl(query)) : ''}
       ${link(travelmode === 'walking' ? '飯店出發步行' : '從飯店查路線', directions(hotelQuery, place.routeQuery || query, travelmode))}
       ${place.official ? link('官方網站', place.official) : ''}${place.menu ? link('官方菜單', place.menu) : ''}
