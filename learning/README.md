@@ -386,3 +386,11 @@ ACTEX PA 更新（2026-10-29）：已擴充至 Chapter 1 印刷 p.8；全英文�
 - 靜態檢查：71 個 HTML 頁面、362 處站內 href／src 引用（125 個唯一路徑），缺檔 0；`git diff --check` 通過。
 - 本機 Chrome：首頁與備份頁於 320、390、768、1130px 共 8 組排版檢查無整頁水平溢出；已實際點擊首頁「備份」進入備份頁。這次僅調整公開導覽，未重新驗收私人 Google OAuth／Drive 教材內容及真實 iPhone Safari。
 - 部署：沿用 main 分支既有 Pages 自動部署；不啟動備援 workflow 以免重複部署。若需回復，可 revert 本次導覽 commit，原教材無須搬移。
+
+## 2026-12-08｜SOA FAM 官方題庫
+
+- [題庫入口](./soa-fam-samples/) 新增於「目前學習」。FAM-S 103 題、FAM-L 165 題，共 268 個固定題號網址。
+- 2027 年 2 月 SOA 考綱連結版本：FAM-S 題本 2026-06-15、解答 2026-07-17，FAM-L 題本與解答均為 2026-08-18。
+- GitHub Pages 僅提供介面與題號，完整原題和解答由使用者匯入私有 JSON，保留於瀏覽器 IndexedDB；資料包另附無網路依賴的 HTML。解答預設收合。
+- [專案 README](./soa-fam-samples/README.md)、[QA 狀態](./soa-fam-samples/QA.md) 及 [Rollback 與維護 SOP](./soa-fam-samples/WORKFLOW.md)。
+- QA 紀錄：268 題來源配對與無損原版完整性檢查通過。瀏覽器自動化覆蓋五種寬度，使用者實機與逐式 LaTeX 校對尚待驗收。
