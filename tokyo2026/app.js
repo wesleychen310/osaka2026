@@ -1,4 +1,4 @@
-import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261208-roppongi';
+import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261208-cultural';
 import { categories, places } from './places.js?v=20261208-roppongi';
 
 const $ = (selector) => document.querySelector(selector);
@@ -47,11 +47,13 @@ function showDay(index, focus = false) {
   const panel = $('#day-detail');
   panel.setAttribute('aria-labelledby', tabs[index].id);
   panel.innerHTML = `<p class="kicker">${day.date}（${day.weekday}）</p><h3>${escape(day.title)}</h3>
+    <p class="muted">文化重點＝歷史、建築與氣質店；鎖定餐廳／餐飲候選＝尚未訂位，依當日營業及候位擇一。</p>
     <ol class="timeline">${day.stops.map((stop) => `<li>
       ${badge(stop.status)}<span class="muted">${escape(stop.time)}</span>
       <p><strong>${escape(stop.title)}</strong>　${escape(stop.note)}</p>
       ${stop.mapLinks?.length ? `<p class="muted"><strong>鰻魚名店候選</strong></p>${stop.mapLinks.map(([name, query]) => `<p><strong>${escape(name)}</strong></p><div class="actions">${link('Google Maps', maps(query))}${link('GPT 菜單介紹', gptMenuUrl(query))}</div>`).join('')}` : ''}
       ${!stop.mapLinks?.length && (stop.query || stop.official || stop.gptMenu || stop.restaurant) ? `<div class="actions">${stop.query ? link('Google Maps', maps(stop.query)) : ''}${(stop.gptMenu || stop.restaurant) ? link('GPT 菜單介紹', gptMenuUrl(stop.query || stop.title)) : ''}${stop.official ? link('官方公告', stop.official) : ''}</div>` : ''}
+      ${stop.alternatives?.length ? '<p class="muted"><strong>同餐備案（擇一）</strong></p>' + stop.alternatives.map(([name,query]) => '<div class="actions">'+link(name+' 地圖', maps(query))+link('GPT 菜單介紹',gptMenuUrl(query))+'</div>').join('') : ''}
     </li>`).join('')}</ol>`;
   if (index === 6) panel.insertAdjacentHTML('afterbegin', '<p class="actions"><a class="primary" href="#accessible-route">最後一天｜飯店至帝國飯店無障礙路線</a></p>');
   if (focus) tabs[index].focus();
