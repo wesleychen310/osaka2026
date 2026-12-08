@@ -103,6 +103,11 @@ const lightStop = (index, time, note) => {
   return { ...option(time, name, note, query), official };
 };
 const hotelQuery = hotel.query + ' ' + hotel.address;
+const luggagePickup = '新丸ビル 東京都千代田区丸の内1-5-1';
+const luggageShop = 'https://cloak.ecbo.io/space/Ti7mbkrs';
+const luggageLocation = '新丸之內大樓 B1，往丸之內大樓的地下連通道';
+const nexTimes = '東京站 17:03 → 成田 T2 17:54';
+const nexFare = '兩位成人電子特急券已購，免領紙票。¥3,460 是兩人的特急券合計，基本車資另計，可各自刷 Suica。';
 const arrivalRoute = 'IT200 表定10:35抵達成田T2。優先搭 TYO-NRT 至東京站，於八重洲午餐，再搭丸之內線到霞關轉日比谷線至六本木，使用電梯；現場買票，先核對每人一件、三邊合計158cm的行李限制。備案：13:10利木津直達Grand Hyatt Tokyo（表定15:00抵達），下一班14:10；尚未購票。';
 
 // 2026/12/08 細排行程：重點文化景點、鎖定餐廳；候選均尚未訂位。
@@ -185,16 +190,15 @@ export const days = [
     food('17:00–19:00 待核對','炉端焼 うだつ 新橋店','舊訂位與取消紀錄衝突，未確認有效前勿視為已訂位。想吃烤帆立貝、花魚、喜知次、烤蔬菜。若已取消回六本木用餐。','炉端焼 うだつ 新橋店','https://udatsu-shinbashi.owst.jp/','待確認'),
     {...food('晚餐備案','叙々苑 六本木本店','鎖定燒肉，其他備案六本木 Sicily 或 Steak House Hama；擇一。','叙々苑 六本木本店'), alternatives: [["六本木 Sicily","シシリア 六本木"],["Steak House Hama","ステーキハウス ハマ 六本木本店"]]},
   ]},
-  { date: '12/29', weekday: '二', title: '銀座・日比谷・帝國飯店返台', stops: [
-    confirmed('10:00 前', '六本木 APA 退房', '走 4a 電梯，搭日比谷線到日比谷 A6，前往帝國飯店本館 Bell Desk。', hotelQuery),
-    opt('10:30', '帝國飯店 Bell Desk', '先確認可否於外出採買期間寄放；館內用餐客免費寄放已確認，外出條件另確認。', '帝国ホテル 東京'),
-    culture('11:00', '銀座和光・四丁目', '1932年鐘樓、百貨與最後採買。若寄物條件不便外出，改在帝國飯店休息。', '銀座 和光 本店'),
-    food('12:00 午餐候選', '日比谷松本楼', '1903年創業的公園洋食老舖，漢堡排與咖哩；若不能外出則在帝國飯店用餐。', '日比谷松本楼'),
-    culture('12:50', '日比谷公園', '百年西式公園，散步回帝國飯店。', '日比谷公園'),
-    food('13:15–14:30', '帝國飯店 ランデブーラウンジ', '一樓大廳經典咖啡廳，咖啡、甜點或簡餐；預留取箱時間。', '帝国ホテル 東京 ランデブーラウンジ'),
-    confirmed('14:45', 'Bell Desk 取件', '最遲 14:50 回櫃檯。館內用餐客可免費寄放兩箱，人員指引上車，出示確認信的乘車 QR。', 'Imperial Hotel Tokyo Airport Limousine Bus Stop'),
-    confirmed('15:00 → 16:50', '利木津巴士｜東京帝國飯店 → 成田 T2', '兩位已訂，¥7,200，行李隨車。16:50 為表定抵達時間。', 'Imperial Hotel Tokyo Airport Limousine Bus Stop'),
-    confirmed('抵達 T2 後', '取行李、海關確認、報到', '從巴士取回行李。若有免稅購物，先完成海關確認，再至虎航報到及託運。', flights[1].airport),
+  { date: '12/29', weekday: '二', title: '丸之內寄物・銀座與日比谷・N’EX 返台', stops: [
+    confirmed('10:00 前', '六本木 APA 退房', '走六本木站 4a 電梯，搭日比谷線往北千住方向，到霞關轉丸之內線往池袋方向至東京站。', hotelQuery),
+    { ...confirmed('11:00', 'ecbo cloak 寄放行李', `${luggageLocation}。兩個 29 吋行李箱，合計 ¥2,000。`, luggagePickup), official: luggageShop },
+    culture('寄物後', '銀座和光・四丁目', '1932 年鐘樓、百貨與最後採買。', '銀座 和光 本店'),
+    food('12:00 午餐候選', '日比谷松本楼', '1903 年創業的公園洋食老舖，漢堡排與咖哩。', '日比谷松本楼'),
+    culture('12:50', '日比谷公園', '百年西式公園，安排餐後散步。', '日比谷公園'),
+    confirmed('16:30', '取回兩個行李箱', `回${luggageLocation}的同一處取件，再到 JR 東京站。`, luggagePickup),
+    confirmed('17:03 → 17:54', 'N’EX 成田特快 43 號', `${nexTimes}。${nexFare}`, 'JR 東京駅 丸の内地下中央口'),
+    confirmed('17:54 抵達 T2', '19:40 報到截止', '若有免稅購物，先完成海關確認，再至台灣虎航報到及託運。', flights[1].airport),
     confirmed('20:25 → 23:25', '台灣虎航 IT203', '成田 T2 → 桃園 T1。時間均為當地時間。', flights[1].airport),
     confirmed('抵達後', '桃園接機', '已預約，待派車。領完行李後依司機指示候車。'),
   ]},
@@ -202,10 +206,10 @@ export const days = [
  
 export const tasks = [
   ['outbound', '去程機票', '已確認', '12/23 IT200 · 桃園 T1 06:10 → 成田 T2 10:35'],
-  ['inbound', '回程機票', '已確認', '12/29 IT203 · 成田 T2 20:25 → 桃園 T1 23:25'],
+  ['inbound', '回程機票', '已確認', '12/29 IT203 · 成田 T2 20:25 → 桃園 T1 23:25，成田報到截止 19:40。'],
   ['roppongi-stay', '六本木住宿與付款', '已確認', 'Agoda，禁菸雙人房六晚，已付 NT$23,871.15。'],
   ['roppongi-mail', '飯店人工覆核', '等飯店回覆', '12/07 已寄確認信，Agoda 已確認訂房。'],
-  ['imperial-bell', '帝國飯店行李寄放', '已確認', '帝國飯店同意在館內停留期間將兩件行李寄放 Bell Desk，館內用餐客免費。你已回覆 14:45 取件，飯店要求最遲 14:50，巴士抵達時由人員指引上車。'],
+  ['marunouchi-luggage', '12/29 ecbo cloak 行李寄放', '已確認', `${luggageLocation}。11:00 寄放、16:30 取回兩個 29 吋行李箱，合計 ¥2,000。`, luggageShop],
   ['dropoff-confirmed', '去程送機', '已預約', '12/23 03:15 蘆洲上車；全鋒已確認 IT200，待派車。'],
   ['pickup', '回程接機', '已預約', '桃園 T1 接機，待派車。'],
   ['vjw-completed', 'Visit Japan Web', '已確認', '兩位旅客已完成入境及海關申報。', 'https://services.digital.go.jp/visit-japan-web/'],
@@ -215,8 +219,7 @@ export const tasks = [
   ['esim-purchased', 'eSIM 購買', '已確認', '兩張皆已購買：寰宇 KDDI＋JetFi，開通通知已收。'],
   ['esim-install', 'eSIM 安裝', '待處理', '分配手機，核對計時規則，出發前安裝。'],
   ['arrival-roppongi', '成田 → 六本木', '待購票', arrivalRoute],
-  ['departure-limousine', '12/29 利木津巴士', '已預約', '東京帝國飯店 15:00 發車，表定 16:50 抵達成田 T2。兩人 ¥7,200，行李隨車。'],
-  ['limousine-luggage', '利木津行李與乘車 QR', '待處理', '量兩件行李的外部尺寸與重量，當天提前到東京帝國飯店乘車處，從確認信開啟 QR。'],
+  ['departure-nex', '12/29 N’EX 成田特快 43 號', '已預約', `${nexTimes}。${nexFare}`],
   ['french-dinner', '12/27 法式晚餐', '已預約', '18:00 國立新美術館，2 人，現場付款。'],
   ['robata-dinner', '12/28 爐端燒晚餐', '待確認', '11/24 收到新橋うだつ 17:00 兩人訂位確認；Notion 曾記載取消，未查得取消信，須確認訂位有效性。'],
   ['other-food', '本次想吃', '待安排', '已排入每日行程；候選餐廳須確認節慶營業與空位。'],

@@ -1,4 +1,4 @@
-import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261208-cultural';
+import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261208-return';
 import { categories, places } from './places.js?v=20261208-nearby66';
 
 const $ = (selector) => document.querySelector(selector);
@@ -55,7 +55,7 @@ function showDay(index, focus = false) {
       ${!stop.mapLinks?.length && (stop.query || stop.official || stop.gptMenu || stop.restaurant) ? `<div class="actions">${stop.query ? link('Google Maps', maps(stop.query)) : ''}${(stop.gptMenu || stop.restaurant) ? link('GPT 菜單介紹', gptMenuUrl(stop.query || stop.title)) : ''}${stop.official ? link('官方公告', stop.official) : ''}</div>` : ''}
       ${stop.alternatives?.length ? '<p class="muted"><strong>同餐備案（擇一）</strong></p>' + stop.alternatives.map(([name,query]) => '<div class="actions">'+link(name+' 地圖', maps(query))+link('GPT 菜單介紹',gptMenuUrl(query))+'</div>').join('') : ''}
     </li>`).join('')}</ol>`;
-  if (index === 6) panel.insertAdjacentHTML('afterbegin', '<p class="actions"><a class="primary" href="#accessible-route">最後一天｜飯店至帝國飯店無障礙路線</a></p>');
+  if (day.date === '12/29') panel.insertAdjacentHTML('afterbegin', '<p class="actions"><a class="primary" href="#accessible-route">12/29｜六本木至東京站電梯路線與 N’EX</a></p>');
   if (focus) tabs[index].focus();
 }
 
