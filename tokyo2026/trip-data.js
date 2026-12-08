@@ -190,12 +190,13 @@ export const days = [
     food('17:00–19:00 待核對','炉端焼 うだつ 新橋店','舊訂位與取消紀錄衝突，未確認有效前勿視為已訂位。想吃烤帆立貝、花魚、喜知次、烤蔬菜。若已取消回六本木用餐。','炉端焼 うだつ 新橋店','https://udatsu-shinbashi.owst.jp/','待確認'),
     {...food('晚餐備案','叙々苑 六本木本店','鎖定燒肉，其他備案六本木 Sicily 或 Steak House Hama；擇一。','叙々苑 六本木本店'), alternatives: [["六本木 Sicily","シシリア 六本木"],["Steak House Hama","ステーキハウス ハマ 六本木本店"]]},
   ]},
-  { date: '12/29', weekday: '二', title: '丸之內寄物・銀座與日比谷・N’EX 返台', stops: [
+  { date: '12/29', weekday: '二', title: '丸之內・二重橋採買｜N’EX 返台', stops: [
     confirmed('10:00 前', '六本木 APA 退房', '走六本木站 4a 電梯，搭日比谷線往北千住方向，到霞關轉丸之內線往池袋方向至東京站。', hotelQuery),
     { ...confirmed('11:00', 'ecbo cloak 寄放行李', `${luggageLocation}。兩個 29 吋行李箱，合計 ¥2,000。`, luggagePickup), official: luggageShop },
-    culture('寄物後', '銀座和光・四丁目', '1932 年鐘樓、百貨與最後採買。', '銀座 和光 本店'),
-    food('12:00 午餐候選', '日比谷松本楼', '1903 年創業的公園洋食老舖，漢堡排與咖哩。', '日比谷松本楼'),
-    culture('12:50', '日比谷公園', '百年西式公園，安排餐後散步。', '日比谷公園'),
+    { ...opt('寄物後', '新丸之內大樓・丸之內大樓', '放好行李後先逛東京站丸之內側，兩棟大樓可買服飾、雜貨和伴手禮。', '新丸ビル 東京都千代田区丸の内'), official: 'https://www.marunouchi.com/lp/2027newyear_shop/' },
+    food('午餐候選', '鰻 駒形 前川 丸之內店', '新丸之內大樓 5F，午餐可吃鰻魚飯。也可在新丸之內大樓或丸之內大樓現場選店。', '鰻 駒形 前川 丸の内店', 'https://www.marunouchi.com/tenants/4505/'),
+    culture('午餐後', '丸之內仲通・丸之內 Brick Square', '沿仲通往二重橋方向逛街，在紅磚廣場買侯布雄麵包或甜點，順便到一號館廣場休息。', '丸の内ブリックスクエア', 'https://www.marunouchi.com/building/bricksquare/'),
+    { ...opt('下午', '二重橋 Square', '逛丸之內二重橋大樓的店家，想喝咖啡也可在這一帶找。取件前沿仲通回新丸之內大樓。', '二重橋スクエア 丸の内二重橋ビル'), official: 'https://www.marunouchi.com/building/nijubashi/' },
     confirmed('16:30', '取回兩個行李箱', `回${luggageLocation}的同一處取件，再到 JR 東京站。`, luggagePickup),
     confirmed('17:03 → 17:54', 'N’EX 成田特快 43 號', `${nexTimes}。${nexFare}`, 'JR 東京駅 丸の内地下中央口'),
     confirmed('17:54 抵達 T2', '19:40 報到截止', '若有免稅購物，先完成海關確認，再至台灣虎航報到及託運。', flights[1].airport),
