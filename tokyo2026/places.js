@@ -70,6 +70,25 @@ export const places = [
     "caution": "步行為概估；12/23–29聖誕、年末營業及樓層通行請以官方或地圖當日資訊為準。"
   },
   {
+    "name": "炉家 YANEURA",
+    "japanese": "炉家 YANEURA",
+    "area": "六本木交差點",
+    "kinds": [
+      "和食",
+      "海鮮"
+    ],
+    "walk": {
+      "minutes": 4
+    },
+    "address": "東京都港区六本木4-10-5 日宝六本木410ビル 4F・5F",
+    "mapQuery": "炉家 YANEURA 東京都港区六本木4-10-5",
+    "note": "精緻爐端燒（炭火烤魚、當季蔬菜、土鍋飯），4F 吧檯適合兩人。午餐 ¥1,000–1,999；晚餐 ¥6,000–7,999／人；小菜費 ¥660，官網另列服務費10%。Tabelog 3.08（16則）。",
+    "hours": "平日 11:30–15:00、18:00–翌02:00；週六及國定假日 18:00–翌02:00；週日休息",
+    "official": "https://funholicjapan.co.jp/roka/",
+    "reference": "https://tabelog.com/tokyo/A1307/A130701/13310812/",
+    "caution": "步行為概估；午餐依食べログ店家資訊，官網僅列晚餐；聖誕及年末營業、服務費適用方式請確認。"
+  },
+  {
     "name": "六本木 Sicily",
     "japanese": "シシリア 六本木店（Sicilia）",
     "area": "六本木交差點",
