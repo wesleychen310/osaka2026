@@ -1,4 +1,4 @@
-import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261209-return-final';
+import { hotel, flights, lights, days } from './trip-data.js?v=20261209-notion-admin';
 import { categories, places } from './places.js?v=20261208-nearby66';
 
 const $ = (selector) => document.querySelector(selector);
@@ -218,48 +218,3 @@ $('#stay-cards').innerHTML = flights.map((flight) => `<article class="card">
   <p class="muted">${escape(flight.checkIn)}</p>
   <div class="actions">${link('成田 T2 地圖', maps(flight.airport), true)}${link('桃園 T1 地圖', maps('Taiwan Taoyuan International Airport Terminal 1'))}</div>
 </article>`).join('');
-
-const storageKey = 'tokyo2026.checklist.v2';
-let saved = new Map();
-try {
-  const data = JSON.parse(localStorage.getItem(storageKey));
-  if (data && typeof data === 'object') saved = new Map(Object.entries(data));
-} catch {
-  // The source statuses remain available with storage disabled.
-}
-
-// Apply verified status changes once, preserving all other manual checks.
-try {
-  const migration = 'tokyo2026.checklist.verified-20261202';
-  if (!localStorage.getItem(migration)) {
-    saved.set('apa-reply', true);
-    saved.set('robata-dinner', false);
-    localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(saved)));
-    localStorage.setItem(migration, '1');
-  }
-} catch {
-  saved.set('apa-reply', true);
-  saved.set('robata-dinner', false);
-}
-const taskList = $('#tasks');
-taskList.innerHTML = tasks.map(([id, title, status, note, url]) => `
-  <label class="task">
-    <input type="checkbox" data-task="${id}" ${(saved.get(id) ?? ['已確認', '已預約'].includes(status)) ? 'checked' : ''}>
-    <span><strong>${escape(title)}</strong><small>${badge(status)}${escape(note)}
-    ${url ? link('官方入口', url) : ''}</small></span>
-  </label>`).join('');
-
-function showProgress() {
-  $('#task-progress').textContent = `已勾選 ${taskList.querySelectorAll('input:checked').length}／${tasks.length}`;
-}
-
-taskList.addEventListener('change', ({ target }) => {
-  saved.set(target.dataset.task, target.checked);
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(saved)));
-  } catch {
-    $('#prepare .section-note').textContent = '目前瀏覽器無法保存勾選，重新整理後將還原。';
-  }
-  showProgress();
-});
-showProgress();
