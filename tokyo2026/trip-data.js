@@ -206,28 +206,3 @@ export const days = [
     confirmed('抵達後', '桃園接機', '已預約，待派車。領完行李後依司機指示候車。'),
   ]},
 ];
- 
-export const tasks = [
-  ['outbound', '去程機票', '已確認', '12/23 IT200 · 桃園 T1 06:10 → 成田 T2 10:35'],
-  ['inbound', '回程機票', '已確認', '12/29 IT203 · 成田 T2 20:25 → 桃園 T1 23:25，成田報到截止 19:40。'],
-  ['roppongi-stay', '六本木住宿與付款', '已確認', 'Agoda，禁菸雙人房六晚，已付 NT$23,871.15。'],
-  ['roppongi-mail', '飯店人工覆核', '等飯店回覆', '12/07 已寄確認信，Agoda 已確認訂房。'],
-  ['marunouchi-luggage', '12/29 ecbo cloak 行李寄放', '已確認', `${luggageLocation}。11:00 寄放、16:30 取回兩個 29 吋行李箱，合計 ¥2,000。`, luggageShop],
-  ['dropoff-confirmed', '去程送機', '已預約', '12/23 03:15 蘆洲上車；全鋒已確認 IT200，待派車。'],
-  ['pickup', '回程接機', '已預約', '桃園 T1 接機，待派車。'],
-  ['vjw-completed', 'Visit Japan Web', '已確認', '兩位旅客已完成入境及海關申報。', 'https://services.digital.go.jp/visit-japan-web/'],
-  ['vjw-hotel-roppongi', 'Visit Japan Web 住宿地址', '待處理', '兩位旅客更新為 APA Hotel Roppongi Ekimae，東京都港区六本木6-7-8。', 'https://services.digital.go.jp/visit-japan-web/'],
-  ['health', '東京海上日動｜海外旅遊健康險', '待處理', '確認兩位旅客資格及生效時間；入境當日申請可能翌日才生效。'],
-  ['disruption', '旅遊不便險', '待處理', '台灣旅平險／突發疾病／不便險：12/23出門前至12/30返家後。'],
-  ['esim-purchased', 'eSIM 購買', '已確認', '兩張皆已購買：寰宇 KDDI＋JetFi，開通通知已收。'],
-  ['esim-install', 'eSIM 安裝', '待處理', '分配手機，核對計時規則，出發前安裝。'],
-  ['arrival-roppongi', '成田 → 六本木', '待購票', arrivalRoute],
-  ['departure-nex', '12/29 N’EX 成田特快 43 號', '已預約', `${nexTimes}。${nexFare}`],
-  ['french-dinner', '12/27 法式晚餐', '已預約', '18:00 國立新美術館，2 人，現場付款。'],
-  ['robata-dinner', '12/28 爐端燒晚餐', '待確認', '11/24 收到新橋うだつ 17:00 兩人訂位確認；Notion 曾記載取消，未查得取消信，須確認訂位有效性。'],
-  ['other-food', '本次想吃', '待安排', '已排入每日行程；候選餐廳須確認節慶營業與空位。'],
-  ['museums', '美術館與歷史建築', '待安排', '根津與東博12/25前參觀，聖德紀念繪畫館整修休館。'],
-  ['plans', '聖誕燈飾與每日行程', '待安排', '七天主軸與燈飾截止日已排定；12/28暫排。'],
-  ['taxrefund-arrival', '入境後：登錄上陸許可', '待處理', '12/23 入境後兩人各自完成 VJW 上陸許可登錄。'],
-  ['taxrefund-departure', '出境前：手機退稅確認', '待處理', '12/29 帶齊行李，託運前使用 VJW 完成海關確認。'],
-];
