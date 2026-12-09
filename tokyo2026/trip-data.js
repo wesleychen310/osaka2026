@@ -202,7 +202,7 @@ export const days = [
     { ...opt('16:40–16:55（預計）', 'JR 東京站進站及候車', '走地下通道至丸之內地下中央口，各自刷 Suica 支付基本車資，循總武線快速／橫須賀線指標搭電梯至地下月台。16:55 前到表定地下 4 號月台，依電子看板確認。', 'JR 東京駅 丸の内地下中央口'), official: 'https://www.jreast.co.jp/estation/stations/1039.html' },
     { ...confirmed('17:03 → 17:54', 'N’EX 成田特快 43 號', `${nexTimes}。${nexFare}`, 'JR 東京駅 丸の内地下中央口'), official: 'https://timetables.jreast.co.jp/2612/train/030/031211.html' },
     confirmed('17:54 抵達 T2；19:40 截止', '成田機場報到及退稅', '若有免稅購物，先完成海關確認，再至台灣虎航報到及託運。', flights[1].airport),
-    confirmed('20:25 → 23:25', '台灣虎航 IT203', '成田 T2 → 桃園 T1，座位 17E／17D。20:25 日本時間起飛、23:25 台灣時間抵達。', flights[1].airport),
+    confirmed('20:25 → 23:25', '台灣虎航 IT203', '成田 T2 → 桃園 T1。20:25 日本時間起飛、23:25 台灣時間抵達。', flights[1].airport),
     confirmed('抵達後', '桃園接機', '已預約，待派車。領完行李後依司機指示候車。'),
   ]},
 ];
