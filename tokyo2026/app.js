@@ -1,4 +1,4 @@
-import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261208-marunouchi';
+import { hotel, flights, lights, days, tasks } from './trip-data.js?v=20261209-return';
 import { categories, places } from './places.js?v=20261208-nearby66';
 
 const $ = (selector) => document.querySelector(selector);
