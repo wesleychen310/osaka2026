@@ -1,4 +1,4 @@
-import { hotel, flights, lights, days } from './trip-data.js?v=20261209-notion-admin';
+import { hotel, flights, lights, days } from './trip-data.js?v=20261211-yokohama';
 import { categories, places } from './places.js?v=20261208-nearby66';
 
 const $ = (selector) => document.querySelector(selector);
