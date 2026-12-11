@@ -1,4 +1,4 @@
-import { hotel, flights, lights, days } from './trip-data.js?v=20261211-yokohama';
+import { hotel, flights, lights, days } from './trip-data.js?v=261212c';
 import { categories, places } from './places.js?v=20261208-nearby66';
 
 const $ = (selector) => document.querySelector(selector);
@@ -25,62 +25,153 @@ function link(label, url, primary = false) {
   return `<a ${primary ? 'class="primary"' : ''} href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
 }
 
-function badge(label) {
-  const confirmed = ['已確認', '已預約'].includes(label);
-  return `<span class="badge${confirmed ? ' confirmed' : ''}">${escape(label)}</span>`;
-}
 
+const labels = ['六本木','惠比壽','丸之內','橫濱','新美術館','新宿','返台'];
+const notes = [
+  ['領取音樂會紙票','入住後到 FamilyMart 領兩張《第九》紙票。若到得晚，先去櫸坂看燈，回程再領。','機場到飯店','#airport-transit'],
+  ['平安夜市集','惠比壽時計廣場 17:00 開市。逛完再搭日比谷線往銀座，晚餐尚未訂位。','惠比壽燈飾','#lights'],
+  ['聖誕節最後一晚','KITTE、行幸通點燈今天結束。若要取消 12/27 晚餐，免費期限為今天 18:00 前。','查看餐廳','#food'],
+  ['出門帶兩張紙票','13:20 入場，14:00 開演。港未來站走 6 號出口連通道，建議 13:00 到音樂廳。','會場交通','https://yokohama-minatomiraihall.jp/access/'],
+  ['18:00 法式晚餐','17:20 離開檜町公園，回國立新美術館 3F。Menu Vertical 兩人合計 ¥14,080，現場付款。','晚餐詳情','#food'],
+  ['新橋訂位待核對','出發前核對食べログ的預約狀態。若確認訂位有效，16:00 左右從新宿出發。','餐廳與備案','#food'],
+  ['16:00 結束採買','16:15–16:20 先到新丸之內大樓 B1。預約 16:30 取件，17:03 東京站發車，17:54 抵達成田 T2。','寄物與電梯路線','#accessible-route']
+];
+const paths = {
+  map:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+  train:'<rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14M9 15h.4M15 15h.4M9 18l-3 4m9-4 3 4M12 3v8"/>',
+  plane:'<path d="m3 10 7 2 8-8q5-2 3 3l-7 7 1 7-2 1-3-6-5 3-1 2-1-3-2-2 3-1 3-3-6-1Z"/>',
+  bag:'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V3h6v4M9 10v7m6-7v7M7 20v2m10-2v2"/>',
+  book:'<path d="M4 18V5q0-2 3-2h13v18H7q-3 0-3-2t3-2h13M9 7h7M9 11h4"/>',
+  arrow:'<path d="m9 5 7 7-7 7"/>',
+  list:'<path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/>',
+  star:'<path d="M12 1Q13 11 22 12Q13 13 12 23Q11 13 2 12Q11 11 12 1Z" fill="currentColor"/>'
+};
+const icon = name => `<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">${paths[name]}</svg>`;
 const dayButtons = $('#days');
-dayButtons.innerHTML = days.map(({ date, weekday }, index) => `
-  <button type="button" role="tab" id="date-${index}" data-index="${index}" aria-selected="false" aria-controls="day-detail" tabindex="-1" aria-label="${date}（${weekday}）">
-    <strong>${date}</strong><small>${weekday}</small>
+dayButtons.innerHTML = days.map(({ date, weekday }, i) => `
+  <button type="button" role="tab" id="date-${i}" data-index="${i}" aria-selected="false" aria-controls="day-detail" tabindex="-1" aria-label="${date}（${weekday}）${labels[i]}">
+    <small>週${weekday}</small><strong>${date.slice(3)}</strong><span>${labels[i]}</span>
   </button>`).join('');
 const tabs = [...dayButtons.children];
-
-function showDay(index, focus = false) {
-  const day = days[index];
-  for (const button of tabs) {
-    const selected = Number(button.dataset.index) === index;
-    button.setAttribute('aria-selected', String(selected));
-    button.tabIndex = selected ? 0 : -1;
-  }
-  const panel = $('#day-detail');
-  panel.setAttribute('aria-labelledby', tabs[index].id);
-  panel.innerHTML = `<p class="kicker">${day.date}（${day.weekday}）</p><h3>${escape(day.title)}</h3>
-    <p class="muted">文化重點＝歷史、建築與氣質店；鎖定餐廳／餐飲候選＝尚未訂位，依當日營業及候位擇一。</p>
-    <ol class="timeline">${day.stops.map((stop) => `<li>
-      ${badge(stop.status)}<span class="muted">${escape(stop.time)}</span>
-      <p><strong>${escape(stop.title)}</strong>　${escape(stop.note)}</p>
-      ${stop.mapLinks?.length ? `<p class="muted"><strong>鰻魚名店候選</strong></p>${stop.mapLinks.map(([name, query]) => `<p><strong>${escape(name)}</strong></p><div class="actions">${link('Google Maps', maps(query))}${link('GPT 菜單介紹', gptMenuUrl(query))}</div>`).join('')}` : ''}
-      ${!stop.mapLinks?.length && (stop.query || stop.official || stop.gptMenu || stop.restaurant) ? `<div class="actions">${stop.query ? link('Google Maps', maps(stop.query)) : ''}${(stop.gptMenu || stop.restaurant) ? link('GPT 菜單介紹', gptMenuUrl(stop.query || stop.title)) : ''}${stop.official ? link('官方公告', stop.official) : ''}</div>` : ''}
-      ${stop.alternatives?.length ? '<p class="muted"><strong>同餐備案（擇一）</strong></p>' + stop.alternatives.map(([name,query]) => '<div class="actions">'+link(name+' 地圖', maps(query))+link('GPT 菜單介紹',gptMenuUrl(query))+'</div>').join('') : ''}
-    </li>`).join('')}</ol>`;
-  if (day.date === '12/29') panel.insertAdjacentHTML('afterbegin', '<p class="actions"><a class="primary" href="#accessible-route">12/29｜六本木至東京站電梯路線與 N’EX</a></p>');
-  if (focus) tabs[index].focus();
+const overview = $('#overview');
+const week = $('#week');
+function toggleWeek(on) {
+  overview.innerHTML = icon('list') + (on ? '收起總覽' : '七天總覽');
+  overview.setAttribute('aria-expanded',String(on));
+  week.hidden = !on;
 }
-
-dayButtons.addEventListener('click', (event) => {
-  const button = event.target.closest('button');
-  if (button) showDay(Number(button.dataset.index));
+toggleWeek(false);
+overview.onclick = () => toggleWeek(week.hidden);
+week.innerHTML = days.map((d,i) => `<button type="button" data-index="${i}"><span>${d.date}（${d.weekday}）</span><b>${escape(d.title)}</b>${icon('arrow')}</button>`).join('');
+const links = [['map','回飯店','https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(hotelQuery)],['plane','航班與住宿','#stay'],['train','回程電梯路線','#accessible-route'],['bag','退稅懶人包','#taxrefund'],['book','行前清單','#prepare']];
+const quickLinks = links.map(([key,name,url])=>`<a href="${escape(url)}">${icon(key)}${name}${icon('arrow')}</a>`).join('');
+function row(stop) {
+  const {time, title, note, status, query, official, restaurant, alternatives} = stop;
+  const isFixed = status === '已確認';
+  const type = isFixed ? 'fixed' : status.startsWith('待') ? 'pending' : '';
+  const label = ({'文化重點':'景點','候選':'彈性','鎖定餐廳':'用餐候選','餐飲候選':'用餐候選','待確認':'待核對'})[status] || status;
+  const actions = [
+    query ? `<a target="_blank" rel="noopener noreferrer" href="${escape(maps(query))}">${icon('map')}Google Maps</a>` : '',
+    restaurant ? link('GPT 菜單',gptMenuUrl(query||title)) : '',
+    official ? link('官方資訊 ↗',official) : ''
+  ].join('');
+  return `<li class="${type}"><div class="point">${icon(isFixed?'star':'clock')}</div><div class="body">
+    <div class="when"><time>${escape(time)}</time><span>${escape(label)}</span></div>
+    <h4>${escape(title)}</h4><p>${escape(note)}</p>
+    ${actions?`<div class="actions">${actions}</div>`:''}
+    ${alternatives?.length?`<details><summary>其他餐廳（${alternatives.length}）</summary>${alternatives.map(([name,q])=>`<div class="actions">${link(name+' 地圖',maps(q))} ${link('GPT 菜單',gptMenuUrl(q))}</div>`).join('')}</details>`:''}
+  </div></li>`;
+}
+let activeIndex = -1;
+function showDay(index, focus=false) {
+  activeIndex = index;
+  const day = days[index];
+  tabs.forEach((button,i)=>{
+    button.setAttribute('aria-selected', String(i===index));
+    button.tabIndex = i===index ? 0 : -1;
+  });
+  const panel = $('#day-detail');
+  panel.setAttribute('aria-labelledby',tabs[index].id);
+  const [tip,desc,title,url]=notes[index];
+  panel.innerHTML = `<div class="day-title"><span>DAY 0${index+1}</span><h3>${escape(day.title)}</h3></div>
+    <aside>
+      <div class="memo"><div class="memo-label">${icon('star')} 今日提醒</div><h4>${tip}</h4><p>${desc}</p><a href="${url}">${title} ${icon('arrow')}</a></div>
+      <div class="quick"><h4>旅途捷徑</h4>${quickLinks}</div>
+    </aside>
+    <div class="schedule"><ol class="timeline">${day.stops.map(row).join('')}</ol>
+      <div class="pager">${index?`<button data-index="${index-1}">← ${days[index-1].date} ${labels[index-1]}</button>`:''}
+      ${index<6?`<button data-index="${index+1}">${days[index+1].date} ${labels[index+1]} →</button>`:'<a href="#trip">回到日期 ↑</a>'}</div></div>`;
+  if(focus) tabs[index].focus({preventScroll:true});
+}
+function pick(index,focus=false,scroll=false) {
+  const url = new URL(location.href);
+  url.searchParams.set('day',String(index+1));
+  url.hash='trip';
+  history.replaceState(null,'',url);
+  toggleWeek(false);
+  showDay(index,focus);
+  if(scroll || dayButtons.getBoundingClientRect().top<60) dayButtons.scrollIntoView({block:'start'});
+}
+$('#trip').addEventListener('click',e=>{
+  const target = e.target.closest('button[data-index]');
+  if(target)pick(Number(target.dataset.index),true,!dayButtons.contains(target));
 });
-dayButtons.addEventListener('keydown', (event) => {
-  const index = tabs.indexOf(event.target);
-  if (index < 0) return;
-  let next;
-  if (event.key === 'Home') next = 0;
-  if (event.key === 'End') next = days.length - 1;
-  if (event.key === 'ArrowLeft') next = (index - 1 + days.length) % days.length;
-  if (event.key === 'ArrowRight') next = (index + 1) % days.length;
-  if (next === undefined) return;
-  event.preventDefault();
-  showDay(next, true);
+dayButtons.addEventListener('keydown',e=>{
+  const i = tabs.indexOf(e.target);
+  const n = {Home:0,End:6,ArrowLeft:(i+6)%7,ArrowRight:(i+1)%7}[e.key];
+  if(Number.isInteger(n)){e.preventDefault(); pick(n,true);}
 });
 const tokyoDate = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', month: '2-digit', day: '2-digit', year: 'numeric' });
 const date = Object.fromEntries(tokyoDate.formatToParts(new Date()).map(({ type, value }) => [type, value]));
 const today = date.year === '2026' ? days.findIndex((day) => day.date === date.month + '/' + date.day) : -1;
-const requestedDay = Number(new URLSearchParams(window.location.search).get('day'));
-showDay(Number.isInteger(requestedDay) && requestedDay >= 1 && requestedDay <= days.length ? requestedDay - 1 : Math.max(0, today));
+const menu = $('#menu');
+document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.open){menu.open=false;menu.querySelector('summary').focus();}});
+const pages = [...document.querySelectorAll('main > section')];
+function route() {
+  const id = location.hash.slice(1);
+  const target = document.getElementById(id);
+  const page = target?.closest('main > section')||$('#trip');
+  const requested = Number(new URLSearchParams(location.search).get('day'));
+  const index = Number.isInteger(requested)&&requested>=1&&requested<=7 ? requested-1 : Math.max(0,today);
+  if(activeIndex!==index)showDay(index);
+  pages.forEach(el=>el.hidden=el!==page);
+  document.body.classList.toggle('guide',page.id!=='trip');
+  document.querySelectorAll('.mainnav a:not(.brand)').forEach(a=>{
+    if(a.hash==='#'+page.id) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  requestAnimationFrame(()=>{
+    if(target && page.contains(target) && page!==target)target.scrollIntoView({block:'start'});
+    else window.scrollTo(0,0);
+  });
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('popstate',route);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(a && a.hash===location.hash){e.preventDefault();route();}
+});
+route();
+const tasks=[
+  ['cover','確認旅平險、海外醫療及不便險涵蓋至 12/30 返家'],
+  ['vjw','兩人已完成 VJW 原申報，再核對六本木 APA 住宿地址'],
+  ['sim','兩張 eSIM 已購，分配手機並確認安裝與起算時間'],
+  ['case','量兩個 29 吋行李箱，含輪子及把手，核對巴士限制與託運重量'],
+  ['driver','全鋒來回接送已預約，核對派車簡訊與上車地點'],
+  ['table','核對 12/28 新橋うだつ的食べログ訂位狀態'],
+  ['bus','12/23 抵達後購買巴士票，依行李尺寸與班次決定路線'],
+  ['ticket','12/23 到日本 FamilyMart 領兩張《第九》紙票']
+];
+$('#tasks').innerHTML=tasks.map(([key,label])=>`<label class="task"><input type="checkbox" value="${key}"><span>${label}</span></label>`).join('');
+for(const box of document.querySelectorAll('.task input')){
+  const key = 'tokyo26:'+box.value;
+  try {box.checked = localStorage.getItem(key)==='1';}catch{}
+  box.onchange=()=>{try{localStorage.setItem(key,box.checked?'1':'0');}catch{$('#prepare .section-note').textContent='目前無法儲存勾選，下次開啟將重設。';}};
+}
 
+$('#place-total').textContent = places.length + ' 處';
 const categoryButtons = $('#categories');
 const quickButtons = $('#quick-categories');
 const search = $('#search');

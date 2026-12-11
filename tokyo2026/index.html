@@ -3,48 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#612c3c">
+  <meta name="theme-color" content="#101f35">
   <meta name="description" content="2026 東京聖誕節七日行程、六本木 APA 住宿、成田機場交通與聖誕燈飾。">
-  <title>東京聖誕節</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js?v=20261211-yokohama"></script>
+  <title>東京聖誕紀行｜2026.12.23 – 12.29</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23102035'/%3E%3Cpath d='M20 2Q20 20 38 20Q20 20 20 38Q20 20 2 20Q20 20 20 2' fill='%23ffe6ae'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=261212c">
+  <script type="module" src="app.js?v=261212c"></script>
 </head>
 <body>
   <a class="skip" href="#trip">跳至主內容</a>
-  <header class="hero">
-    <div class="shell hero-inner">
-      <div>
-        <p class="eyebrow">TOKYO · CHRISTMAS 2026</p>
-        <h1>東京聖誕節</h1>
-        <p class="hero-date">12/23（三）–12/29（二）</p>
-        <p class="hero-meta">第六次東京旅行 · 七天六夜 · 兩位成人</p>
+  <nav class="mainnav" aria-label="旅遊指南">
+    <div class="shell bar">
+      <a href="#trip" class="brand" aria-label="東京旅帖首頁">
+        <svg width="33" height="33" viewBox="0 0 36 36" fill="none" stroke="currentColor" aria-hidden="true">
+          <defs><path id="petal" d="M18 16C8 7 17 2 18 1Q28 7 18 16ZM18 7V16"/></defs>
+          <use href="#petal"/><use href="#petal" transform="rotate(60 18 18)"/><use href="#petal" transform="rotate(120 18 18)"/><use href="#petal" transform="rotate(180 18 18)"/><use href="#petal" transform="rotate(240 18 18)"/><use href="#petal" transform="rotate(300 18 18)"/>
+        </svg>東京旅帖
+      </a>
+      <div class="links">
+        <a href="#trip">每日行程</a><a href="#food">餐廳</a><a href="#nearby">飯店周邊</a><a href="#lights">燈飾</a><a href="#stay">航班住宿</a>
       </div>
-      <div class="hero-stay">
-        <small>六晚住宿・已訂房</small>
-        <strong>APA Hotel Roppongi Ekimae</strong>
-        <a href="#accessible-route">12/29｜六本木至東京站電梯路線與 N’EX ↓</a>
-        <a href="#hotel">查看房型、入住與交通 ↓</a>
-        <a href="https://app.notion.com/p/41b7bd23412481d294a2ede6bba3f4d8">開啟旅遊帳本 ↗</a>
-      </div>
-    </div>
-  </header>
-  <nav class="topnav" aria-label="網站章節">
-    <div class="shell nav-inner" style="overflow-x:auto; scrollbar-width:thin;">
-      <a href="#trip">每日行程</a><a href="#food">這次想吃</a><a href="#shopping">百貨商場</a><a href="#nearby">飯店周邊</a><a href="#lights">聖誕燈飾</a><a href="#accessible-route">回程電梯路線</a><a href="#stay">航班住宿</a><a href="#budget">旅遊預算</a><a href="#prepare">行前管理</a><a href="#taxrefund">退稅懶人包</a>
+      <details id="menu"><summary><span>目錄</span><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6H22M2 12H22M2 18H22"/></svg></summary>
+      <div class="directory">
+        <a href="#trip">每日行程</a><a href="#food">這次想吃</a><a href="#shopping">百貨商場</a><a href="#nearby">飯店周邊</a><a href="#lights">聖誕燈飾</a><a href="#accessible-route">回程電梯路線</a><a href="#stay">航班住宿</a><a href="#budget">旅遊預算</a><a href="#prepare">行前管理</a><a href="#taxrefund">退稅懶人包</a>
+      </div></details>
     </div>
   </nav>
+  <header class="hero">
+    <div class="shell hero-inner">
+      <p class="eyebrow">TOKYO <i></i> CHRISTMAS 2026</p>
+      <h1>東京聖誕紀行</h1>
+      <p class="dates">12.23 <span>—</span> 12.29 <small>七天六夜・兩人同行</small></p>
+    </div>
+  </header>
   <main class="shell">
-    <noscript><p class="callout">請啟用 JavaScript 以使用日期切換、店家搜尋與行前清單。</p></noscript>
+    <noscript>請啟用 JavaScript 以使用每日行程及地點搜尋。</noscript>
     <section id="trip" aria-labelledby="trip-title">
-      <div class="section-title"><h2 id="trip-title">每日行程</h2><span>12/23–12/29</span></div>
-      <div id="days" class="days" role="tablist" aria-label="選擇行程日期"></div>
-      <div id="day-detail" class="day-detail card" role="tabpanel" tabindex="0"></div>
+      <div class="heading"><h2 id="trip-title">每日行程 <small>ITINERARY</small></h2>
+      <button id="overview" type="button" aria-expanded="false" aria-controls="week">七天總覽</button></div>
+      <div id="week" hidden></div>
+      <div id="days" class="days" role="tablist" aria-label="12 月行程日期"></div>
+      <div id="day-detail" role="tabpanel" tabindex="0"></div>
     </section>
-
     <section id="food" aria-labelledby="food-title">
       <div class="section-title"><h2 id="food-title">這次想吃</h2><span>已訂位 1 間・待核對 1 間</span></div>
-      <p class="section-note">已訂位餐廳列在最前面。太太指定的新宿蘋果糖列為本次必吃；其他候選店家與咖啡廳可視當天行程安排。</p>
+      <p class="section-note">12/27 美術館晚餐已訂，12/28 新橋爐端燒待核對。其餘餐廳可按當天動線挑選。</p>
       <div class="cards">
         <article class="card">
           <p class="kicker"><span class="badge confirmed">已訂位</span>12/27（日）18:00・六本木</p>
@@ -97,7 +100,7 @@
           <h3>明治安田 CAFE 丸の内</h3>
           <p>位於1934年落成的明治生命館1F，保留昔日壽險營業大廳的挑高空間與古典裝飾，可搭配參觀國家重要文化財明治生命館。</p>
           <p><strong>想吃：</strong>咖啡、蛋糕及甜點；價格以官方菜單為準。</p>
-          <p class="muted">建議12/24（四）10:10抵達，爭取10:30開門第一輪入座。通常10:30–18:30，週一、週二公休；現場候位，限時90分鐘。聖誕及年末營業安排待確認。</p>
+          <p class="muted">12/25（五）參觀明治生命館時可順道看看座位。通常10:30–18:30，週一、週二公休；現場候位，限時90分鐘。聖誕及年末營業安排待確認。</p>
           <div class="actions"><a class="primary" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%98%8E%E6%B2%BB%E5%AE%89%E7%94%B0%20CAFE%20%E4%B8%B8%E3%81%AE%E5%86%85" target="_blank" rel="noopener noreferrer">Google Maps</a><a href="https://chatgpt.com/?q=%E8%AB%8B%E7%94%A8%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%E6%95%B4%E7%90%86%E6%9D%B1%E4%BA%AC%E4%B8%B8%E4%B9%8B%E5%85%A7%E3%80%8C%E6%98%8E%E6%B2%BB%E5%AE%89%E7%94%B0%20CAFE%20%E4%B8%B8%E3%81%AE%E5%86%85%E3%80%8D%E6%9C%80%E6%96%B0%E5%AE%98%E6%96%B9%E8%8F%9C%E5%96%AE%E3%80%81%E6%97%A5%E6%96%87%E5%93%81%E5%90%8D%E3%80%81%E5%83%B9%E6%A0%BC%E3%80%81%E5%92%96%E5%95%A1%E5%8F%8A%E7%94%9C%E9%BB%9E%E6%8E%A8%E8%96%A6%EF%BC%8C%E9%99%84%E4%BE%86%E6%BA%90%EF%BC%8C%E7%A2%BA%E8%AA%8D2026%2F12%2F23%E2%80%9329%E7%87%9F%E6%A5%AD%E5%8F%8A%E7%8F%BE%E5%A0%B4%E5%8F%96%E8%99%9F%E6%96%B9%E5%BC%8F%E3%80%82" target="_blank" rel="noopener noreferrer">GPT 菜單介紹</a><a href="https://www.attable.co.jp/cafe/meijiyasuda/" target="_blank" rel="noopener noreferrer">官網及菜單</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=APA+Hotel+Roppongi+Ekimae&amp;destination=%E6%98%8E%E6%B2%BB%E5%AE%89%E7%94%B0%20CAFE%20%E4%B8%B8%E3%81%AE%E5%86%85&amp;travelmode=transit" target="_blank" rel="noopener noreferrer">從飯店查路線</a></div>
           <details><summary>地址與用餐提醒</summary><dl><dt>地址</dt><dd>東京都千代田区丸の内2-1-1 明治生命館1F</dd><dt>交通</dt><dd>二重橋前站3號出口；東京站丸之內南口步行約5分鐘</dd><dt>提醒</dt><dd>午餐及下午茶時段可能長時間候位；上午優先。日期暫定，未變更每日行程。</dd></dl></details>
         </article>
@@ -137,7 +140,7 @@
 
     <section id="shopping" aria-labelledby="shopping-title">
       <div class="section-title"><h2 id="shopping-title">百貨商場</h2><span>依區域整理</span></div>
-      <h3>第一區｜東京站周邊</h3>
+      <h3>東京站周邊</h3>
       <p class="section-note">共 13 處，涵蓋東京站兩側及步行可達的日本橋。點選商場名稱或 Google Maps 即可開啟地圖。聖誕節營業及活動以各館公告為準。</p>
       <h3>八重洲・日本橋｜東京站東側</h3>
       <div class="cards">
@@ -237,7 +240,7 @@
     </section>
 
     <section id="nearby" aria-labelledby="nearby-title">
-      <div class="section-title"><h2 id="nearby-title">六本木 APA 飯店周邊</h2><span>66 處・六本木交差點／Hills／東京中城／麻布十番</span></div>
+      <div class="section-title"><h2 id="nearby-title">六本木 APA 飯店周邊</h2><span><b id="place-total"></b>・六本木交差點／Hills／東京中城／麻布十番</span></div>
       <p class="section-note">以 APA 六本木駅前為中心，依步行時間排列。涵蓋早餐、咖啡、牛舌、牡蠣、鰻魚、超市藥妝、美術館、老舖與散步。步行時間為概估，實際路線請點「飯店出發步行」；聖誕與年末營業依各店公告。</p>
       <p class="callout"><strong>文化重點：</strong>三得利美術館《法華經的藝術》；21_21 DESIGN SIGHT《方丈記》（12/27 起休館）；國立新美術館（12/28 起休館）。<br><strong>生活圈：</strong>交差點及東側約 2–7 分、Hills 約 6–10 分、東京中城約 10–13 分、麻布十番約 15–20 分（回程上坡）。</p>
       <div class="guide-controls">
@@ -256,7 +259,7 @@
     </section>
 
     <section id="lights" aria-labelledby="lights-title">
-      <div class="section-title"><h2 id="lights-title">聖誕燈飾</h2><span>2026 官方公告</span></div>
+      <div class="section-title"><h2 id="lights-title">聖誕燈飾</h2><span>依活動日期篩選</span></div>
       <p class="callout"><strong>先看 12/25 截止的燈飾。</strong> 抵達當晚視體力去六本木。平安夜走代官山、惠比壽和銀座，聖誕節從東京中城八重洲走到 KITTE 丸之內、行幸通和仲通。12/28 仍能看仲通及惠比壽水晶吊燈。</p>
       <div id="light-filters" class="chips" role="group" aria-label="按日期篩選燈飾"></div>
       <div id="light-cards" class="cards"></div>
@@ -266,7 +269,7 @@
       <div class="section-title"><h2 id="stay-title">航班與住宿</h2></div>
       <div id="stay-cards" class="cards"></div>
       <article id="hotel" class="card"><p class="kicker"><span class="badge confirmed">Agoda 已付款</span> 六晚・兩位成人</p><h3>APA Hotel Roppongi Ekimae</h3><p lang="ja">アパホテル〈六本木駅前〉</p><dl><dt>入住與退房</dt><dd>2026/12/23 15:00 起入住，12/29 10:00 前退房。</dd><dt>房型／付款</dt><dd>禁菸雙人房一間，Agoda 已付 NT$23,871.15。當地住宿稅如另收，於現場確認。</dd><dt>地址</dt><dd>東京都港区六本木6-7-8</dd><dt>訂房信聯絡方式</dt><dd><a href="tel:+81354136351">+81-3-5413-6351</a> · <a href="mailto:ahroppek@sunny.apa.co.jp">ahroppek@sunny.apa.co.jp</a></dd><dt>最近車站</dt><dd>六本木站 3 號出口約 1 分鐘。兩個大箱用 4a。</dd></dl><div class="actions"><a href="https://www.google.com/maps/search/?api=1&query=APA+Hotel+Roppongi+Ekimae">住宿地圖</a><a href="https://www.apahotel.com/hotel/syutoken/tokyo/roppongi-ekimae/">APA 官網</a><a href="#nearby">周邊採買與餐廳</a></div></article>
-<article class="card" id="airport-transit"><h3>12/23｜成田 T2 到六本木</h3><p>IT200 表定10:35抵達成田T2。優先搭 TYO-NRT 至東京站，於八重洲午餐，再搭丸之內線到霞關轉日比谷線至六本木，使用電梯；現場買票，先核對每人一件、三邊合計158cm的行李限制。備案：13:10利木津直達Grand Hyatt Tokyo（表定15:00抵達），下一班14:10；尚未購票。</p><p>東京站路線是目前暫定主線；兩個29吋行李先量外部尺寸（含輪與把手），不符巴士限制則改直達利木津。兩條路線均未購票。</p><div class="actions"><a href="https://www.navitime.co.jp/bus/diagram/timelist?arrival=00062544&amp;departure=00009437&amp;line=00017955">T2 至 Grand Hyatt 班次</a><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=Grand%20Hyatt%20Tokyo&amp;destination=APA%20Hotel%20Roppongi%20Ekimae">下車後步行至 APA</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB">成田 T2 定位</a><a href="https://app.notion.com/p/41c7bd23412481e29f83cb7f84781775">去程完整說明</a></div></article></section>
+<article class="card" id="airport-transit"><h3>12/23｜成田 T2 到六本木</h3><p>IT200 表定10:35抵達成田T2。優先搭 TYO-NRT 至東京站，於八重洲午餐，再搭丸之內線到霞關轉日比谷線至六本木，使用電梯；現場買票，先核對<a href="https://tyo-nrt.com/tw/notes">每人一件、三邊合計 158 cm 的行李限制</a>。備案：13:10利木津直達Grand Hyatt Tokyo（表定15:00抵達），下一班14:10；尚未購票。</p><p>東京站路線是目前暫定主線；兩個29吋行李先量外部尺寸（含輪與把手），不符巴士限制則改直達利木津。兩條路線均未購票。</p><div class="actions"><a href="https://www.navitime.co.jp/bus/diagram/timelist?arrival=00062544&amp;departure=00009437&amp;line=00017955">T2 至 Grand Hyatt 班次</a><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=Grand%20Hyatt%20Tokyo&amp;destination=APA%20Hotel%20Roppongi%20Ekimae">下車後步行至 APA</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB">成田 T2 定位</a><a href="https://app.notion.com/p/41c7bd23412481e29f83cb7f84781775">去程完整說明</a></div></article></section>
 <section id="accessible-route" aria-labelledby="route-title">
   <div class="section-title"><h2 id="route-title">12/29｜六本木至東京站電梯路線與 N’EX</h2><span>日本時間</span></div>
   <p class="callout"><strong>10:00 前退房 → 11:00 寄物 → 丸之內・二重橋採買 → 16:30 取件 → 17:03 搭 N’EX 43 號</strong><br>六本木 4a → 霞關轉乘 → 東京站 → 新丸之內大樓 B1。17:54 抵達成田 T2；IT203 19:40 報到截止，20:25 起飛。</p>
@@ -278,7 +281,7 @@
   </article>
   <article class="card">
     <h3>③ 11:00 寄放，16:30 回新丸之內大樓 B1 取件</h3>
-    <p>東京 Metro 東京站下車，搭月台中央電梯至閘門層，出站後沿地下通道指標往「新丸ビル」。ecbo cloak 位於<strong>新丸之內大樓 B1，往丸之內大樓的地下連通道</strong>。在同一處寄取兩個 29 吋行李箱。</p>
+    <p>東京 Metro 東京站下車，搭月台中央電梯至閘門層，從中央改札出站後往 M4–M7、皇居方向，沿行幸地下通路找 M7「新丸ビル」指標。留在 B1，無須走上出口樓梯。ecbo cloak 位於<strong>新丸之內大樓 B1，丸ビル連絡口內</strong>。認藍綠色櫃檯，對面是翠江堂。寄放時出示預約畫面，取件時出示行李照片。</p><p>建議 16:00 結束採買，16:15–16:20 到櫃檯。預約取件時間仍為 16:30，提早到可能需要等候。</p><details><summary>日文問路與領取行李</summary><p lang="ja">新丸ビル地下１階の丸ビル連絡口にある、ecbo cloak の荷物預かり所はどこですか？</p><p lang="ja">預けたスーツケースを２個受け取りに来ました。</p></details><p><a href="https://ecbo.io/20250905_shinmarunouchi_building/">ecbo 官方店面與位置圖</a></p>
     <div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E4%B8%B8%E3%83%93%E3%83%AB+%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E4%B8%B8%E3%81%AE%E5%86%851-5-1">新丸之內大樓地圖</a><a href="https://cloak.ecbo.io/space/Ti7mbkrs">ecbo cloak 店家資訊</a><a href="https://www.marunouchi.com/building/shinmaru/floorguide/?floor=B1">新丸之內大樓 B1 圖</a><a href="https://www.tokyometro.jp/station/tokyo/yardmap/index_print.html">東京 Metro 東京站構內圖</a></div>
   </article>
   <article class="card">
@@ -299,6 +302,7 @@
     <h3>主要支出</h3>
     <dl>
       <dt>已付項目</dt><dd>機票 NT$35,220、六本木住宿 NT$23,871.15、兩趟台灣機場接送 NT$400、兩張 eSIM NT$949。</dd>
+      <dt>12/26 音樂會</dt><dd>日本愛樂《第九》S 席兩張 ¥20,000，手續費 ¥264，已付合計 ¥20,264。</dd>
       <dt>12/29 寄物與特急券</dt><dd>兩箱寄物 ¥2,000、兩人 N’EX 電子特急券 ¥3,460，基本車資另計。</dd>
       <dt>已訂待付</dt><dd>12/27 法式晚餐，兩位 ¥14,080，當天付款。</dd>
     </dl>
@@ -308,12 +312,13 @@
 </section>
         <section id="prepare" aria-labelledby="prepare-title">
       <div class="section-title"><h2 id="prepare-title">帳本與行前管理</h2></div>
-      <p class="section-note">每日行程與交通動線在這個網站；訂單、付款及退款憑證與行前待辦以私人 Notion 為準。</p>
-      <div class="actions"><a href="https://app.notion.com/p/41b7bd23412481d294a2ede6bba3f4d8">開啟 Notion 旅遊帳本</a></div>
+      <p class="section-note">訂單與付款憑證保留在私人 Notion。下方勾選只會儲存在這部裝置的瀏覽器。</p>
+      <div class="task-list" id="tasks"></div>
+      <div class="actions"><a href="https://services.digital.go.jp/visit-japan-web/">Visit Japan Web</a><a href="https://app.notion.com/p/41b7bd23412481d294a2ede6bba3f4d8">開啟 Notion 旅遊帳本</a></div>
     </section>
   
-    <section id="taxrefund" aria-labelledby="taxrefund-title"><div class="section-title"><h2 id="taxrefund-title">退稅懶人包</h2><span>iPhone · VJW · JCB</span></div><style>#taxrefund article{margin:16px 0}#taxrefund li{margin:.65em 0}#taxrefund code{overflow-wrap:anywhere}#taxrefund button{padding:8px;cursor:pointer}#taxrefund label{display:block;margin:10px 0}#taxrefund h3{margin-top:1em}</style><p class="callout">2026/11/1 新制：先付含稅價，出境經海關確認後退款。先完成海關確認，再託運免稅商品。</p><article class="card" id="taxrefund-arrival"><h2>① 12/23 抵達日本</h2><ol><li>入境審查時取得護照上的上陸許可貼紙。</li><li>用 Safari 開啟 <a href="https://services.digital.go.jp/visit-japan-web/">Visit Japan Web</a>，點服務入口後登入自己的帳號。</li><li>進入免稅購物功能，依畫面登錄護照人像資料（如尚未完成）及掃描上陸許可貼紙 QR Code。</li><li>確認可顯示免稅 QR Code。同行者也各自完成登錄。</li></ol><p>不用另外找機場免稅櫃檯。購物時開啟即時 QR Code，並攜帶護照正本。</p></article><article class="card" id="taxrefund-shopping"><h2>② 每次購物結帳</h2><ol><li><b>我：</b>到免稅結帳櫃檯，說 Tax Free。</li><li><b>我：</b>開啟 VJW 免稅 QR Code；不支援時出示護照正本。</li><li><b>店員：</b>掃描資料、登錄商品與金額，建立免稅購買紀錄。我不用自行輸入商品。</li><li><b>我：</b>支付含稅金額。</li><li><b>我：</b>問店員如何退到 JCB 卡，取得收據及退款說明。</li></ol><p>原則同店同日未稅滿 ¥5,000；一般商品與消耗品可合計。要在日本吃掉的食品另行結帳；免稅商品須帶出境。</p><h3>③ 設定 JCB 退款</h3><p><b>A 店員可直接設定：</b>出示 JCB 卡，按指示完成退款設定。</p><p><b>B 給我退稅 QR Code：</b>用相機掃描收據 QR Code，進入業者網站，依指示填寫身分及交易資料，選擇信用卡退款、輸入 JCB 卡資料並確認成功。</p><p><b>C 要求 App：</b>先問能否用網頁；若不能才下載指定 App。</p><p>VJW 不負責綁定所有退款卡。每筆交易確認是否已納入退款帳號；台灣發行 JCB 是否支援依業者而定，必要時使用其他支援卡片。</p><p lang="ja" id="taxrefund-jp">JCBカードで返金を受けたいのですが、どのような手続きが必要ですか？</p><button onclick="navigator.clipboard.writeText(document.getElementById('taxrefund-jp').textContent)">複製日文給店員</button><p>我希望退款至 JCB 信用卡，請問需要辦理什麼手續？</p><h3>④ 每晚回飯店</h3><div id="taxrefund-checks"><label><input type="checkbox"> 拍照備份購物收據</label><label><input type="checkbox"> 拍照備份退稅單、QR Code、交易編號</label><label><input type="checkbox"> 確認每筆交易已設定退款方式</label><label><input type="checkbox"> 紙本收據集中收好</label></div><button onclick="document.querySelectorAll('#taxrefund-checks input').forEach(x=>x.checked=false)">重設每日清單</button></article><article class="card" id="taxrefund-airport"><h2>⑤ 12/29 成田第二航廈</h2><p><strong>先不要託運行李。</strong>到 3F 出境大廳，免稅商品保持可供檢查。</p><ol><li>iPhone「設定」→「Wi-Fi」，連接海關專用網路。<p>SSID：<code>Customs_WiFi_For_TaxRefund</code> <button onclick="navigator.clipboard.writeText('Customs_WiFi_For_TaxRefund')">複製</button></p><p>密碼：<code>jcustoms</code> <button onclick="navigator.clipboard.writeText('jcustoms')">複製</button></p></li><li>Safari 開啟 <a href="https://services.digital.go.jp/visit-japan-web/">VJW</a>，點服務入口後登入。</li><li>進入免稅購物／退稅手續（Refund Procedure），確認購買紀錄，依畫面指示提交海關確認。</li><li>確認完成（Completed）：截圖留存，再去託運行李。若要求人工檢查，帶護照及商品到海關櫃檯；手機失敗則使用自助機或詢問海關。</li><li>同行者有免稅購物紀錄，也須各自完成確認。</li></ol><p>Wi-Fi 資訊及實際介面以機場現場公告為準。建議多留 30 分鐘，非官方等待時間。</p></article><article class="card" id="taxrefund-refund"><h2>⑥ 搭機與回台灣</h2><p>海關確認完成 → 託運 → 安檢 → 出境 → 登機。已設定信用卡退款的交易不用再領現金。</p><p>回台灣後開啟 JCB 發卡銀行 App 查退款；未入帳則到退款業者網站以交易編號查詢。尚未設定退款者依業者期限處理，不要拖延。全部入帳後再丟收據。</p><h3>常用入口</h3><p><a href="https://services.digital.go.jp/visit-japan-web/">VJW</a> · <a href="https://services.digital.go.jp/visit-japan-web/guide/">VJW 官方指南</a> · <a href="https://www.customs.go.jp/">日本海關</a> · <a href="https://www.narita-airport.jp/">成田機場</a> · <a href="https://j-taxrefund.com/">J-TaxRefund</a></p><p class="muted">依本次旅行操作需求整理；各店退款流程及 JCB 支援情況以實際業者指示為準。</p></article></section>
+    <section id="taxrefund" aria-labelledby="taxrefund-title"><div class="section-title"><h2 id="taxrefund-title">退稅懶人包</h2><span>iPhone · VJW · JCB</span></div><style>#taxrefund article{margin:16px 0}#taxrefund li{margin:.65em 0}#taxrefund code{overflow-wrap:anywhere}#taxrefund button{padding:8px;cursor:pointer}#taxrefund label{display:block;margin:10px 0}#taxrefund h3{margin-top:1em}</style><p class="callout">2026/11/1 新制：先付含稅價，出境經海關確認後退款。先完成海關確認，再託運免稅商品。</p><article class="card" id="taxrefund-arrival"><h2>① 12/23 抵達日本</h2><ol><li>入境審查時取得護照上的上陸許可貼紙。</li><li>用 Safari 開啟 <a href="https://services.digital.go.jp/visit-japan-web/">Visit Japan Web</a>，點服務入口後登入自己的帳號。</li><li>進入免稅購物功能，依畫面登錄護照人像資料（如尚未完成）及掃描上陸許可貼紙 QR Code。</li><li>確認可顯示免稅 QR Code。同行者也各自完成登錄。</li></ol><p>不用另外找機場免稅櫃檯。購物時開啟即時 QR Code，並攜帶護照正本。</p></article><article class="card" id="taxrefund-shopping"><h2>② 每次購物結帳</h2><ol><li><b>我：</b>到免稅結帳櫃檯，說 Tax Free。</li><li><b>我：</b>開啟 VJW 免稅 QR Code；不支援時出示護照正本。</li><li><b>店員：</b>掃描資料、登錄商品與金額，建立免稅購買紀錄。我不用自行輸入商品。</li><li><b>我：</b>支付含稅金額。</li><li><b>我：</b>問店員如何退到 JCB 卡，取得收據及退款說明。</li></ol><p>原則同店同日未稅滿 ¥5,000；一般商品與消耗品可合計。要在日本吃掉的食品另行結帳；免稅商品須帶出境。</p><h3>③ 設定 JCB 退款</h3><p><b>A 店員可直接設定：</b>出示 JCB 卡，按指示完成退款設定。</p><p><b>B 給我退稅 QR Code：</b>用相機掃描收據 QR Code，進入業者網站，依指示填寫身分及交易資料，選擇信用卡退款、輸入 JCB 卡資料並確認成功。</p><p><b>C 要求 App：</b>先問能否用網頁；若不能才下載指定 App。</p><p>VJW 不負責綁定所有退款卡。每筆交易確認是否已納入退款帳號；台灣發行 JCB 是否支援依業者而定，必要時使用其他支援卡片。</p><p lang="ja" id="taxrefund-jp">JCBカードで返金を受けたいのですが、どのような手続きが必要ですか？</p><button onclick="navigator.clipboard.writeText(document.getElementById('taxrefund-jp').textContent)">複製日文給店員</button><p>我希望退款至 JCB 信用卡，請問需要辦理什麼手續？</p><h3>④ 每晚回飯店</h3><div id="taxrefund-checks"><label><input type="checkbox"> 拍照備份購物收據</label><label><input type="checkbox"> 拍照備份退稅單、QR Code、交易編號</label><label><input type="checkbox"> 確認每筆交易已設定退款方式</label><label><input type="checkbox"> 紙本收據集中收好</label></div><button onclick="document.querySelectorAll('#taxrefund-checks input').forEach(x=>x.checked=false)">重設每日清單</button></article><article class="card" id="taxrefund-airport"><h2>⑤ 12/29 成田第二航廈</h2><p><strong>先不要託運行李。</strong>到 3F 出境大廳，免稅商品保持可供檢查。</p><ol><li>iPhone「設定」→「Wi-Fi」，連接海關專用網路。<p>SSID：<code>Customs_WiFi_For_TaxRefund</code> <button onclick="navigator.clipboard.writeText('Customs_WiFi_For_TaxRefund')">複製</button></p><p>密碼：<code>jcustoms</code> <button onclick="navigator.clipboard.writeText('jcustoms')">複製</button></p></li><li>Safari 開啟 <a href="https://services.digital.go.jp/visit-japan-web/">VJW</a>，點服務入口後登入。</li><li>進入免稅購物／退稅手續（Refund Procedure），確認購買紀錄，依畫面指示提交海關確認。</li><li>確認完成（Completed）：截圖留存，再去託運行李。若要求人工檢查，帶護照及商品到海關櫃檯；手機失敗則使用自助機或詢問海關。</li><li>同行者有免稅購物紀錄，也須各自完成確認。</li></ol><p>Wi-Fi 資訊及實際介面以機場現場公告為準。建議多留 30 分鐘，非官方等待時間。</p></article><article class="card" id="taxrefund-refund"><h2>⑥ 搭機與回台灣</h2><p>海關確認完成 → 託運 → 安檢 → 出境 → 登機。已設定信用卡退款的交易不用再領現金。</p><p>回台灣後開啟 JCB 發卡銀行 App 查退款；未入帳則到退款業者網站以交易編號查詢。尚未設定退款者依業者期限處理，不要拖延。全部入帳後再丟收據。</p><h3>常用入口</h3><p><a href="https://services.digital.go.jp/visit-japan-web/">VJW</a> · <a href="https://services.digital.go.jp/visit-japan-web/guide/">VJW 官方指南</a> · <a href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm">日本海關</a> · <a href="https://www.narita-airport.jp/">成田機場</a> · <a href="https://j-taxrefund.com/">J-TaxRefund</a></p><p class="muted">依本次旅行操作需求整理；各店退款流程及 JCB 支援情況以實際業者指示為準。</p></article></section>
   </main>
-  <footer class="shell">東京聖誕節 · 2026/12/11 更新</footer>
+  <footer class="shell">第六次東京旅行　·　2026/12/12 更新　<a href="#trip">回每日行程 ↑</a></footer>
 </body>
 </html>
