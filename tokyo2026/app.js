@@ -1,4 +1,4 @@
-import { hotel, flights, lights, days } from './trip-data.js?v=261212d';
+import { hotel, flights, lights, days } from './trip-data.js?v=261212e';
 import { categories, places } from './places.js?v=20261208-nearby66';
 
 const $ = (selector) => document.querySelector(selector);
@@ -33,7 +33,7 @@ const notes = [
   ['聖誕節最後一晚','KITTE、行幸通點燈今天結束。若要取消 12/27 晚餐，免費期限為今天 18:00 前。','查看餐廳','#food'],
   ['出門帶兩張紙票','13:20 入場，14:00 開演。港未來站走 6 號出口連通道，建議 13:00 到音樂廳。','會場交通','https://yokohama-minatomiraihall.jp/access/'],
   ['18:00 法式晚餐','17:20 離開檜町公園，回國立新美術館 3F。Menu Vertical 兩人合計 ¥14,080，現場付款。','晚餐詳情','#food'],
-  ['新橋訂位待核對','出發前核對食べログ的預約狀態。若確認訂位有效，16:00 左右從新宿出發。','餐廳與備案','#food'],
+  ['新宿午餐','12:00 蟹道樂新宿本店暫排兩位，尚未訂位；晚餐自由安排。','餐廳與備案','#food'],
   ['16:00 結束採買','16:15–16:20 先到新丸之內大樓 B1。預約 16:30 取件，17:03 東京站發車，17:54 抵達成田 T2。','寄物與電梯路線','#accessible-route']
 ];
 const paths = {
@@ -160,7 +160,7 @@ const tasks=[
   ['sim','兩張 eSIM 已購，分配手機並確認安裝與起算時間'],
   ['case','量兩個 29 吋行李箱，含輪子及把手，核對巴士限制與託運重量'],
   ['driver','全鋒來回接送已預約，核對派車簡訊與上車地點'],
-  ['table','核對 12/28 新橋うだつ的食べログ訂位狀態'],
+  ['table','確認 12/28 蟹道樂新宿本店午餐訂位'],
   ['bus','12/23 抵達後購買巴士票，依行李尺寸與班次決定路線'],
   ['ticket','12/23 到日本 FamilyMart 領兩張《第九》紙票']
 ];
