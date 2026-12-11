@@ -179,13 +179,13 @@ export const days = [
     {...confirmed('18:00','Brasserie Paul Bocuse Le Musée','國立新美術館3F，兩位已訂位，Menu Vertical ¥7,040／人，兩人¥14,080；免費取消截止12/25 18:00日本時間。','Brasserie Paul Bocuse Le Musée Tokyo'),restaurant:true},
     opt('餐後','六本木散步回飯店','不跨區趕燈飾。',hotelQuery),
   ]},
-  { date: '12/28', weekday: '一', title: '神樂坂・新宿・新橋', stops: [
+  { date: '12/28', weekday: '一', title: '神樂坂・新宿', stops: [
     culture('09:30–10:30','神楽坂・兵庫横丁','暫排花街石板巷弄、料亭外觀。','神楽坂 兵庫横丁'),
     culture('10:30–11:15','毘沙門天 善國寺・赤城神社','江戶寺町歷史與隈研吾參與改造的現代神社。','赤城神社 神楽坂'),
     {...food('12:00–13:30 午餐','蟹道樂 新宿本店','新宿三丁目，2026/11/16重新開幕。午間蟹御膳或招牌蟹火鍋，兩位尚未訂位；熟食優先。備案 Café La Bohème 新宿御苑店。','かに道楽 新宿本店','https://booking.ebica.jp/webrsv/search/e014006701/19522','待訂位'), alternatives: [["Café La Bohème 新宿御苑店","Café La Bohème 新宿御苑"]]},
     food('13:45–14:30 必吃','Pomme d’Amour Tokyo 新宿本店','太太指定蘋果糖，原味、肉桂或季節口味；年末當日營業待核對。','ポムダムールトーキョー 新宿本店','https://www.pommedamourtokyo.com/locations','必吃'),
     culture('14:30–16:00','伊勢丹新宿店','1933年開業的百貨歷史、精品及地下美食。','伊勢丹新宿店'),
-    food('17:00–19:00 待核對','炉端焼 うだつ 新橋店','11/24 有確認信，另有取消紀錄。先核對食べログ，訂位有效才前往。全席可吸菸，想吃烤帆立貝、花魚與蔬菜。','炉端焼 うだつ 新橋店','https://udatsu-shinbashi.owst.jp/','待確認'),
+    opt('17:00 後','晚餐自由安排','依午餐份量及體力，在新宿或回六本木後自由用餐。',hotelQuery),
     {...food('晚餐備案','叙々苑 六本木本店','鎖定燒肉，其他備案六本木 Sicily 或 Steak House Hama；擇一。','叙々苑 六本木本店'), alternatives: [["六本木 Sicily","シシリア 六本木"],["Steak House Hama","ステーキハウス ハマ 六本木本店"]]},
   ]},
   { date: '12/29', weekday: '二', title: '丸之內・二重橋・返台', stops: [
