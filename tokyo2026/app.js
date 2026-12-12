@@ -1,4 +1,4 @@
-import { hotel, flights, lights, days } from './trip-data.js?v=261212e';
+import { hotel, flights, lights, days } from './trip-data.js?v=261212-shibuya1';
 import { categories, places } from './places.js?v=20261208-nearby66';
 
 const $ = (selector) => document.querySelector(selector);
@@ -26,14 +26,14 @@ function link(label, url, primary = false) {
 }
 
 
-const labels = ['六本木','惠比壽','丸之內','橫濱','新美術館','新宿','返台'];
+const labels = ['六本木','澀谷','丸之內','橫濱','新美術館','新宿','返台'];
 const notes = [
   ['領取音樂會紙票','入住後到 FamilyMart 領兩張《第九》紙票。若到得晚，先去櫸坂看燈，回程再領。','機場到飯店','#airport-transit'],
-  ['平安夜市集','惠比壽時計廣場 17:00 開市。逛完再搭日比谷線往銀座，晚餐尚未訂位。','惠比壽燈飾','#lights'],
+  ['12:00 蟹道樂・澀谷公園通店','已訂兩位禁菸桌席，建議 11:45 到 HUMAX 大樓 9 樓。午餐後往代官山，17:00 逛惠比壽聖誕市集。','訂位詳情與地圖','#crab-shibuya'],
   ['聖誕節最後一晚','KITTE、行幸通點燈今天結束。若要取消 12/27 晚餐，免費期限為今天 18:00 前。','查看餐廳','#food'],
   ['出門帶兩張紙票','13:20 入場，14:00 開演。港未來站走 6 號出口連通道，建議 13:00 到音樂廳。','會場交通','https://yokohama-minatomiraihall.jp/access/'],
   ['18:00 法式晚餐','17:20 離開檜町公園，回國立新美術館 3F。Menu Vertical 兩人合計 ¥14,080，現場付款。','晚餐詳情','#food'],
-  ['新宿午餐','12:00 蟹道樂新宿本店暫排兩位，尚未訂位；晚餐自由安排。','餐廳與備案','#food'],
+  ['新宿蘋果糖','午餐先考慮 Café La Bohème 新宿御苑店，尚未訂位。午後到新宿三丁目買蘋果糖，晚餐自由安排。','餐廳與備案','#food'],
   ['16:00 結束採買','16:15–16:20 先到新丸之內大樓 B1。預約 16:30 取件，17:03 東京站發車，17:54 抵達成田 T2。','寄物與電梯路線','#accessible-route']
 ];
 const paths = {
@@ -160,7 +160,6 @@ const tasks=[
   ['sim','兩張 eSIM 已購，分配手機並確認安裝與起算時間'],
   ['case','量兩個 29 吋行李箱，含輪子及把手，核對巴士限制與託運重量'],
   ['driver','全鋒來回接送已預約，核對派車簡訊與上車地點'],
-  ['table','確認 12/28 蟹道樂新宿本店午餐訂位'],
   ['bus','12/23 抵達後購買巴士票，依行李尺寸與班次決定路線'],
   ['ticket','12/23 到日本 FamilyMart 領兩張《第九》紙票']
 ];
