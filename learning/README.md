@@ -310,3 +310,9 @@ GitHub Pages：公開、無教材正文的 index.html 閱讀器
 - GitHub Pages 僅提供介面與題號，完整原題和解答由使用者匯入私有 JSON，保留於瀏覽器 IndexedDB；資料包另附無網路依賴的 HTML。解答預設收合。
 - [專案 README](./soa-fam-samples/README.md)、[QA 狀態](./soa-fam-samples/QA.md) 及 [Rollback 與維護 SOP](./soa-fam-samples/WORKFLOW.md)。
 - QA 紀錄：268 題來源配對與無損原版完整性檢查通過。瀏覽器自動化覆蓋五種寬度，使用者實機與逐式 LaTeX 校對尚待驗收。
+
+## 2026-12-14｜新 Exam PA 講義上站（learning/pa/）
+
+- [PA 入口](https://wesleychen310.github.io/osaka2026/learning/pa/) 已回學習首頁「目前學習」。首批 1.2／1.3／1.4 三節 SOA 考試英文雙語講義，深連結 `?s=1.2` 等。
+- GitHub 只放 shell 與 manifest，無講義正文；講義 HTML 在 Drive owner-only `PA/PA_SOA_lectures`，OAuth 沿用 atpa-modules 模式，standalone HTML 以 Blob iframe 原樣呈現。
+- 狀態 SHELL＋CONTENT（UI 邏輯 mock 通過）；PRIVATE-E2E 與實機版面待 iPhone Safari 驗收。細節見 [PA README](./pa/README.md)。
