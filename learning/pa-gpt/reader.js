@@ -82,6 +82,21 @@ async function listFiles(token) {
   out.sort((a, b) => a.name.localeCompare(b.name, "zh-Hant", {numeric: true, sensitivity: "base"}));
   return out;
 }
+// A remote frame may report a wider layout viewport than its visible host.
+const hostFrame = $("lecture");
+function syncWidth() {
+  if (current && workbook(current.name) && !hostFrame.hidden && hostFrame.clientWidth)
+    hostFrame.contentWindow.postMessage({paWidth:hostFrame.clientWidth}, "*");
+}
+hostFrame.addEventListener("load", syncWidth);
+if (window.ResizeObserver) new ResizeObserver(syncWidth).observe(hostFrame);
+else window.addEventListener("resize", syncWidth);
+const fitFrame = `<script>
+addEventListener("message", function(e) {
+  if (e.source === parent && Number.isInteger(e.data?.paWidth) && e.data.paWidth > 0)
+    document.body.style.maxWidth = e.data.paWidth + "px";
+});
+</script>`;
 async function showLecture(token) {
   if (!current) return;
   const request = ++revision;
@@ -90,7 +105,7 @@ async function showLecture(token) {
   const html = await (await drive("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(current.id) + "?alt=media", token, "下載講義")).text();
   if (revision !== request) return;
   if (blobUrl) URL.revokeObjectURL(blobUrl);
-  blobUrl = URL.createObjectURL(new Blob([html], {type: "text/html;charset=utf-8"}));
+  blobUrl = URL.createObjectURL(new Blob([workbook(current.name) ? html.replace(/<\/html>\s*$/i, fitFrame + "</html>") : html], {type: "text/html;charset=utf-8"}));
   const frame = $("lecture"); if (workbook(current.name)) frame.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox");
   else frame.removeAttribute("sandbox");
   frame.src = blobUrl; frame.hidden = false; $("gate").hidden = true;
