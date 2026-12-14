@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Exam PA</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f6f6f0;--paper:#fff;--ink:#183442;--sub:#536972;--line:#d8e1df;--accent:#006e62;--soft:#e1f3ed;--hot:#ab482c;--grid:#e7edeb;margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+body.night{color-scheme:dark;--bg:#10232b;--paper:#182f38;--ink:#f1f5ef;--sub:#b1c6ca;--line:#37525e;--accent:#80e4c8;--soft:#1f4746;--hot:#ffae88;--grid:#28424b}
+button,select,textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:7px 12px;cursor:pointer}button,select{font-size:14px;font-weight:600;min-height:38px}button:hover,button.active,summary:hover{background:var(--soft);color:var(--accent)}button.main{background:var(--accent);color:var(--paper);border:0}a,b,strong,summary{color:var(--accent)}input,progress{accent-color:var(--accent)}input[type=range],progress{width:100%}progress{height:9px}textarea{display:block;width:100%;min-height:145px;cursor:text;margin:14px 0;font-size:1em}
+header,.flex,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--line);padding:12px max(4%,(100% - 1180px)/2)}small,.muted,figcaption{color:var(--sub);font-size:.86em}small{display:block}label{display:block;cursor:pointer}header label{font-size:13px}main{max-width:1230px;padding:30px 24px;margin:auto;display:grid;grid-template-columns:216px minmax(0,1fr);gap:36px}aside{align-self:start;position:sticky;top:18px}nav{display:grid;margin:18px 0}nav button{text-align:left;border-color:transparent;background:none;padding:10px}nav button.active{box-shadow:inset 3px 0 var(--accent)}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.32}h1{font:600 clamp(1.65em,3.6vw,2.55em)/1.14 Georgia,serif;letter-spacing:-.025em;max-width:15em;margin:.28em 0}h2{font-size:1.55em;margin:8px 0 18px}h3{font-size:1.13em;margin:8px 0 14px}p+p{margin-top:12px}.eyebrow{font:700 12px/1.6 system-ui;letter-spacing:.13em;color:var(--accent)}.hero{background:#103c43;color:#fff;border-radius:18px;padding:clamp(20px,4vw,42px);position:relative;isolation:isolate;overflow:hidden}.hero .eyebrow{color:#a3edd0}.hero p{color:#d8efe8}.hero svg{position:absolute;right:-25px;top:-20%;height:145%;opacity:.48;z-index:-1}
+article,section,details,.note{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:18px 0;padding:clamp(15px,3vw,30px);min-width:0}section{border-top:4px solid var(--accent)}details{padding:14px 18px}summary{cursor:pointer;font-weight:650}details[open]>summary{margin-bottom:14px}.note{background:var(--soft);border:none;padding:15px}.warn{color:var(--hot);font-weight:600}.en{font:1.18em/1.55 Georgia,serif;margin:14px 0}.en span{display:block}.en span:nth-child(2){padding-left:5%}.en span:nth-child(n+3){padding-left:10%}.zh{margin:10px 0}.pair+.pair{border-top:1px solid var(--line);margin-top:18px;padding-top:10px}.pair button{float:right;margin:4px 0 6px 6px}.cn .en,.eng .zh{display:none}.pair{display:flow-root}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}.grid>*{min-width:0}.grid article{margin:0}.formula,pre,.scroll{overflow:auto}.formula{font-size:1.25em;text-align:center;padding:16px;background:var(--soft);border-radius:10px;margin:14px 0}pre{padding:16px;background:#102d37;color:#f4f8ee;border-radius:12px;font: .88em/1.6 ui-monospace,monospace}pre b{color:#8de8d3}pre i{color:#ffc697}svg{display:block;width:100%;height:auto}svg text{fill:var(--ink);font:14px system-ui}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.93em}td,th{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--sub)}footer{display:flex;justify-content:space-between;gap:8px;margin:25px 0 64px}.num{font-size:1.55em;font-weight:650;color:var(--accent)}.chip{font-size:13px;background:var(--soft);color:var(--accent);border-radius:7px;padding:4px 9px}.center{text-align:center}.review{padding:30px 12px;min-height:130px}.tile{text-align:left;background:var(--paper);padding:18px;font-size:1em}.tile small{font-weight:400;margin-top:9px}.tile span{display:block;margin-bottom:8px}
+@media(max-width:850px){main{display:block;padding:12px}aside{position:static}nav{display:flex;flex-wrap:nowrap;overflow:auto;margin:6px 0 12px;gap:2px}nav button{white-space:nowrap}aside progress{width:33%;margin-left:12px}aside small{display:inline}header{padding:9px 12px}header>.eyebrow{display:none}.flex{gap:6px}button,select{padding:6px 9px}.hero svg{opacity:.22}article,section{margin:12px 0}header .flex{width:100%}.en{font-size:1.09em}}
+</style>
+<header><div class="eyebrow" id="brand"></div><div class="flex">
+<select id="lang" aria-label="閱讀語言"><option value="both">雙語</option><option value="eng">English</option><option value="cn">繁中</option></select>
+<button id="sm">A−</button><button id="lg">A＋</button><button id="mode">深色</button>
+<select id="rate" aria-label="朗讀速度"><option>0.75×</option><option>0.9×</option><option selected>1×</option><option>1.2×</option><option>1.5×</option></select><button id="stop">停止朗讀</button></div></header>
+<main><aside><small id="progress"></small><progress id="bar"></progress><nav></nav><small id="msg"></small></aside><div><div id="view"></div><footer></footer></div></main>
+<script>
+// Build privately. Replace the markers with a JSON lesson and trusted widget functions.
+const book=/*LESSON*/, $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)]
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const mark=s=>escapeText(s).replace(/\*([^*]+)\*/g,'<b>$1</b>')
+const pair=([en,zh])=>'<div class="pair"><button aria-label="朗讀英文" onclick="speak(this.nextElementSibling.innerText||this.nextElementSibling.textContent)">▶</button><div class="en" lang="en">'+en.split('|').map(s=>'<span>'+mark(s)+' </span>').join('')+'</div><div class="zh">'+mark(zh)+'</div></div>'
+const link=(url,name)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+name+' ↗</a>'
+let state={}, page=0,ready=false
+function send(action){parent.postMessage({action,book:book.file,state},'*')}
+function save(){if(ready)send('save')}
+function speak(t){if(!window.speechSynthesis)return alert('此瀏覽器未提供朗讀功能');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=parseFloat($('rate').value);speechSynthesis.speak(u)}
+function theme(){document.body.className=(state.dark?'night ':'')+(state.lang||'both');document.body.style.fontSize=(state.size||17)+'px';$('lang').value=state.lang||'both';$('mode').textContent=state.dark?'淺色':'深色';$('rate').value=state.rate||'1×'}
+function pref(k,v){state[k]=v;theme();save()}
+$('sm').onclick=()=>pref('size',Math.max(15,(state.size||17)-1))
+$('lg').onclick=()=>pref('size',Math.min(25,(state.size||17)+1))
+$('mode').onclick=()=>pref('dark',!state.dark)
+$('lang').onchange=e=>pref('lang',e.target.value)
+$('rate').onchange=e=>pref('rate',e.target.value)
+$('stop').onclick=()=>window.speechSynthesis?.cancel()
+function progress(){
+let n=book.pages.length-1,count=book.pages.filter((p,i)=>i&&state['done'+i]).length
+$('progress').textContent='已完成 '+count+' / '+n+' 單元';$('bar').max=n;$('bar').value=count
+document.querySelector('nav').innerHTML=book.pages.map((p,i)=>'<button class="'+(i===page?'active':'')+'" onclick="go('+i+')">'+(state['done'+i]?'✓ ':('0'+i).slice(-2)+'　')+p.nav+'</button>').join('')
+document.querySelector('nav .active').scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function go(i){
+window.speechSynthesis?.cancel();page=i;let p=book.pages[i];state.page=i;save();progress()
+$('view').innerHTML='<div class="eyebrow">'+book.section+'　 /　 '+p.ref+'</div><h2>'+p.title+'</h2>'+p.parts.map(part=>Array.isArray(part)?'<article>'+part.map(pair).join('')+'</article>':part).join('')
+widgets[p.widget]?.()
+document.querySelector('footer').innerHTML=(i?'<button onclick="go('+(i-1)+')">← 上一單元</button>':'')+'<button class="main" onclick="if(page)state[\'done\'+page]=true;go('+((i+1)%book.pages.length)+')">'+(i?i===book.pages.length-1?'完成並回目錄':'完成並繼續 →':'開始學習 →')+'</button>'
+window.scrollTo(0,0)
+}
+const widgets={}
+/*WIDGETS*/
+$('brand').textContent=book.brand
+function start(s){if(ready)return;state=s;ready=true;theme();go(book.pages[s.page]?s.page:0)}
+window.addEventListener('message',e=>{if(e.source!==parent||e.data?.book!==book.file)return;if(e.data.storageError){$('msg').textContent='瀏覽器儲存受限';start({})}else if(e.data.state)start(e.data.state)})
+if(parent===window)start({});else{send('read');setTimeout(()=>{if(!ready){$('msg').textContent='本次進度僅暫存';start({})}},1800)}
+</script></html>

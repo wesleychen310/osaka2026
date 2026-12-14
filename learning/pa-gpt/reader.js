@@ -28,12 +28,30 @@ function clearToken() {
 }
 
 function label(name) { return name.replace(/\.html?$/i, ""); }
+// Standalone workbooks use opaque origins. Only their bounded study state crosses the frame.
+const workbook = name => /^PA-\d+(?:\.\d+)+\.html$/i.test(name);
+let revision = 0;
+window.addEventListener("message", e => {
+  const frame = $("lecture");
+  if (!current || !workbook(current.name) || e.source !== frame.contentWindow ||
+      e.origin !== "null" || frame.hidden || !e.data || e.data.book !== current.name) return;
+  const key = "pa.study.v1." + current.id;
+  try {
+    if (e.data.action === "read") {
+      e.source.postMessage({book:current.name, state:JSON.parse(localStorage.getItem(key)||"{}")}, "*");
+    } else if (e.data.action === "save") {
+      const raw = JSON.stringify(e.data.state);
+      if (raw.length > 180000) throw Error();
+      localStorage.setItem(key, raw);
+    }
+  } catch { e.source.postMessage({book:current.name, storageError:true}, "*"); }
+});
 function renderNav() {
   const nav = $("sections"); nav.textContent = "";
   for (const f of files) {
     const a = document.createElement("a");
     a.href = "?f=" + encodeURIComponent(f.name);
-    a.textContent = label(f.name); a.title = f.name;
+    a.textContent = workbook(f.name) ? "§ " + label(f.name).slice(3) : label(f.name); a.title = f.name;
     if (current && f.id === current.id) a.setAttribute("aria-current", "page");
     a.addEventListener("click", ev => { ev.preventDefault(); history.pushState(null, "", a.href); select(f); });
     nav.appendChild(a);
@@ -66,12 +84,16 @@ async function listFiles(token) {
 }
 async function showLecture(token) {
   if (!current) return;
+  const request = ++revision;
   $("gate").hidden = false; $("lecture").hidden = true; $("retry").hidden = true; $("empty").hidden = true;
   status("正在載入 " + label(current.name) + "…");
   const html = await (await drive("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(current.id) + "?alt=media", token, "下載講義")).text();
+  if (revision !== request) return;
   if (blobUrl) URL.revokeObjectURL(blobUrl);
   blobUrl = URL.createObjectURL(new Blob([html], {type: "text/html;charset=utf-8"}));
-  const frame = $("lecture"); frame.src = blobUrl; frame.hidden = false; $("gate").hidden = true;
+  const frame = $("lecture"); if (workbook(current.name)) frame.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox");
+  else frame.removeAttribute("sandbox");
+  frame.src = blobUrl; frame.hidden = false; $("gate").hidden = true;
   document.title = label(current.name) + "｜Exam PA GPT 版";
 }
 function fail(e) {
@@ -79,10 +101,11 @@ function fail(e) {
   status((e && e.message) || "講義載入失敗，請再試一次。");
 }
 function select(f) {
+  ++revision;
   current = f; renderNav();
   const saved = loadSaved();
   if (saved) showLecture(saved).catch(fail);
-  else status("請使用擁有私人講義存取權的 Google 帳號登入。");
+  else { $("lecture").hidden=true; $("gate").hidden=false; status("請重新登入以讀取講義。"); }
 }
 async function loadFolder(token) {
   $("gate").hidden = false; $("lecture").hidden = true; $("retry").hidden = true; $("empty").hidden = true;

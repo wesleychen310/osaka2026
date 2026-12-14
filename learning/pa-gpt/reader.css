@@ -19,3 +19,12 @@ button.ghost{background:#fff;color:#1d4ed8}
 [hidden]{display:none!important}
 .zone{font-weight:700;color:#1d4ed8;border:1px solid #1d4ed8;border-radius:999px;padding:4px 10px;font-size:.85rem;white-space:nowrap}
 .empty{text-align:left;line-height:1.6;color:#374151;font-size:.95rem;margin-top:10px}.empty a{color:#1d4ed8}code{background:#eef2f7;padding:1px 5px;border-radius:5px}
+
+.bar{background:#122d37;color:white;border:0;gap:12px;padding-block:6px}
+.bar .back{color:#cff1e7;font-size:14px}
+.zone{font-size:12px;letter-spacing:.08em}
+#sections{flex:1;flex-wrap:nowrap;overflow:auto;min-width:88px}
+#sections a{white-space:nowrap;background:transparent;color:white;border-color:#536b71;font-size:14px}
+#sections a[aria-current=page]{color:#123139;background:#9fe6cc;border-color:transparent}
+
+.bar .zone{color:#abe4d5;border-color:#53777a}
