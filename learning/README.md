@@ -316,3 +316,9 @@ GitHub Pages：公開、無教材正文的 index.html 閱讀器
 - [PA 入口](https://wesleychen310.github.io/osaka2026/learning/pa/) 已回學習首頁「目前學習」。首批 1.2／1.3／1.4 三節 SOA 考試英文雙語講義，深連結 `?s=1.2` 等。
 - GitHub 只放 shell 與 manifest，無講義正文；講義 HTML 在 Drive owner-only `PA/PA_SOA_lectures`，OAuth 沿用 atpa-modules 模式，standalone HTML 以 Blob iframe 原樣呈現。
 - 狀態 SHELL＋CONTENT（UI 邏輯 mock 通過）；PRIVATE-E2E 與實機版面待 iPhone Safari 驗收。細節見 [PA README](./pa/README.md)。
+
+## 2026-12-14｜Exam PA 分 Muse 版與 GPT 版
+
+- 使用者要求 GPT 講義另開一區、與 Muse 版分清楚。學習首頁「目前學習」現有兩張卡：**Exam PA｜Muse 版**（`learning/pa/`，Drive `PA/PA_SOA_lectures`，manifest 1.2／1.3／1.4，網址與講義本體未動）與 **Exam PA｜GPT 版**（`learning/pa-gpt/`，Drive owner-only `PA/PA_GPT_lectures`）。
+- GPT 版無 manifest：OAuth（既有 client、`drive.readonly`）登入後動態列出該資料夾直屬未刪除的 HTML、檔名自然排序、Blob iframe 原樣呈現；把 HTML 放進資料夾即入住，不必改 GitHub。公開 repo 無講義正文。
+- 狀態：GPT 版 SHELL、CONTENT 空（建立時查無 GPT 講義，未搬入任何內容）、PRIVATE-E2E 待 iPhone 實機驗收，未標 COMPLETE。細節見 [PA GPT 版 README](./pa-gpt/README.md) 與 [PA Muse 版 README](./pa/README.md)。

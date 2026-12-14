@@ -1,4 +1,4 @@
-# Exam PA｜SOA 考試英文雙語講義
+# Exam PA｜Muse 版（SOA 考試英文雙語講義）
 
 建立：2026-12-14。取代同日移除的舊 `learning/actex-pa/` 研讀稿，內容重新製作，不沿用舊進度。
 
@@ -26,3 +26,5 @@
 
 - 2026-12-14：JS 語法與 manifest JSON 檢查通過；本機 mock Drive 回應驗證深連結 `?s=1.3` 載入正確講義、章節切換至 1.4、403 時顯示錯誤與重試。本機無瀏覽器，390／768px 未做像素量測；shell 為 flex＋wrap 工具列與全寬 iframe，講義本身已是手機友善 standalone。
 - 狀態：SHELL＋CONTENT；UI-QA 僅邏輯 mock，**PRIVATE-E2E 與實機版面待使用者 iPhone Safari 真實 Google OAuth 驗收**，未標 COMPLETE。
+
+- 2026-12-14：首頁與 shell 明確標示「Muse 版」；GPT 製作的講義另在 `learning/pa-gpt/` 與 Drive `PA/PA_GPT_lectures`，兩區選單、manifest／設定與 Drive 資料夾完全分開。本區網址、Drive 資料夾與講義本體未搬動、未修改。
