@@ -110,7 +110,7 @@ window.addEventListener("popstate", () => {
 });
 async function main() {
   try {
-    const res = await fetch("./manifest.json?v=20261214-1", {cache: "no-store"});
+    const res = await fetch("./manifest.json?v=20261214-2", {cache: "no-store"});
     if (!res.ok) throw new Error("章節清單載入失敗（HTTP " + res.status + "）。");
     sections = (await res.json()).sections || [];
     if (!sections.length) throw new Error("章節清單是空的。");

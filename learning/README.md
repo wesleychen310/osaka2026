@@ -322,3 +322,9 @@ GitHub Pages：公開、無教材正文的 index.html 閱讀器
 - 使用者要求 GPT 講義另開一區、與 Muse 版分清楚。學習首頁「目前學習」現有兩張卡：**Exam PA｜Muse 版**（`learning/pa/`，Drive `PA/PA_SOA_lectures`，manifest 1.2／1.3／1.4，網址與講義本體未動）與 **Exam PA｜GPT 版**（`learning/pa-gpt/`，Drive owner-only `PA/PA_GPT_lectures`）。
 - GPT 版無 manifest：OAuth（既有 client、`drive.readonly`）登入後動態列出該資料夾直屬未刪除的 HTML、檔名自然排序、Blob iframe 原樣呈現；把 HTML 放進資料夾即入住，不必改 GitHub。公開 repo 無講義正文。
 - 狀態：GPT 版 SHELL、CONTENT 空（建立時查無 GPT 講義，未搬入任何內容）、PRIVATE-E2E 待 iPhone 實機驗收，未標 COMPLETE。細節見 [PA GPT 版 README](./pa-gpt/README.md) 與 [PA Muse 版 README](./pa/README.md)。
+
+## 2026-12-14｜Exam PA Muse 版補 1.1（learning/pa/）
+
+- Muse 版補做 1.1 Basic Terminology（基本術語）新版講義並上站，現為 1.1／1.2／1.3／1.4 四節，深連結 `?s=1.1` 等；manifest 1.1 排第一，未帶 `?s=` 時預設 1.1。
+- GitHub 只更新 shell 版本參數、manifest、首頁 Muse 卡與 README，無講義正文；講義 HTML 在 Drive owner-only `PA/PA_SOA_lectures`（上傳後讀回大小／MD5／權限確認）。既有 1.2／1.3／1.4 本體未修改，GPT 版（`learning/pa-gpt/` 與其 Drive 資料夾）未動。
+- 狀態 SHELL＋CONTENT；PRIVATE-E2E 與實機版面待 iPhone Safari 驗收，未標 COMPLETE。細節與 rollback 見 [PA Muse 版 README](./pa/README.md)。
