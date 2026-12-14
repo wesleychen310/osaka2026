@@ -328,3 +328,9 @@ GitHub Pages：公開、無教材正文的 index.html 閱讀器
 - Muse 版補做 1.1 Basic Terminology（基本術語）新版講義並上站，現為 1.1／1.2／1.3／1.4 四節，深連結 `?s=1.1` 等；manifest 1.1 排第一，未帶 `?s=` 時預設 1.1。
 - GitHub 只更新 shell 版本參數、manifest、首頁 Muse 卡與 README，無講義正文；講義 HTML 在 Drive owner-only `PA/PA_SOA_lectures`（上傳後讀回大小／MD5／權限確認）。既有 1.2／1.3／1.4 本體未修改，GPT 版（`learning/pa-gpt/` 與其 Drive 資料夾）未動。
 - 狀態 SHELL＋CONTENT；PRIVATE-E2E 與實機版面待 iPhone Safari 驗收，未標 COMPLETE。細節與 rollback 見 [PA Muse 版 README](./pa/README.md)。
+
+## 2026-12-15｜Exam PA Muse 版補 1.5（learning/pa/）
+
+- Muse 版補上 1.5 Review Problems（章末複習）原創章末複習講義並上站，現為 1.1／1.2／1.3／1.4／1.5 五節，深連結 `?s=1.5` 等；manifest 1.5 排最後，未帶 `?s=` 時預設仍為 1.1。
+- GitHub 只更新 shell 版本參數、manifest、首頁 Muse 卡與 README，無講義正文；講義 HTML 在 Drive owner-only `PA/PA_SOA_lectures`（上傳後讀回大小／MD5／權限確認）。既有 1.1／1.2／1.3／1.4 本體未修改，GPT 版（`learning/pa-gpt/` 與其 Drive 資料夾）未動。
+- 狀態 SHELL＋CONTENT；PRIVATE-E2E 與實機版面待 iPhone Safari 驗收，未標 COMPLETE。細節與 rollback 見 [PA Muse 版 README](./pa/README.md)。
