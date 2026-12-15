@@ -8,8 +8,8 @@
   <meta name="description" content="2026 東京聖誕節七日行程、六本木 APA 住宿、成田機場交通與聖誕燈飾。">
   <title>東京聖誕紀行｜2026.12.23 – 12.29</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23faf7f1'/%3E%3Cpath d='M20 2Q20 20 38 20Q20 20 20 38Q20 20 2 20Q20 20 20 2' fill='%23a4773c'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=261215-light2">
-  <script type="module" src="app.js?v=261215-light2"></script>
+  <link rel="stylesheet" href="style.css?v=261215-light3">
+  <script type="module" src="app.js?v=261215-light3"></script>
 </head>
 <body>
   <a class="skip" href="#trip">跳至主內容</a>
@@ -253,7 +253,7 @@
         <label for="search">搜尋店家與景點</label>
         <input id="search" type="search" placeholder="例如 牡蠣、牛舌、虎屋、美術館" autocomplete="off">
         <div id="quick-categories" class="chips" role="group" aria-label="快速索引"></div>
-        <div id="categories" class="chips" role="group" aria-label="店家分類"></div>
+        <details id="more-categories"><summary id="more-categories-label">更多細分類</summary><div id="categories" class="chips" role="group" aria-label="店家分類"></div></details>
         <div class="filter-row">
           <label for="area">街區</label><select id="area"><option value="">全部街區</option></select>
           <label for="walk-limit">步行</label><select id="walk-limit"><option value="">不限</option><option value="5">5 分內</option><option value="10">10 分內</option><option value="15">15 分內</option><option value="20">20 分內</option></select>
@@ -307,10 +307,10 @@
   <article class="card">
     <h3>主要支出</h3>
     <dl>
-      <dt>已付項目</dt><dd>機票 NT$35,220、六本木住宿 NT$23,871.15、兩趟台灣機場接送 NT$400、兩張 eSIM NT$949。</dd>
-      <dt>12/26 音樂會</dt><dd>日本愛樂《第九》S 席兩張 ¥20,000，手續費 ¥264，已付合計 ¥20,264。</dd>
-      <dt>12/29 寄物與特急券</dt><dd>兩箱寄物 ¥2,000、兩人 N’EX 電子特急券 ¥3,460，基本車資另計。</dd>
-      <dt>已訂待付</dt><dd>12/24 澀谷蟹道樂午餐，兩位當天點餐，金額依實際消費。<br>12/27 法式晚餐，兩位 ¥14,080，當天付款。</dd>
+      <dt>已付項目</dt><dd>機票 <strong class="amount">NT$35,220</strong>、六本木住宿 <strong class="amount">NT$23,871.15</strong>、兩趟台灣機場接送 <strong class="amount">NT$400</strong>、兩張 eSIM <strong class="amount">NT$949</strong>。</dd>
+      <dt>12/26 音樂會</dt><dd>日本愛樂《第九》S 席兩張 <strong class="amount">¥20,000</strong>，手續費 <strong class="amount">¥264</strong>，已付合計 <strong class="amount">¥20,264</strong>。</dd>
+      <dt>12/29 寄物與特急券</dt><dd>兩箱寄物 <strong class="amount">¥2,000</strong>、兩人 N’EX 電子特急券 <strong class="amount">¥3,460</strong>，基本車資另計。</dd>
+      <dt>已訂待付</dt><dd>12/24 澀谷蟹道樂午餐，兩位當天點餐，金額依實際消費。<br>12/27 法式晚餐，兩位 <strong class="amount">¥14,080</strong>，當天付款。</dd>
     </dl>
     <p>應計總額與付款明細請見旅遊帳本。去程巴士與回程 JR 基本車資另計。</p>
     <div class="actions"><a href="https://app.notion.com/p/41b7bd23412481d294a2ede6bba3f4d8">開啟旅遊帳本</a></div>
