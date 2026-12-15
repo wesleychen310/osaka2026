@@ -1,5 +1,5 @@
-import { hotel, flights, lights, days } from './trip-data.js?v=261215-journal1';
-import { categories, places } from './places.js?v=261215-journal1';
+import { hotel, flights, lights, days } from './trip-data.js?v=261214-flex1';
+import { categories, places } from './places.js?v=20261208-nearby66';
 
 const $ = (selector) => document.querySelector(selector);
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
@@ -22,11 +22,8 @@ function directions(origin, destination, travelmode) {
 const hotelQuery = hotel.query + ' ' + hotel.address;
 
 function link(label, url, primary = false) {
-  const isMap = String(url).includes('google.com/maps');
-  const cls = isMap ? 'maps-button' : primary ? 'primary' : '';
-  return `<a ${cls ? `class="${cls}"` : ''} href="${escape(url)}" target="_blank" rel="noopener noreferrer">${isMap ? icon('map') : ''}${escape(label)}</a>`;
+  return `<a ${primary ? 'class="primary"' : ''} href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
 }
-const mapButton = (label, query) => link(label, maps(query), true);
 
 
 const labels = ['六本木','澀谷','丸之內','橫濱','新美術館','新宿','返台'];
@@ -68,69 +65,24 @@ toggleWeek(false);
 overview.onclick = () => toggleWeek(week.hidden);
 week.innerHTML = days.map((d,i) => `<button type="button" data-index="${i}"><span>${d.date}（${d.weekday}）</span><b>${escape(d.title)}</b>${icon('arrow')}</button>`).join('');
 const links = [['map','回飯店','https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(hotelQuery)],['plane','航班與住宿','#stay'],['train','回程電梯路線','#accessible-route'],['bag','退稅懶人包','#taxrefund'],['book','行前清單','#prepare']];
-const quickLinks = links.map(([key,name,url])=>`<a href="${escape(url)}" ${url.startsWith('http')?'target="_blank" rel="noopener noreferrer"':''}>${icon(key)}${name}${icon('arrow')}</a>`).join('');
-
-const APA='アパホテル〈六本木駅前〉 東京都港区六本木6-7-8', EXIT4A='メトロシティ六本木 東京都港区六本木7-14-11', NRT='成田空港 第2ターミナル', TPE='桃園國際機場 第一航廈';
-const mapSets = {
- '全鋒送機':[['桃園 T1',TPE]], '全鋒接機':[['桃園 T1',TPE]],
- '台灣虎航 IT200':[['桃園 T1',TPE],['成田 T2',NRT]],
- 'TYO-NRT 巴士 → 東京站':[['成田 T2 巴士站','成田空港 第2ターミナル バスのりば'],['東京站','東京駅'],['備案・Grand Hyatt','グランド ハイアット 東京']],
- '東京站 → 霞關 → 六本木':[['東京 Metro 東京站','東京メトロ 東京駅'],['霞關站','霞ケ関駅'],['六本木 4a',EXIT4A],['APA 飯店',APA]],
- '六本木 → 中目黑 → 澀谷':[['六本木站','六本木駅'],['中目黑站','中目黒駅'],['澀谷・八公口','渋谷駅 ハチ公口']],
- '澀谷十字路口・公園通':[['澀谷十字路口','渋谷スクランブル交差点'],['公園通','渋谷公園通り 宇田川町']],
- '澀谷 → 代官山':[['澀谷站','渋谷駅'],['代官山站','代官山駅']],
- '代官山 → 惠比壽花園廣場':[['代官山站','代官山駅'],['JR 惠比壽東口','JR恵比寿駅 東口'],['惠比壽花園廣場','恵比寿ガーデンプレイス']],
- '惠比壽 → 銀座':[['惠比壽站','東京メトロ 恵比寿駅'],['銀座站','銀座駅']],
- '銀座晚餐・現場機動':[['候選・銀座 楸','銀座 楸 ひさぎ'],['候選・牛舌利助','牛たん 利助 銀座']],
- '日本橋三越本店・三井本館':[['日本橋三越本店','日本橋三越本店'],['三井本館','三井本館 日本橋']],
- 'KITTE／丸之內午餐・現場機動':[['KITTE 丸之內','KITTE 丸の内'],['候選・駒形前川','駒形前川 丸の内店'],['候選・萬作','宮崎料理 万作 KITTE 丸の内']],
- '丸の内ブリックスクエア・三菱一号館':[['Brick Square','丸の内ブリックスクエア'],['三菱一号館','三菱一号館 丸の内']],
- 'ROSETTE｜明治生命館':[['ROSETTE・明治生命館','ROSETTE 明治生命館 丸の内']],
- '二重橋廣場':[['二重橋 Square','二重橋スクエア 丸の内'],['二重橋前站','二重橋前駅']],
- '六本木 → 中目黑 → 港未來':[['六本木站','六本木駅'],['中目黑站','中目黒駅'],['港未來站','みなとみらい駅 横浜']],
- '港未來海濱散步':[['臨港公園','臨港パーク 横浜'],['少走・皇后廣場','クイーンズスクエア横浜']],
- '港未來 → 中目黑 → 六本木':[['港未來站','みなとみらい駅 横浜'],['中目黑站','中目黒駅'],['六本木站','六本木駅'],['候選・表參道 Hills','表参道ヒルズ 神宮前 東京']],
- '檜町公園・東京ミッドタウン':[['檜町公園','檜町公園'],['東京中城','東京ミッドタウン 六本木']],
- 'Brasserie Paul Bocuse Le Musée':[['Bocuse・國立新美術館 3F','ブラッスリー ポール・ボキューズ ミュゼ 東京都港区六本木7-22-2 国立新美術館 3F']],
- '毘沙門天 善國寺・赤城神社':[['善國寺','毘沙門天 善国寺 神楽坂'],['赤城神社','赤城神社 神楽坂']],
- 'Café La Bohème 新宿御苑店':[['Café La Bohème','Café La Bohème 新宿御苑店']],
- '晚餐自由安排':[],
- '六本木 → 霞關 → 東京站':[['六本木 4a',EXIT4A],['霞關站','霞ケ関駅'],['東京 Metro 東京站','東京メトロ 東京駅']],
- 'ecbo cloak 寄放行李':[['新丸之內大樓 B1','新丸ビル 東京都千代田区丸の内1-5-1']],
- '取回兩個行李箱':[['新丸之內大樓 B1','新丸ビル 東京都千代田区丸の内1-5-1']],
- '新丸之內大樓・丸之內大樓':[['新丸ビル','新丸の内ビルディング'],['丸ビル','丸の内ビルディング']],
- '丸之內仲通・丸之內 Brick Square':[['丸之內仲通','丸の内仲通り 東京'],['Brick Square','丸の内ブリックスクエア'],['侯布雄精品店','ラ ブティック ドゥ ジョエル・ロブション 丸の内ブリックスクエア店']],
- 'N’EX 成田特快 43 號':[['JR 東京站地下中央口','JR 東京駅 丸の内地下中央口'],['空港第2ビル站','空港第2ビル駅'],['成田 T2',NRT]],
- '台灣虎航 IT203':[['成田 T2',NRT],['桃園 T1',TPE]],
-};
+const quickLinks = links.map(([key,name,url])=>`<a href="${escape(url)}">${icon(key)}${name}${icon('arrow')}</a>`).join('');
 function row(stop) {
   const {time, title, note, status, query, official, restaurant, alternatives} = stop;
   const isFixed = status === '已確認';
-  const type = ['取回兩個行李箱','成田機場報到及退稅'].includes(title) ? 'fixed deadline' : isFixed ? 'fixed' : status.startsWith('待') ? 'pending' : '';
+  const type = isFixed ? 'fixed' : status.startsWith('待') ? 'pending' : '';
   const label = ({'文化重點':'景點','候選':'彈性','鎖定餐廳':'用餐候選','餐飲候選':'用餐候選','待確認':'待核對'})[status] || status;
-  const placeMaps = mapSets[title] ?? (query ? [['Google Maps', query]] : []);
   const actions = [
-    ...placeMaps.map(([name,q]) => mapButton(name,q)),
+    query ? `<a target="_blank" rel="noopener noreferrer" href="${escape(maps(query))}">${icon('map')}Google Maps</a>` : '',
     restaurant ? link('GPT 菜單',gptMenuUrl(query||title)) : '',
     official ? link('官方資訊 ↗',official) : ''
   ].join('');
   return `<li class="${type}"><div class="point">${icon(isFixed?'star':'clock')}</div><div class="body">
     <div class="when"><time>${escape(time)}</time><span>${escape(label)}</span></div>
-    <h4>${placeMaps.length===1 ? `<a class="place-title" href="${escape(maps(placeMaps[0][1]))}" target="_blank" rel="noopener noreferrer">${escape(title)}</a>` : escape(title)}</h4><p>${escape(note)}</p>
+    <h4>${escape(title)}</h4><p>${escape(note)}</p>
     ${actions?`<div class="actions">${actions}</div>`:''}
-    ${alternatives?.length?`<details><summary>其他餐廳（${alternatives.length}）</summary>${alternatives.map(([name,q])=>`<div class="actions">${mapButton(name,q)} ${link('GPT 菜單',gptMenuUrl(q))}</div>`).join('')}</details>`:''}
+    ${alternatives?.length?`<details><summary>其他餐廳（${alternatives.length}）</summary>${alternatives.map(([name,q])=>`<div class="actions">${link(name+' 地圖',maps(q))} ${link('GPT 菜單',gptMenuUrl(q))}</div>`).join('')}</details>`:''}
   </div></li>`;
 }
-
-const chapterImages=[
- ['https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Tokyo_Tower%2C_Minato_City.jpg/960px-Tokyo_Tower%2C_Minato_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20251230092608','夜色中的東京鐵塔與港區高樓','東京タワー・港区','六本木 — 東京タワー'],
- ['https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Shibuya_Crossing._Tokyo._%2843460991501%29.jpg/960px-Shibuya_Crossing._Tokyo._%2843460991501%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20240421220532','澀谷站八公口前的十字路口','渋谷スクランブル交差点','渋谷 — 代官山 — 恵比寿 — 銀座'],
- ['https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Tokyo_Station_City_%28234809375%29.jpeg/960px-Tokyo_Station_City_%28234809375%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20260423051852','KITTE 一帶的東京夜景','丸の内・KITTE','日本橋 — 丸の内 — 二重橋'],
- ['https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/FujiXeroxBuilding.jpg/960px-FujiXeroxBuilding.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20190125120212','橫濱港未來的建築','みなとみらい・横浜','横浜みなとみらい'],
- ['https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/National_Art_Center%2C_Tokyo_-_DSC06720.JPG/960px-National_Art_Center%2C_Tokyo_-_DSC06720.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20150221211535','國立新美術館室內','国立新美術館・六本木','国立新美術館 — 乃木坂'],
- ['https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Evening_view_-_Kagurazaka%2C_Tokyo_-_DSC04515.jpg/960px-Evening_view_-_Kagurazaka%2C_Tokyo_-_DSC04515.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20160831200638','神樂坂傍晚街景','神楽坂','神楽坂 — 新宿'],
- ['https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Tokyo_Station_Marunouchi_Building_Night_view1_201912.jpg/960px-Tokyo_Station_Marunouchi_Building_Night_view1_201912.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20200330154631','東京站丸之內站舍夜景','東京駅・丸の内','丸の内 — 二重橋 — 成田'],
-];
 let activeIndex = -1;
 function showDay(index, focus=false) {
   activeIndex = index;
@@ -142,16 +94,14 @@ function showDay(index, focus=false) {
   const panel = $('#day-detail');
   panel.setAttribute('aria-labelledby',tabs[index].id);
   const [tip,desc,title,url]=notes[index];
-  const [img,alt,caption,routeJp]=chapterImages[index];
-  panel.innerHTML = `<div class="chapter"><figure><img src="${escape(img)}" alt="${escape(alt)}" loading="${index?'lazy':'eager'}"><figcaption>${escape(caption)}</figcaption></figure>
-    <div class="chapter-copy"><span class="day-no">DAY 0${index+1} · ${escape(day.date)}（${escape(day.weekday)}）</span><div class="big-date">${escape(day.date.slice(3))}</div><h3>${escape(day.title)}</h3><p class="route-jp" lang="ja">${escape(routeJp)}</p><p>${escape(desc)}</p></div></div>
-    <div class="day-body"><div class="schedule"><ol class="timeline">${day.stops.map(row).join('')}</ol>
-      <div class="pager">${index?`<button data-index="${index-1}">← ${days[index-1].date} ${labels[index-1]}</button>`:''}
-      ${index<6?`<button data-index="${index+1}">${days[index+1].date} ${labels[index+1]} →</button>`:'<a href="#trip">回到日期 ↑</a>'}</div></div>
+  panel.innerHTML = `<div class="day-title"><span>DAY 0${index+1}</span><h3>${escape(day.title)}</h3></div>
     <aside>
-      <div class="memo"><div class="memo-label">${icon('star')} 今日提醒</div><h4>${tip}</h4><p>${desc}</p><a href="${url}" ${url.startsWith('http')?'target="_blank" rel="noopener noreferrer"':''}>${title} ${icon('arrow')}</a></div>
+      <div class="memo"><div class="memo-label">${icon('star')} 今日提醒</div><h4>${tip}</h4><p>${desc}</p><a href="${url}">${title} ${icon('arrow')}</a></div>
       <div class="quick"><h4>旅途捷徑</h4>${quickLinks}</div>
-    </aside></div>`;
+    </aside>
+    <div class="schedule"><ol class="timeline">${day.stops.map(row).join('')}</ol>
+      <div class="pager">${index?`<button data-index="${index-1}">← ${days[index-1].date} ${labels[index-1]}</button>`:''}
+      ${index<6?`<button data-index="${index+1}">${days[index+1].date} ${labels[index+1]} →</button>`:'<a href="#trip">回到日期 ↑</a>'}</div></div>`;
   if(focus) tabs[index].focus({preventScroll:true});
 }
 function pick(index,focus=false,scroll=false) {
@@ -234,7 +184,7 @@ const quickGroups = {
   '日常採買': ['超市', '便利商店', '藥妝', 'ATM'],
   '美術與文化': ['美術館', '文化', '神社', '建築', '展望台'],
   '逛街與散步': ['購物', '散步', '燈飾', '老舖', '工藝'],
-  '交通': ['車站'],
+  '交通': ['車站', '機場巴士'],
 };
 const filterButtons = (values, all) => ['', ...values].map((value) => `
   <button type="button" data-category="${escape(value)}" aria-pressed="${value === ''}">${escape(value || all)}</button>`).join('');
@@ -264,7 +214,7 @@ function placeCard(place) {
   ].filter(([, value]) => value);
   return `<article class="card place">
     <p class="kicker">${escape(place.kinds.join('・'))} · ${escape(place.area)}</p>
-    <h3><a class="place-title" href="${escape(maps(query))}" target="_blank" rel="noopener noreferrer">${escape(place.name)}</a></h3>
+    <h3>${escape(place.name)}</h3>
     <p class="jp" lang="ja">${escape(place.japanese)}</p>
     ${walk ? `<p class="walk-text">${escape(walk)}</p>` : ''}
     <p>${escape(place.note)}</p>
@@ -328,7 +278,7 @@ renderPlaces();
 
 const lightCard = (light) => `<article class="card">
   <p class="kicker">${escape(light.area)} · 最後一天 ${escape(light.through)}</p>
-  <h3><a class="place-title" href="${escape(maps(light.query))}" target="_blank" rel="noopener noreferrer">${escape(light.name)}</a></h3><p class="jp" lang="ja">${escape(light.japanese)}</p>
+  <h3>${escape(light.name)}</h3><p class="jp" lang="ja">${escape(light.japanese)}</p>
   <p><strong>${escape(light.dates)} · ${escape(light.hours)}</strong></p>
   <p>${escape(light.note)}</p>
   <p class="muted"><strong>交通</strong> ${escape(light.access)}</p>
@@ -356,51 +306,5 @@ $('#stay-cards').innerHTML = flights.map((flight) => `<article class="card">
   <p class="kicker">${flight.date} · 當地時間</p><h3>台灣虎航 ${flight.code}</h3>
   <p>${escape(flight.route)}</p>
   <p class="muted">${escape(flight.checkIn)}</p>
-  <div class="actions">${link('成田 T2 地圖', maps('成田空港 第2ターミナル'), true)}${link('桃園 T1 地圖', maps('桃園國際機場 第一航廈'))}</div>
+  <div class="actions">${link('成田 T2 地圖', maps(flight.airport), true)}${link('桃園 T1 地圖', maps('Taiwan Taoyuan International Airport Terminal 1'))}</div>
 </article>`).join('');
-
-
-// 靜態卡片：外部連結新分頁、Maps 統一為主要按鈕、補齊路線地點
-const queryFixes={
- 'Brasserie Paul Bocuse Le Musee Tokyo':'ブラッスリー ポール・ボキューズ ミュゼ 東京都港区六本木7-22-2 国立新美術館 3F',
- 'APA Hotel Roppongi Ekimae':APA,
- 'Century Court Marunouchi Rosette':'ROSETTE 明治生命館 丸の内',
- 'Jojoen Roppongi Honten':'叙々苑 六本木本店 東京都港区六本木7-14-4 レム六本木ビル2F',
- 'Iseju Tokyo':'伊勢重 日本橋小伝馬町',
- 'Balcony by 6th Azabudai Hills':'Balcony by 6th 麻布台ヒルズ',
-};
-function enhanceLinks(root=document){
-  root.querySelectorAll('a[href^="http"]').forEach(a=>{
-    a.target='_blank'; a.rel='noopener noreferrer';
-    if(a.href.includes('google.com/maps')){
-      try{const u=new URL(a.href); for(const k of ['query','origin','destination']){const v=u.searchParams.get(k); if(queryFixes[v])u.searchParams.set(k,queryFixes[v]);} a.href=u.href;}catch{}
-      if(a.closest('.actions'))a.classList.add('maps-button');
-    }
-  });
-}
-function addMaps(el,pairs,prepend=false){
-  if(!el)return; let box=el.querySelector(':scope > .actions')||el.querySelector('.actions');
-  if(!box){box=document.createElement('div');box.className='actions';el.append(box);}
-  const html=pairs.map(([n,q])=>mapButton(n,q)).join('');
-  box.insertAdjacentHTML(prepend?'afterbegin':'beforeend',html);
-}
-addMaps($('#hotel'),[['六本木 4a 電梯',EXIT4A]]);
-addMaps($('#airport-transit'),[['東京站','東京駅'],['霞關站','霞ケ関駅'],['六本木 4a',EXIT4A],['APA 飯店',APA]]);
-const routeCards=[...document.querySelectorAll('#accessible-route > .card')];
-addMaps(routeCards[1],[['六本木站','六本木駅'],['霞關站','霞ケ関駅'],['東京 Metro 東京站','東京メトロ 東京駅']],true);
-addMaps(routeCards[2],[['東京 Metro 東京站','東京メトロ 東京駅']],true);
-addMaps(routeCards[3],[['空港第2ビル站','空港第2ビル駅']]);
-addMaps(routeCards[4],[['成田 T2',NRT],['桃園 T1',TPE]],true);
-addMaps($('#taxrefund-airport'),[['成田 T2',NRT]],true);
-addMaps($('#taxrefund-arrival'),[['成田 T2',NRT]]);
-// 已訂餐飲以所在地章節照片定調（非店內照）
-const foodCards=[...document.querySelectorAll('#food .card')];
-[[foodCards[0],1,'澀谷・所在地'],[foodCards[1],4,'國立新美術館・所在地']].forEach(([card,i,cap])=>{
-  if(card)card.insertAdjacentHTML('afterbegin',`<figure class="card-photo"><img src="${escape(chapterImages[i][0])}" alt="${escape(chapterImages[i][1])}" loading="lazy"><figcaption>${cap}</figcaption></figure>`);
-});
-// 單一地點卡片標題可按
-document.querySelectorAll('#food .card, #shopping .card, #hotel').forEach(card=>{
-  const h=card.querySelector('h3'), m=card.querySelector('.actions a[href*="google.com/maps/search"]');
-  if(h&&m&&!h.querySelector('a'))h.innerHTML=`<a class="place-title" href="${escape(m.href)}" target="_blank" rel="noopener noreferrer">${h.innerHTML}</a>`;
-});
-enhanceLinks();

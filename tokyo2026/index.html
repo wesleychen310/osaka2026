@@ -7,9 +7,8 @@
   <meta name="description" content="2026 東京聖誕節七日行程、六本木 APA 住宿、成田機場交通與聖誕燈飾。">
   <title>東京聖誕紀行｜2026.12.23 – 12.29</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23102035'/%3E%3Cpath d='M20 2Q20 20 38 20Q20 20 20 38Q20 20 2 20Q20 20 20 2' fill='%23ffe6ae'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=261215-journal1">
-  <script type="module" src="app.js?v=261215-journal1"></script>
+  <link rel="stylesheet" href="style.css?v=261212c">
+  <script type="module" src="app.js?v=261214-flex1"></script>
 </head>
 <body>
   <a class="skip" href="#trip">跳至主內容</a>
@@ -19,7 +18,7 @@
         <svg width="33" height="33" viewBox="0 0 36 36" fill="none" stroke="currentColor" aria-hidden="true">
           <defs><path id="petal" d="M18 16C8 7 17 2 18 1Q28 7 18 16ZM18 7V16"/></defs>
           <use href="#petal"/><use href="#petal" transform="rotate(60 18 18)"/><use href="#petal" transform="rotate(120 18 18)"/><use href="#petal" transform="rotate(180 18 18)"/><use href="#petal" transform="rotate(240 18 18)"/><use href="#petal" transform="rotate(300 18 18)"/>
-        </svg><span>東京旅帖<small>TOKYO NOTEBOOK</small></span>
+        </svg>東京旅帖
       </a>
       <div class="links">
         <a href="#trip">每日行程</a><a href="#food">餐廳</a><a href="#nearby">飯店周邊</a><a href="#lights">燈飾</a><a href="#stay">航班住宿</a>
@@ -34,13 +33,7 @@
     <div class="shell hero-inner">
       <p class="eyebrow">TOKYO <i></i> CHRISTMAS 2026</p>
       <h1>東京聖誕紀行</h1>
-      <p class="hero-jp" lang="ja">東京、冬の旅帖</p>
       <p class="dates">12.23 <span>—</span> 12.29 <small>七天六夜・兩人同行</small></p>
-      <div class="hero-summary">
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%83%91%E3%83%9B%E3%83%86%E3%83%AB%E3%80%88%E5%85%AD%E6%9C%AC%E6%9C%A8%E9%A7%85%E5%89%8D%E3%80%89+%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E5%85%AD%E6%9C%AC%E6%9C%A86-7-8" target="_blank" rel="noopener noreferrer"><small>STAY · GOOGLE MAPS</small><b>六本木站前 APA ↗</b><span>六晚・已付款</span></a>
-        <div><small>RESERVED</small><b>蟹道樂・Bocuse</b><span>12/24 午餐・12/27 晚餐</span></div>
-        <div><small>MUSIC</small><b>貝多芬《第九》</b><span>12/26 橫濱港未來</span></div>
-      </div>
     </div>
   </header>
   <main class="shell">
@@ -49,8 +42,6 @@
       <div class="heading"><h2 id="trip-title">每日行程 <small>ITINERARY</small></h2>
       <button id="overview" type="button" aria-expanded="false" aria-controls="week">七天總覽</button></div>
       <p class="section-note">行程原則：先多排候選，旅途中依天氣、體力與現場情況機動行事；「已確認」是固定節點，其餘景點與用餐都是候選，不必全部走完。</p>
-      <p class="maps-note"><b>Google Maps</b>　每個具體地點都有深藍按鈕，按下去直接開啟；轉乘與多地點項目已分開標示。</p>
-      <div class="status-legend" aria-label="行程狀態圖例"><span class="legend-fixed"><i></i>已確認＝固定節點</span><span class="legend-flex"><i></i>機動／景點</span><span class="legend-option"><i></i>候選，刪掉也不可惜</span><span class="legend-deadline"><i></i>不能錯過</span></div>
       <div id="week" hidden></div>
       <div id="days" class="days" role="tablist" aria-label="12 月行程日期"></div>
       <div id="day-detail" role="tabpanel" tabindex="0"></div>
@@ -257,7 +248,7 @@
         <label for="search">搜尋店家與景點</label>
         <input id="search" type="search" placeholder="例如 牡蠣、牛舌、虎屋、美術館" autocomplete="off">
         <div id="quick-categories" class="chips" role="group" aria-label="快速索引"></div>
-        <details class="category-details"><summary>展開細分類</summary><div id="categories" class="chips" role="group" aria-label="店家分類"></div></details>
+        <div id="categories" class="chips" role="group" aria-label="店家分類"></div>
         <div class="filter-row">
           <label for="area">街區</label><select id="area"><option value="">全部街區</option></select>
           <label for="walk-limit">步行</label><select id="walk-limit"><option value="">不限</option><option value="5">5 分內</option><option value="10">10 分內</option><option value="15">15 分內</option><option value="20">20 分內</option></select>
@@ -308,23 +299,17 @@
 </section>
 <section id="budget" aria-labelledby="budget-title">
   <div class="section-title"><h2 id="budget-title">旅遊預算</h2></div>
-  <div class="ledger">
-    <div class="ledger-total"><small>PAID · TWD</small><strong>NT$60,440.15</strong><small>PAID · JPY</small><strong>¥25,724</strong><p>表列已付項目合計。應計總額與付款明細請見旅遊帳本；去程巴士與回程 JR 基本車資另計。</p></div>
-    <div class="ledger-rows">
-      <h3>已付・新台幣</h3>
-      <div class="ledger-row"><div><b>機票</b></div><output>NT$35,220</output></div>
-      <div class="ledger-row"><div><b>六本木住宿</b></div><output>NT$23,871.15</output></div>
-      <div class="ledger-row"><div><b>兩趟台灣機場接送</b></div><output>NT$400</output></div>
-      <div class="ledger-row"><div><b>兩張 eSIM</b></div><output>NT$949</output></div>
-      <h3>已付・日圓</h3>
-      <div class="ledger-row"><div><b>12/26 音樂會</b><span>日本愛樂《第九》S 席兩張 ¥20,000，手續費 ¥264</span></div><output>¥20,264</output></div>
-      <div class="ledger-row"><div><b>12/29 寄物</b><span>兩箱</span></div><output>¥2,000</output></div>
-      <div class="ledger-row"><div><b>N’EX 電子特急券</b><span>兩人，基本車資另計</span></div><output>¥3,460</output></div>
-      <h3>已訂・待付</h3>
-      <div class="ledger-row"><div><b>12/24 澀谷蟹道樂午餐</b><span>兩位當天點餐</span></div><output class="actual">依實際消費</output></div>
-      <div class="ledger-row"><div><b>12/27 法式晚餐</b><span>兩位，當天付款</span></div><output>¥14,080</output></div>
-      <div class="actions"><a href="https://app.notion.com/p/41b7bd23412481d294a2ede6bba3f4d8">開啟旅遊帳本</a></div>
-    </div></div>
+  <article class="card">
+    <h3>主要支出</h3>
+    <dl>
+      <dt>已付項目</dt><dd>機票 NT$35,220、六本木住宿 NT$23,871.15、兩趟台灣機場接送 NT$400、兩張 eSIM NT$949。</dd>
+      <dt>12/26 音樂會</dt><dd>日本愛樂《第九》S 席兩張 ¥20,000，手續費 ¥264，已付合計 ¥20,264。</dd>
+      <dt>12/29 寄物與特急券</dt><dd>兩箱寄物 ¥2,000、兩人 N’EX 電子特急券 ¥3,460，基本車資另計。</dd>
+      <dt>已訂待付</dt><dd>12/24 澀谷蟹道樂午餐，兩位當天點餐，金額依實際消費。<br>12/27 法式晚餐，兩位 ¥14,080，當天付款。</dd>
+    </dl>
+    <p>應計總額與付款明細請見旅遊帳本。去程巴士與回程 JR 基本車資另計。</p>
+    <div class="actions"><a href="https://app.notion.com/p/41b7bd23412481d294a2ede6bba3f4d8">開啟旅遊帳本</a></div>
+  </article>
 </section>
         <section id="prepare" aria-labelledby="prepare-title">
       <div class="section-title"><h2 id="prepare-title">帳本與行前管理</h2></div>
@@ -335,14 +320,6 @@
   
     <section id="taxrefund" aria-labelledby="taxrefund-title"><div class="section-title"><h2 id="taxrefund-title">退稅懶人包</h2><span>iPhone · VJW · JCB</span></div><style>#taxrefund article{margin:16px 0}#taxrefund li{margin:.65em 0}#taxrefund code{overflow-wrap:anywhere}#taxrefund button{padding:8px;cursor:pointer}#taxrefund label{display:block;margin:10px 0}#taxrefund h3{margin-top:1em}</style><p class="callout">2026/11/1 新制：先付含稅價，出境經海關確認後退款。先完成海關確認，再託運免稅商品。</p><article class="card" id="taxrefund-arrival"><h2>① 12/23 抵達日本</h2><ol><li>入境審查時取得護照上的上陸許可貼紙。</li><li>用 Safari 開啟 <a href="https://services.digital.go.jp/visit-japan-web/">Visit Japan Web</a>，點服務入口後登入自己的帳號。</li><li>進入免稅購物功能，依畫面登錄護照人像資料（如尚未完成）及掃描上陸許可貼紙 QR Code。</li><li>確認可顯示免稅 QR Code。同行者也各自完成登錄。</li></ol><p>不用另外找機場免稅櫃檯。購物時開啟即時 QR Code，並攜帶護照正本。</p></article><article class="card" id="taxrefund-shopping"><h2>② 每次購物結帳</h2><ol><li><b>我：</b>到免稅結帳櫃檯，說 Tax Free。</li><li><b>我：</b>開啟 VJW 免稅 QR Code；不支援時出示護照正本。</li><li><b>店員：</b>掃描資料、登錄商品與金額，建立免稅購買紀錄。我不用自行輸入商品。</li><li><b>我：</b>支付含稅金額。</li><li><b>我：</b>問店員如何退到 JCB 卡，取得收據及退款說明。</li></ol><p>原則同店同日未稅滿 ¥5,000；一般商品與消耗品可合計。要在日本吃掉的食品另行結帳；免稅商品須帶出境。</p><h3>③ 設定 JCB 退款</h3><p><b>A 店員可直接設定：</b>出示 JCB 卡，按指示完成退款設定。</p><p><b>B 給我退稅 QR Code：</b>用相機掃描收據 QR Code，進入業者網站，依指示填寫身分及交易資料，選擇信用卡退款、輸入 JCB 卡資料並確認成功。</p><p><b>C 要求 App：</b>先問能否用網頁；若不能才下載指定 App。</p><p>VJW 不負責綁定所有退款卡。每筆交易確認是否已納入退款帳號；台灣發行 JCB 是否支援依業者而定，必要時使用其他支援卡片。</p><p lang="ja" id="taxrefund-jp">JCBカードで返金を受けたいのですが、どのような手続きが必要ですか？</p><button onclick="navigator.clipboard.writeText(document.getElementById('taxrefund-jp').textContent)">複製日文給店員</button><p>我希望退款至 JCB 信用卡，請問需要辦理什麼手續？</p><h3>④ 每晚回飯店</h3><div id="taxrefund-checks"><label><input type="checkbox"> 拍照備份購物收據</label><label><input type="checkbox"> 拍照備份退稅單、QR Code、交易編號</label><label><input type="checkbox"> 確認每筆交易已設定退款方式</label><label><input type="checkbox"> 紙本收據集中收好</label></div><button onclick="document.querySelectorAll('#taxrefund-checks input').forEach(x=>x.checked=false)">重設每日清單</button></article><article class="card" id="taxrefund-airport"><h2>⑤ 12/29 成田第二航廈</h2><p><strong>先不要託運行李。</strong>到 3F 出境大廳，免稅商品保持可供檢查。</p><ol><li>iPhone「設定」→「Wi-Fi」，連接海關專用網路。<p>SSID：<code>Customs_WiFi_For_TaxRefund</code> <button onclick="navigator.clipboard.writeText('Customs_WiFi_For_TaxRefund')">複製</button></p><p>密碼：<code>jcustoms</code> <button onclick="navigator.clipboard.writeText('jcustoms')">複製</button></p></li><li>Safari 開啟 <a href="https://services.digital.go.jp/visit-japan-web/">VJW</a>，點服務入口後登入。</li><li>進入免稅購物／退稅手續（Refund Procedure），確認購買紀錄，依畫面指示提交海關確認。</li><li>確認完成（Completed）：截圖留存，再去託運行李。若要求人工檢查，帶護照及商品到海關櫃檯；手機失敗則使用自助機或詢問海關。</li><li>同行者有免稅購物紀錄，也須各自完成確認。</li></ol><p>Wi-Fi 資訊及實際介面以機場現場公告為準。建議多留 30 分鐘，非官方等待時間。</p></article><article class="card" id="taxrefund-refund"><h2>⑥ 搭機與回台灣</h2><p>海關確認完成 → 託運 → 安檢 → 出境 → 登機。已設定信用卡退款的交易不用再領現金。</p><p>回台灣後開啟 JCB 發卡銀行 App 查退款；未入帳則到退款業者網站以交易編號查詢。尚未設定退款者依業者期限處理，不要拖延。全部入帳後再丟收據。</p><h3>常用入口</h3><p><a href="https://services.digital.go.jp/visit-japan-web/">VJW</a> · <a href="https://services.digital.go.jp/visit-japan-web/guide/">VJW 官方指南</a> · <a href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm">日本海關</a> · <a href="https://www.narita-airport.jp/">成田機場</a> · <a href="https://j-taxrefund.com/">J-TaxRefund</a></p><p class="muted">依本次旅行操作需求整理；各店退款流程及 JCB 支援情況以實際業者指示為準。</p></article></section>
   </main>
-  <footer class="shell">第六次東京旅行　·　2026/12/15 更新　<a href="#trip">回每日行程 ↑</a><details class="photo-credits"><summary>照片來源與授權</summary><ul>
-<li>東京鐵塔：<a href="https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg">David Kernan，Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；本頁以縮圖及裁切方式呈現。</li>
-<li>澀谷十字路口：<a href="https://commons.wikimedia.org/wiki/File:Shibuya_Crossing._Tokyo._(43460991501).jpg">Bernard Spragg. NZ，Wikimedia Commons</a>，Public Domain Mark。</li>
-<li>丸之內／KITTE 夜景：<a href="https://commons.wikimedia.org/wiki/File:Tokyo_Station_City_(234809375).jpeg">Yoshiyuki Ito，Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>；縮圖及裁切呈現，衍生散布依原授權。</li>
-<li>橫濱港未來：<a href="https://commons.wikimedia.org/wiki/File:FujiXeroxBuilding.jpg">Maksym Grinenko</a>，CC0 1.0。</li>
-<li>國立新美術館、神樂坂：<a href="https://commons.wikimedia.org/wiki/File:National_Art_Center,_Tokyo_-_DSC06720.JPG">Daderot</a>／<a href="https://commons.wikimedia.org/wiki/File:Evening_view_-_Kagurazaka,_Tokyo_-_DSC04515.jpg">Daderot</a>，CC0 1.0。</li>
-<li>東京站丸之內站舍：<a href="https://commons.wikimedia.org/wiki/File:Tokyo_Station_Marunouchi_Building_Night_view1_201912.jpg">維基百科用戶-Wpcpey</a>，<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>；縮圖及裁切呈現。</li>
-</ul></details></footer>
-<nav class="mobile-nav" aria-label="手機捷徑"><a href="#trip"><span>01</span>行程</a><a href="#food"><span>02</span>餐飲</a><a href="#lights"><span>03</span>燈飾</a><a href="#budget"><span>04</span>帳本</a></nav>
+  <footer class="shell">第六次東京旅行　·　2026/12/14 更新　<a href="#trip">回每日行程 ↑</a></footer>
 </body>
 </html>
