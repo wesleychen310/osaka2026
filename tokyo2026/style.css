@@ -1,5 +1,5 @@
 :root{
-  color-scheme:light;
+  color-scheme:only light;
   --ink:#142841;--soft:#536170;--gold:#936936;--card:#fffeFB;--paper:#f8f6f0;--line:#e2ded3;
   --serif:Georgia,"Times New Roman","Songti TC","Noto Serif TC","Noto Serif CJK TC","Yu Mincho","PMingLiU",serif;
   font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
@@ -259,4 +259,30 @@ button[aria-pressed=true]{background:#e8ddc6;color:#24384d;border-color:#b99768;
  .hero-actions{margin-top:20px;gap:8px}.hero-actions a{padding:9px 13px;font-size:13px}
  .hero-art{width:92%;right:-120px;bottom:-8px;opacity:.28}.hero-stamp{display:none}
  main{padding-top:24px}.actions a{padding:9px 12px}
+}
+
+/* Force the intended paper edition even when the device/browser requests dark.
+   `only light` opts Chromium Auto Dark Theme out; solid backgrounds also stop
+   transparent sections from inheriting an automatically darkened canvas. */
+:root{color-scheme:only light!important;background-color:#faf7f1!important;color:#24384d!important}
+*,*::before,*::after{color-scheme:only light!important}
+html,body,main,section,footer,#day-detail,aside,.timeline,.timeline li,.timeline .body{background-color:#faf7f1!important;color:#24384d!important}
+body{background-image:none!important}
+.mainnav,.topnav,.directory{background-color:#fffefa!important;color:#24384d!important}
+.hero{background-color:#f7f0e3!important;color:#24384d!important}
+.hero::before{display:none!important}
+.card,article.card,#week,.days,.quick,.guide-controls,.task-list,.section-note,.pager>*,details,select,input[type=search],input[type=text]{background-color:#fffefa!important;color:#24384d!important}
+.memo,.callout{background-color:#f3ead9!important;color:#24384d!important}
+button{background-color:#fffefa;color:#24384d}
+.days [aria-selected=true],button[aria-pressed=true]{background-color:#efe3cc!important;color:#223a51!important}
+.chips button,.filter-row button,#overview,.actions a,.hero-actions a{background-color:#fffdf8!important;color:#29455f!important}
+.actions a.map-btn,.actions a.primary,.hero-actions .map-btn{background-color:#e8f0f3!important;color:#1f435c!important}
+.point{background-color:#faf7f1!important}
+.fixed .point svg{background-color:#e7dcc4!important;color:#76551f!important}
+.when span,.badge{background-color:#ebe9e1!important;color:#535b64!important}
+.fixed .when span,.confirmed{background-color:#dfede4!important;color:#295944!important}
+.pending .when span{background-color:#f6e6ce!important;color:#8b4914!important}
+@media (prefers-color-scheme:dark){
+ :root,html,body,main,section,footer{background-color:#faf7f1!important;color:#24384d!important;color-scheme:only light!important}
+ .card,article.card,#week,.days,.quick,.guide-controls,.task-list{background-color:#fffefa!important;color:#24384d!important}
 }
