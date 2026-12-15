@@ -2,7 +2,7 @@
 
 建立：2026-12-14。取代同日移除的舊 `learning/actex-pa/` 研讀稿，內容重新製作，不沿用舊進度。
 
-- 網址：https://wesleychen310.github.io/osaka2026/learning/pa/ （深連結 `?s=1.1`／`?s=1.2`／`?s=1.3`／`?s=1.4`／`?s=1.5`）
+- 網址：https://wesleychen310.github.io/osaka2026/learning/pa/ （深連結 `?s=1.1`／`?s=1.2`／`?s=1.3`／`?s=1.4`／`?s=1.5`／`?s=2.1`）
 - 架構：依總 README。GitHub 只放公開 shell（`index.html`、`reader.css`、`reader.js`、`manifest.json`、本 README），**無講義正文**；講義 HTML 在 Google Drive owner-only 資料夾 `PA/PA_SOA_lectures`（Folder ID `1yAPGnyFam-Bkj1nRagXpiP2hmpaifU5b`），瀏覽器經 Google OAuth（沿用 atpa-modules 的 client 與 `drive.readonly` 模式、共用 session token 與 `/osaka2026/private-auth-hint.js`）以 `files.get?alt=media` 抓取。
 - 講義是完整 standalone HTML（自帶 CSS、內嵌圖），shell 以 Blob URL 載入 iframe 原樣呈現，不解析或改寫正文；shell 只負責章節選單、深連結、回入口、載入／錯誤／重試／切換帳號。
 
@@ -15,8 +15,9 @@
 | 1.3 | The Bias-Variance Trade-off | PA-1-3-SOA-exam-English-semantic-chunks-20261214.html | 250,780 |
 | 1.4 | Feature Generation and Selection | PA-1-4-SOA-exam-English-semantic-chunks-20261214.html | 211,464 |
 | 1.5 | Review Problems | PA-1-5-SOA-exam-English-semantic-chunks-20261214.html | 213,632 |
+| 2.1 | Univariate Data Exploration | PA-2-1-SOA-exam-English-semantic-chunks-20261216.html | 1,014,372 |
 
-權限：資料夾與五檔均 owner-only（shared=false，上傳後讀回確認，大小與本機一致）。
+權限：資料夾與六檔均 owner-only（shared=false，上傳後讀回確認，大小與本機一致）。
 
 ## 維護
 
@@ -40,3 +41,5 @@
 - 2026-12-15：1.3 改為英文版（正常英文段落、無切塊縮排、無整段中文翻譯，只留重要語塊粗體＋括號簡短繁中註解）；其他節仍舊版雙語切塊。manifest `20261215-3`，File ID／順序／深連結不變，1.3 bytes 更新為 250,780；`reader.js` 與 `index.html` `?v=20261215-3`。覆寫前 Drive 同層 `_backup` 備份舊 1.3（檔名含 `20261215-1200_before-english-only`，大小／MD5 與舊檔一致）；更新後讀回大小／MD5 與本機一致、shared=false、owner-only。GPT 版未動。狀態仍為 SHELL＋CONTENT，**PRIVATE-E2E 與實機版面待 iPhone Safari 真實 Google OAuth 驗收**，未標 COMPLETE。Rollback：以 `_backup` 舊版覆寫回原 File ID，並 revert 本次 GitHub commit。
 
 - 2026-12-15：1.1／1.2／1.4／1.5 亦改為英文註解版（正常英文段落、無切塊縮排、無整段中文翻譯，只留重要語塊粗體＋括號簡短繁中註解）；連同先前已上線的 1.3，**五份皆為英文註解版**。manifest `20261215-4`，File ID／名稱／順序／深連結不變，未帶 `?s=` 預設仍為 1.1，bytes 更新為 1.1 165,316／1.2 283,092／1.3 250,780／1.4 211,464／1.5 213,632；`reader.js` 與 `index.html` `?v=20261215-4`，shell 與學習首頁 Muse 卡同步改標英文註解版。覆寫前 Drive 同層 `_backup` 備份舊 1.1／1.2／1.4／1.5（檔名含 `20261215-1236_before-english-only`，大小／MD5 與舊檔一致）；以 files update 保留原 File ID、名稱、父資料夾與權限，讀回四檔大小／MD5 與本機一致、shared=false、owner-only，1.3 未再修改。GPT 版未動。QA：manifest JSON 解析、順序與 id 唯一、reader.js 語法、`?v=` 一致與本機 mock 深連結 `?s=1.1`／`?s=1.2`／`?s=1.4`／`?s=1.5` 檢查；公開 repo 無講義正文。狀態仍為 SHELL＋CONTENT，**PRIVATE-E2E 與實機版面待 iPhone Safari 真實 Google OAuth 驗收**，未標 COMPLETE。Rollback：以 `_backup` 的 `20261215-1236_before-english-only` 四檔覆寫回原 File ID，並 revert 本次 GitHub commit。
+
+- 2026-12-16：新增 2.1 Univariate Data Exploration（單變量資料探索）原創英文註解版講義並上站。manifest `20261216-1`，2.1 排最後，選單順序 1.1／1.2／1.3／1.4／1.5／2.1，深連結 `?s=2.1`，未帶 `?s=` 時預設仍為 1.1；`reader.js` manifest `?v=20261216-1`、`index.html` CSS/JS `?v=20261216-1`。Drive 新檔上傳後讀回：text/html、1,014,372 bytes、MD5 與本機一致、shared=false、權限僅 owner；既有 1.1／1.2／1.3／1.4／1.5 講義本體與 MD5 未修改，GPT 版未動。QA：manifest JSON 解析、順序與 id 唯一、reader.js 語法、`?v=` 一致與本機 mock（`?s=2.1` 請求 2.1 檔案且標題正確、預設 1.1）檢查；公開 repo 無講義正文。狀態仍為 SHELL＋CONTENT，**PRIVATE-E2E 與實機版面待使用者 iPhone Safari 真實 Google OAuth 驗收**，未標 COMPLETE。Rollback：revert 本次 GitHub commit 即回復 1.1／1.2／1.3／1.4／1.5 manifest 與舊 `?v=`；Drive 2.1 檔可留存或移至垃圾桶，不影響其他講義。
