@@ -151,7 +151,7 @@ export const places = [
       "minutes": 4
     },
     "address": "東京都港区六本木交差點附近",
-    "mapQuery": "御曹司 きよやす邸 六本木店 東京都港区 六本木交差點附近",
+    "mapQuery": "御曹司 きよやす邸 六本木店 東京都港区 六本木",
     "note": "和式空間，活蟹、和牛鐵板燒，適合紀念日；預算較高。",
     "reference": "https://www.kiyoyasutei.com/",
     "caution": "步行為概估；12/23–29聖誕、年末營業及樓層通行請以官方或地圖當日資訊為準。"
@@ -249,7 +249,7 @@ export const places = [
       "minutes": 5
     },
     "address": "東京都港区六本木駅4a出口附近",
-    "mapQuery": "スギ薬局 六本木店 東京都港区 六本木駅4a出口附近",
+    "mapQuery": "スギ薬局 六本木店 東京都港区 六本木",
     "note": "由飯店常見問答確認的藥妝替代選擇。",
     "reference": "https://www.jalan.net/yad331404/qa/?distCd=01&screenId=UWW3071&smlCd=136802&yadNo=331404",
     "caution": "步行為概估；12/23–29聖誕、年末營業及樓層通行請以官方或地圖當日資訊為準。"

@@ -4,8 +4,8 @@ export const hotel = {
   query: 'アパホテル〈六本木駅前〉',
 };
 export const flights = [
-  { date: '12/23（三）', code: 'IT200', route: '桃園 T1 06:10 → 成田 T2 10:35', airport: 'Narita International Airport Terminal 2', checkIn: '約 03:40 開櫃、05:25 報到截止。時間依航空公司通知。' },
-  { date: '12/29（二）', code: 'IT203', route: '成田 T2 20:25 → 桃園 T1 23:25', airport: 'Narita International Airport Terminal 2', checkIn: '約 17:55 開櫃、19:40 報到截止。時間依航空公司通知。' },
+  { date: '12/23（三）', code: 'IT200', route: '桃園 T1 06:10 → 成田 T2 10:35', airport: '成田空港 第2ターミナル', checkIn: '約 03:40 開櫃、05:25 報到截止。時間依航空公司通知。' },
+  { date: '12/29（二）', code: 'IT203', route: '成田 T2 20:25 → 桃園 T1 23:25', airport: '成田空港 第2ターミナル', checkIn: '約 17:55 開櫃、19:40 報到截止。時間依航空公司通知。' },
 ];
 
 export const lights = [
@@ -19,7 +19,7 @@ export const lights = [
   {
     name: "東京中城・冬夜光影主秀", japanese: "MIDTOWN CHRISTMAS 2026・MIDWINTER LIGHTS", area: "東京中城",
     through: "2026/12/25", dates: "2026/11/26–2026/12/25", hours: "17:00–23:00",
-    firstDate: "2026-11-26", lastDate: "2026-12-25", query: "Midtown Garden Tokyo Midtown Roppongi",
+    firstDate: "2026-11-26", lastDate: "2026-12-25", query: "東京ミッドタウン ミッドタウンガーデン",
     note: "主秀每輪約 4 分鐘，同區可看 THE DREAMING TREE。泡泡特效至 12/20，旅期可看常規主秀。", access: "六本木站地下通道接東京中城，再到 Midtown Garden。",
     official: "https://www.tokyo-midtown.com/jp/event/8187/?stt_lang=ja",
   },
@@ -68,7 +68,7 @@ export const lights = [
   {
     name: "東京中城・光之散步道", japanese: "光の散歩道", area: "東京中城",
     through: "2027/2/23", dates: "2026/11/26–2027/2/23", hours: "17:00–23:00",
-    firstDate: "2026-11-26", lastDate: "2027-02-23", query: "Midtown Garden Tokyo Midtown Roppongi",
+    firstDate: "2026-11-26", lastDate: "2027-02-23", query: "東京ミッドタウン ミッドタウンガーデン",
     note: "沿花園入口散步看暖金色燈，每個整點、半點有光影演出。12/28 仍可觀賞。", access: "由六本木站前往東京中城 Midtown Garden。",
     official: "https://www.tokyo-midtown.com/jp/event/8238/",
   },
@@ -127,7 +127,7 @@ export const days = [
     culture('17:00 前後・備案','麻布台ヒルズ','現代都市建築與聖誕市集；時間不足移至27日或省略。','麻布台ヒルズ','https://www.azabudai-hills.com/sp/christmashills/201/index.html'),
     lightStop(0,'17:30–18:15','櫸坂拍東京鐵塔，12/25最後一天。'),
     lightStop(5,'同一時段','毛利庭園，歷史庭園與現代都市對照。'),
-    {...food('18:30 晚餐','まるや本店 東京ミッドタウン店','名古屋鰻魚飯三吃；備案仙台牛舌 青葉、鈴波烤魚、酢重ダイニング 六角或六本木 Sicily，擇一。','まるや本店 東京ミッドタウン店','https://www.maruya-honten.com/shop/tokyo-midtown/'), alternatives: [["仙台牛舌 青葉","仙台牛たん 青葉 六本木ヒルズ店"],["鈴波","鈴波 東京ミッドタウン六本木店"],["酢重ダイニング 六角","酢重ダイニング 六角 東京ミッドタウン"],["六本木 Sicily","シシリア 六本木"]]},
+    {...food('18:30 晚餐','まるや本店 東京ミッドタウン店','名古屋鰻魚飯三吃；備案仙台牛舌 青葉、鈴波烤魚、酢重ダイニング 六角或六本木 Sicily，擇一。','まるや本店 東京ミッドタウン店','https://www.maruya-honten.com/shop/tokyo-midtown/'), alternatives: [["仙台牛舌 青葉","仙台牛たん 青葉 六本木ヒルズ店"],["鈴波","鈴波 東京ミッドタウン六本木店"],["酢重ダイニング 六角","酢重ダイニング 六角 東京ミッドタウン"],["六本木 Sicily","シシリア 六本木店 東京都港区六本木6-1-26 六本木天城ビル B1F"]]},
     lightStop(1,'20:00–21:00','中城聖誕光影主秀，體力許可才去。'),
   ]},
   { date: '12/24', weekday: '四', title: '澀谷・代官山・惠比壽・銀座', stops: [
@@ -190,7 +190,7 @@ export const days = [
     food('13:45–14:30 必吃','Pomme d’Amour Tokyo 新宿本店','太太指定蘋果糖，原味、肉桂或季節口味；年末當日營業待核對。','ポムダムールトーキョー 新宿本店','https://www.pommedamourtokyo.com/locations','必吃'),
     culture('14:30–16:00','伊勢丹新宿店','1933年開業的百貨歷史、精品及地下美食。','伊勢丹新宿店'),
     opt('17:00 後','晚餐自由安排','依午餐份量及體力，在新宿或回六本木後自由用餐。',hotelQuery),
-    {...food('晚餐備案','叙々苑 六本木本店','鎖定燒肉，其他備案六本木 Sicily 或 Steak House Hama；擇一。','叙々苑 六本木本店'), alternatives: [["六本木 Sicily","シシリア 六本木"],["Steak House Hama","ステーキハウス ハマ 六本木本店"]]},
+    {...food('晚餐備案','叙々苑 六本木本店','鎖定燒肉，其他備案六本木 Sicily 或 Steak House Hama；擇一。','叙々苑 六本木本店'), alternatives: [["六本木 Sicily","シシリア 六本木店 東京都港区六本木6-1-26 六本木天城ビル B1F"],["Steak House Hama","ステーキハウス ハマ 六本木本店"]]},
   ]},
   { date: '12/29', weekday: '二', title: '丸之內・二重橋・返台', stops: [
     confirmed('09:40 建議退房', '六本木 APA 退房', '10:00 前須退房。建議 09:40 辦妥，帶兩件 29 吋行李走 4a 電梯。', hotelQuery),
