@@ -1,5 +1,5 @@
-import { hotel, flights, lights, days } from './trip-data.js?v=261215-light2';
-import { categories, places } from './places.js?v=261215-light2';
+import { hotel, flights, lights, days } from './trip-data.js?v=261215-light3';
+import { categories, places } from './places.js?v=261215-light3';
 
 const $ = (selector) => document.querySelector(selector);
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
@@ -215,6 +215,7 @@ const filterButtons = (values, all) => ['', ...values].map((value) => `
   <button type="button" data-category="${escape(value)}" aria-pressed="${value === ''}">${escape(value || all)}</button>`).join('');
 const showCategories = () => {
   categoryButtons.innerHTML = filterButtons(quickGroups[quickCategory] || categories, '全部細分類');
+  $('#more-categories-label').textContent = quickCategory ? `更多細分類・${quickCategory}` : '更多細分類';
 };
 quickButtons.innerHTML = filterButtons(Object.keys(quickGroups), '全部');
 showCategories();
@@ -242,8 +243,8 @@ function placeCard(place) {
     <h3><a class="place-name" target="_blank" rel="noopener noreferrer" href="${escape(maps(query))}">${escape(place.name)}</a></h3>
     <p class="jp" lang="ja">${escape(place.japanese)}</p>
     ${walk ? `<p class="walk-text">${escape(walk)}</p>` : ''}
-    <p>${escape(place.note)}</p>
-    ${place.order ? `<p><strong>推薦</strong> ${escape(place.order)}</p>` : ''}
+    <p class="place-note">${escape(place.note)}</p>
+    ${place.order ? `<p class="place-order"><strong>推薦</strong> ${escape(place.order)}</p>` : ''}
     ${place.hours ? `<p class="muted">${escape(place.hours)}</p>` : ''}
     <div class="actions">${link('Google Maps', maps(query), true)}${link('Apple 地圖', 'https://maps.apple.com/?q=' + encodeURIComponent(query))}
       ${place.kinds.some(kind => diningKinds.has(kind)) ? link('GPT 菜單介紹', gptMenuUrl(query)) : ''}
@@ -296,15 +297,16 @@ $('#clear').addEventListener('click', () => {
   area.value = '';
   walkLimit.value = '';
   showCategories();
+  $('#more-categories').open = false;
   renderPlaces();
   search.focus();
 });
 renderPlaces();
 
-const lightCard = (light) => `<article class="card">
+const lightCard = (light) => `<article class="card light-card">
   <p class="kicker">${escape(light.area)} · 最後一天 ${escape(light.through)}</p>
   <h3><a class="place-name" target="_blank" rel="noopener noreferrer" href="${escape(maps(light.query))}">${escape(light.name)}</a></h3><p class="jp" lang="ja">${escape(light.japanese)}</p>
-  <p><strong>${escape(light.dates)} · ${escape(light.hours)}</strong></p>
+  <p class="light-when"><strong>${escape(light.dates)} · ${escape(light.hours)}</strong></p>
   <p>${escape(light.note)}</p>
   <p class="muted"><strong>交通</strong> ${escape(light.access)}</p>
   <div class="actions">${link('Google Maps', maps(light.query), true)}${link('官方公告', light.official)}</div>
@@ -327,9 +329,9 @@ lightFilters.addEventListener('click', (event) => {
 });
 showLights('');
 
-$('#stay-cards').innerHTML = flights.map((flight) => `<article class="card">
+$('#stay-cards').innerHTML = flights.map((flight) => `<article class="card flight-card">
   <p class="kicker">${flight.date} · 當地時間</p><h3>台灣虎航 ${flight.code}</h3>
-  <p>${escape(flight.route)}</p>
+  <p class="flight-route">${escape(flight.route)}</p>
   <p class="muted">${escape(flight.checkIn)}</p>
   <div class="actions">${link('成田 T2 地圖', maps(flight.airport), true)}${link('桃園 T1 地圖', maps('Taiwan Taoyuan International Airport Terminal 1'))}</div>
 </article>`).join('');
