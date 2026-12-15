@@ -1,5 +1,5 @@
-import { hotel, flights, lights, days } from './trip-data.js?v=261215-light1';
-import { categories, places } from './places.js?v=261215-light1';
+import { hotel, flights, lights, days } from './trip-data.js?v=261215-light2';
+import { categories, places } from './places.js?v=261215-light2';
 
 const $ = (selector) => document.querySelector(selector);
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
