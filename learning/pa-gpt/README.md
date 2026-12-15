@@ -24,3 +24,10 @@
 
 - 2026-12-14：JS 語法檢查通過；本機 mock Drive 驗證空資料夾顯示「尚無 GPT 講義」與入住說明、兩份假 HTML 自然排序與切換、403 錯誤與重試（假資料只在本機，未上傳）。公開 shell 無講義正文。
 - 狀態：**SHELL；CONTENT 空；PRIVATE-E2E 待使用者 iPhone Safari 真實 Google OAuth 驗收**，未標 COMPLETE。
+
+## 2026-12-15｜GPT 版 1.1–1.5 改英文閱讀版
+
+- 五份 Drive 講義移除整段繁中翻譯與 semantic-chunk 縮排切塊，英文還原正常段落；重要語塊保留／補充粗體與括號簡短繁中註解。原英文逐段驗證完整保留，中文獨有的實質條件與例子轉為簡潔英文補入，未默默刪除。
+- 表、圖、公式、R code/output、考題與答案、字卡、TTS 與互動 widget 數量不變；字卡中文釋義保留，講義正文括號外中文 0。
+- Drive 覆寫前同層 `_backup` 備份五份（檔名含 `20261215-before-english-only`）並驗 MD5，保留原 File ID／名稱／權限，更新後讀回 MD5 一致、shared=false。Rollback：以 `_backup` 對應舊版覆寫原檔。
+- 狀態 **SHELL＋CONTENT**；JS 語法與 HTML parse 通過，PRIVATE-E2E 待 iPhone Safari 真實 OAuth，未標 COMPLETE。
