@@ -340,3 +340,9 @@ GitHub Pages：公開、無教材正文的 index.html 閱讀器
 - Muse 版五節講義稽核修正後重新上站，manifest `20261215-2`；File ID、順序、深連結與預設 1.1 不變，GitHub 只更新 shell 版本參數、manifest bytes 與 README，無講義正文。
 - Drive 覆寫前同層 `_backup` 備份五檔並驗證大小／MD5；更新後讀回大小／MD5 與本機一致、shared=false、owner-only。GPT 版（`learning/pa-gpt/` 與其 Drive 資料夾）未動。
 - 狀態 SHELL＋CONTENT；PRIVATE-E2E 與實機版面待 iPhone Safari 驗收，未標 COMPLETE。細節與 rollback 見 [PA Muse 版 README](./pa/README.md)。
+
+## 2026-12-15｜Exam PA Muse 版 1.3 改英文版（learning/pa/）
+
+- 1.3 改為正常英文段落、無切塊縮排、無整段中文翻譯，只留重要語塊註解；其他節仍舊版。manifest `20261215-3`，File ID 與深連結不變，公開 repo 無正文。
+- Drive 覆寫前同層 `_backup` 備份並驗證 MD5；更新後讀回一致、shared=false、owner-only。GPT 版未動。
+- 狀態 SHELL＋CONTENT；PRIVATE-E2E 待 iPhone Safari 驗收，未標 COMPLETE。細節見 [PA Muse 版 README](./pa/README.md)。
