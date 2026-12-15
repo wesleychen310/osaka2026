@@ -1,5 +1,5 @@
-import { hotel, flights, lights, days } from './trip-data.js?v=261214-flex1';
-import { categories, places } from './places.js?v=20261208-nearby66';
+import { hotel, flights, lights, days } from './trip-data.js?v=261215-light1';
+import { categories, places } from './places.js?v=261215-light1';
 
 const $ = (selector) => document.querySelector(selector);
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
@@ -22,7 +22,7 @@ function directions(origin, destination, travelmode) {
 const hotelQuery = hotel.query + ' ' + hotel.address;
 
 function link(label, url, primary = false) {
-  return `<a ${primary ? 'class="primary"' : ''} href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
+  return `<a ${primary ? 'class="primary map-btn"' : ''} href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
 }
 
 
@@ -65,22 +65,47 @@ toggleWeek(false);
 overview.onclick = () => toggleWeek(week.hidden);
 week.innerHTML = days.map((d,i) => `<button type="button" data-index="${i}"><span>${d.date}（${d.weekday}）</span><b>${escape(d.title)}</b>${icon('arrow')}</button>`).join('');
 const links = [['map','回飯店','https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(hotelQuery)],['plane','航班與住宿','#stay'],['train','回程電梯路線','#accessible-route'],['bag','退稅懶人包','#taxrefund'],['book','行前清單','#prepare']];
-const quickLinks = links.map(([key,name,url])=>`<a href="${escape(url)}">${icon(key)}${name}${icon('arrow')}</a>`).join('');
+const quickLinks = links.map(([key,name,url])=>`<a href="${escape(url)}"${url.startsWith('http')?' target="_blank" rel="noopener noreferrer"':''}>${icon(key)}${name}${icon('arrow')}</a>`).join('');
+
+const multiMaps = {
+  '台灣虎航 IT200': [['桃園 T1','Taiwan Taoyuan International Airport Terminal 1'],['成田 T2','Narita International Airport Terminal 2']],
+  '台灣虎航 IT203': [['成田 T2','Narita International Airport Terminal 2'],['桃園 T1','Taiwan Taoyuan International Airport Terminal 1']],
+  'TYO-NRT 巴士 → 東京站': [['成田 T2 巴士站','成田空港 第2ターミナル バスのりば'],['東京站','東京駅']],
+  '東京站 → 霞關 → 六本木': [['東京站','東京メトロ 東京駅'],['霞關站','霞ケ関駅'],['六本木 APA',hotelQuery]],
+  '六本木 → 中目黑 → 澀谷': [['六本木站','六本木駅'],['中目黑站','中目黒駅'],['澀谷站','渋谷駅 ハチ公口']],
+  '澀谷 → 代官山': [['澀谷站','渋谷駅'],['代官山站','代官山駅']],
+  '代官山 → 惠比壽花園廣場': [['代官山站','代官山駅'],['惠比壽花園廣場','恵比寿ガーデンプレイス']],
+  '惠比壽 → 銀座': [['惠比壽站','恵比寿駅'],['銀座站','銀座駅']],
+  '日本橋三越本店・三井本館': [['日本橋三越','日本橋三越本店'],['三井本館','三井本館 日本橋']],
+  '丸の内ブリックスクエア・三菱一号館': [['Brick Square','丸の内ブリックスクエア'],['三菱一号館','三菱一号館']],
+  '六本木 → 中目黑 → 港未來': [['六本木站','六本木駅'],['中目黑站','中目黒駅'],['港未來站','みなとみらい駅 横浜']],
+  '港未來 → 中目黑 → 六本木': [['港未來站','みなとみらい駅 横浜'],['中目黑站','中目黒駅'],['六本木 APA',hotelQuery]],
+  '檜町公園・東京ミッドタウン': [['檜町公園','檜町公園'],['東京中城','東京ミッドタウン']],
+  '神楽坂・兵庫横丁': [['神樂坂','神楽坂'],['兵庫橫丁','神楽坂 兵庫横丁']],
+  '毘沙門天 善國寺・赤城神社': [['善國寺','毘沙門天 善國寺 神楽坂'],['赤城神社','赤城神社 神楽坂']],
+  '六本木 → 霞關 → 東京站': [['六本木站','六本木駅'],['霞關站','霞ケ関駅'],['東京站','東京メトロ 東京駅']],
+  '新丸之內大樓・丸之內大樓': [['新丸之內大樓','新丸ビル 東京都千代田区丸の内'],['丸之內大樓','丸ビル 東京都千代田区丸の内']],
+  '丸之內仲通・丸之內 Brick Square': [['丸之內仲通','丸の内仲通り 東京'],['Brick Square','丸の内ブリックスクエア']],
+  'N’EX 成田特快 43 號': [['JR 東京站','JR 東京駅 丸の内地下中央口'],['成田 T2','Narita International Airport Terminal 2']],
+};
+const mapButton = (label, query) => `<a class="map-btn" target="_blank" rel="noopener noreferrer" href="${escape(maps(query))}">${icon('map')}${escape(label)}</a>`;
+
 function row(stop) {
   const {time, title, note, status, query, official, restaurant, alternatives} = stop;
   const isFixed = status === '已確認';
   const type = isFixed ? 'fixed' : status.startsWith('待') ? 'pending' : '';
   const label = ({'文化重點':'景點','候選':'彈性','鎖定餐廳':'用餐候選','餐飲候選':'用餐候選','待確認':'待核對'})[status] || status;
   const actions = [
-    query ? `<a target="_blank" rel="noopener noreferrer" href="${escape(maps(query))}">${icon('map')}Google Maps</a>` : '',
+    ...(multiMaps[title] ? multiMaps[title].map(([name,q]) => mapButton(name+' Maps',q)) : query ? [mapButton('Google Maps',query)] : []),
+    ...(alternatives || []).map(([name,q]) => mapButton(name+' Maps',q)),
     restaurant ? link('GPT 菜單',gptMenuUrl(query||title)) : '',
     official ? link('官方資訊 ↗',official) : ''
   ].join('');
   return `<li class="${type}"><div class="point">${icon(isFixed?'star':'clock')}</div><div class="body">
     <div class="when"><time>${escape(time)}</time><span>${escape(label)}</span></div>
-    <h4>${escape(title)}</h4><p>${escape(note)}</p>
+    <h4>${query && !multiMaps[title] ? `<a class="place-name" target="_blank" rel="noopener noreferrer" href="${escape(maps(query))}">${escape(title)}</a>` : escape(title)}</h4><p>${escape(note)}</p>
     ${actions?`<div class="actions">${actions}</div>`:''}
-    ${alternatives?.length?`<details><summary>其他餐廳（${alternatives.length}）</summary>${alternatives.map(([name,q])=>`<div class="actions">${link(name+' 地圖',maps(q))} ${link('GPT 菜單',gptMenuUrl(q))}</div>`).join('')}</details>`:''}
+    ${alternatives?.length?`<details><summary>其他餐廳菜單（${alternatives.length}）</summary>${alternatives.map(([name,q])=>`<div class="actions">${link('GPT 菜單',gptMenuUrl(q))}</div>`).join('')}</details>`:''}
   </div></li>`;
 }
 let activeIndex = -1;
@@ -214,7 +239,7 @@ function placeCard(place) {
   ].filter(([, value]) => value);
   return `<article class="card place">
     <p class="kicker">${escape(place.kinds.join('・'))} · ${escape(place.area)}</p>
-    <h3>${escape(place.name)}</h3>
+    <h3><a class="place-name" target="_blank" rel="noopener noreferrer" href="${escape(maps(query))}">${escape(place.name)}</a></h3>
     <p class="jp" lang="ja">${escape(place.japanese)}</p>
     ${walk ? `<p class="walk-text">${escape(walk)}</p>` : ''}
     <p>${escape(place.note)}</p>
@@ -278,7 +303,7 @@ renderPlaces();
 
 const lightCard = (light) => `<article class="card">
   <p class="kicker">${escape(light.area)} · 最後一天 ${escape(light.through)}</p>
-  <h3>${escape(light.name)}</h3><p class="jp" lang="ja">${escape(light.japanese)}</p>
+  <h3><a class="place-name" target="_blank" rel="noopener noreferrer" href="${escape(maps(light.query))}">${escape(light.name)}</a></h3><p class="jp" lang="ja">${escape(light.japanese)}</p>
   <p><strong>${escape(light.dates)} · ${escape(light.hours)}</strong></p>
   <p>${escape(light.note)}</p>
   <p class="muted"><strong>交通</strong> ${escape(light.access)}</p>

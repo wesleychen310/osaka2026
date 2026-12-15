@@ -206,3 +206,57 @@ footer{border-top:1px solid var(--line);margin-top:42px;padding:24px 0 max(38px,
 }
 @media(max-width:370px){h2 small{display:none}.shell{width:calc(100% - 24px)}.day-title h3{font-size:18px}.pager>*{padding:10px 7px}}
 @media(min-width:1720px){.hero{background-size:auto 100%;background-color:#0b1b30}}
+
+/* 2026-12-15 light travel-journal edition: paper, fine rules, no dark panels */
+:root{--ink:#24384d;--soft:#64707c;--gold:#9a6c32;--card:#fffefa;--paper:#faf7f1;--line:#e5ddcf;--pale:#f1eadc;--sage:#e5eee7}
+body{background:radial-gradient(circle at 15% 0,#fff 0,transparent 34rem),var(--paper)}
+.mainnav{background:#fffefaee;box-shadow:0 1px 0 #fff}
+.hero{background:linear-gradient(115deg,#fffdf8 0%,#f7f0e3 58%,#edf1ec 100%);color:var(--ink);border-bottom:1px solid #ddd2bd;overflow:hidden}
+.hero:before{display:none!important}
+.hero-inner{position:relative;height:clamp(330px,34vw,460px);padding-block:44px}
+.hero-inner>*{position:relative;z-index:2}
+.eyebrow{color:#9a6c32}.eyebrow i{background:#b99768}
+h1{color:#20364d;text-shadow:none;font-weight:600;margin:18px 0 4px}
+.hero-jp{font:500 16px var(--serif);letter-spacing:.34em;color:#7d6a50;margin:4px 0 22px}
+.dates{color:#334b62}.dates span{color:#a4773c}.dates small{border-color:#cbbd9f;color:#5d6a73}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-actions a{display:inline-flex;align-items:center;min-height:48px;padding:10px 17px;border:1px solid #cdbd9d;border-radius:999px;background:#fffefa;color:#29455f;text-decoration:none;font-weight:650;font-size:14px}
+.hero-actions .map-btn{background:#e9f0f3;border-color:#b8cbd5}
+.hero-art{position:absolute!important;z-index:1!important;right:-18px;bottom:0;width:min(54%,620px);color:#a98a5f;opacity:.52}
+.hero-stamp{position:absolute!important;right:24px;top:34px;border:1px solid #b18a55;color:#936f3d;border-radius:50%;width:78px;height:78px;display:grid;place-items:center;text-align:center;font:600 11px/1.5 Georgia,serif;letter-spacing:.16em;transform:rotate(7deg);background:#fffaf0aa}
+main{padding-top:42px}
+section{padding-bottom:28px}
+.heading,.section-title{border-bottom:1px solid #d8cbb2;padding-bottom:14px}
+h2{color:#223a51}h2:before{content:"";display:inline-block;width:7px;height:7px;background:#b1844b;transform:rotate(45deg);margin:0 13px 5px 2px}
+.section-note{background:#fffdf8;border:1px solid var(--line);border-left:3px solid #b99768;padding:13px 16px;border-radius:8px}
+.days{background:#fffefa;box-shadow:0 10px 30px #6d583612}
+.days [aria-selected=true]{background:#efe3cc;color:#223a51;box-shadow:inset 0 0 0 1px #b99768}
+.days [aria-selected=true] small{color:#8a622e}
+.memo{background:linear-gradient(145deg,#f3ead9,#fffaf0);color:var(--ink);border:1px solid #ddcdae}
+.memo:after{background:repeating-radial-gradient(circle,transparent 0 7px,#b9976822 8px 9px)}
+.memo-label{color:#8a622e}.memo p{color:#4c5a66}.memo a{color:#76551f}
+.fixed .point svg{background:#e7dcc4;color:#76551f;border:1px solid #b99768}
+.card,.quick,.guide-controls,.task-list{box-shadow:0 7px 24px #6d58360d}
+.card{border-radius:14px}
+.card h3{color:#243b52}
+button[aria-pressed=true]{background:#e8ddc6;color:#24384d;border-color:#b99768;font-weight:700}
+.actions{gap:8px;margin-top:12px}
+.actions a,.hero-actions a{min-height:46px}
+.actions a{display:inline-flex;padding:9px 13px;border:1px solid #ddd2bd;border-radius:999px;background:#fffdf8;color:#35516b;line-height:1.25}
+.actions a.map-btn,.actions a.primary{background:#e8f0f3;border-color:#aec4cf;color:#1f435c;font-weight:750;text-decoration:none;box-shadow:0 2px 7px #35516b12}
+.place-name{color:inherit;text-decoration:none;border-bottom:1px solid #c9b58c}
+.place-name:hover{color:#76551f}
+.callout{background:#f3eddf}
+.pager>*{min-height:46px;display:inline-flex;align-items:center}
+@media(max-width:800px){
+ .hero-inner{height:360px}.hero-art{width:78%;right:-90px;opacity:.34}.hero-stamp{width:64px;height:64px;right:8px;top:22px}
+ .memo{background:#f3ead9}
+}
+@media(max-width:560px){
+ .hero-inner{height:342px;padding-block:30px}
+ h1{font-size:39px;letter-spacing:.07em}.hero-jp{font-size:13px;letter-spacing:.25em;margin-bottom:17px}
+ .dates{font-size:21px}.dates small{font-size:13px}
+ .hero-actions{margin-top:20px;gap:8px}.hero-actions a{padding:9px 13px;font-size:13px}
+ .hero-art{width:92%;right:-120px;bottom:-8px;opacity:.28}.hero-stamp{display:none}
+ main{padding-top:24px}.actions a{padding:9px 12px}
+}
