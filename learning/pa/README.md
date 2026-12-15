@@ -1,4 +1,4 @@
-# Exam PA｜Muse 版（SOA 考試英文雙語講義）
+# Exam PA｜Muse 版（SOA 考試英文註解版）
 
 建立：2026-12-14。取代同日移除的舊 `learning/actex-pa/` 研讀稿，內容重新製作，不沿用舊進度。
 
@@ -10,11 +10,11 @@
 
 | 節 | 主題 | Drive 檔名 | bytes |
 |---|---|---|---|
-| 1.1 | Basic Terminology | PA-1-1-SOA-exam-English-semantic-chunks-20261214.html | 240,705 |
-| 1.2 | The Model Building Process | PA-1-2-SOA-exam-English-semantic-chunks-20261214.html | 453,439 |
+| 1.1 | Basic Terminology | PA-1-1-SOA-exam-English-semantic-chunks-20261214.html | 165,316 |
+| 1.2 | The Model Building Process | PA-1-2-SOA-exam-English-semantic-chunks-20261214.html | 283,092 |
 | 1.3 | The Bias-Variance Trade-off | PA-1-3-SOA-exam-English-semantic-chunks-20261214.html | 250,780 |
-| 1.4 | Feature Generation and Selection | PA-1-4-SOA-exam-English-semantic-chunks-20261214.html | 291,489 |
-| 1.5 | Review Problems | PA-1-5-SOA-exam-English-semantic-chunks-20261214.html | 259,962 |
+| 1.4 | Feature Generation and Selection | PA-1-4-SOA-exam-English-semantic-chunks-20261214.html | 211,464 |
+| 1.5 | Review Problems | PA-1-5-SOA-exam-English-semantic-chunks-20261214.html | 213,632 |
 
 權限：資料夾與五檔均 owner-only（shared=false，上傳後讀回確認，大小與本機一致）。
 
@@ -38,3 +38,5 @@
 - 2026-12-15：1.1／1.2／1.3／1.4／1.5 五節稽核修正後重新上站。manifest `20261215-2`（五檔 bytes 更新、File ID／順序／深連結不變，未帶 `?s=` 預設仍為 1.1）；`reader.js` manifest `?v=20261215-2`、`index.html` CSS/JS `?v=20261215-2`。覆寫前 Drive 同層 `_backup` 已備份五檔（檔名含 `20261215-0107_before-audit-fix`，大小／MD5 與舊檔一致）；以 files update 保留原 File ID、名稱、父資料夾與權限，讀回五檔大小／MD5 與本機一致、shared=false、權限僅 owner。GPT 版未動。QA：五檔 HTML parse、EN=ZH、details 預設關閉、外部資源 0、`.en` 均有 `.sent` 切塊、code blocks 存在且無硬編暫存圖路徑、viewport／overflow CSS 靜態檢查；本機無無頭瀏覽器，未做像素量測。狀態仍為 SHELL＋CONTENT，**PRIVATE-E2E 與實機版面待使用者 iPhone Safari 真實 Google OAuth 驗收**，未標 COMPLETE。Rollback：Drive 五檔以 `_backup` 的 `20261215-0107_before-audit-fix` 版覆寫回原 File ID，並 revert 本次 GitHub commit 回復舊 manifest bytes 與 `?v=`。
 
 - 2026-12-15：1.3 改為英文版（正常英文段落、無切塊縮排、無整段中文翻譯，只留重要語塊粗體＋括號簡短繁中註解）；其他節仍舊版雙語切塊。manifest `20261215-3`，File ID／順序／深連結不變，1.3 bytes 更新為 250,780；`reader.js` 與 `index.html` `?v=20261215-3`。覆寫前 Drive 同層 `_backup` 備份舊 1.3（檔名含 `20261215-1200_before-english-only`，大小／MD5 與舊檔一致）；更新後讀回大小／MD5 與本機一致、shared=false、owner-only。GPT 版未動。狀態仍為 SHELL＋CONTENT，**PRIVATE-E2E 與實機版面待 iPhone Safari 真實 Google OAuth 驗收**，未標 COMPLETE。Rollback：以 `_backup` 舊版覆寫回原 File ID，並 revert 本次 GitHub commit。
+
+- 2026-12-15：1.1／1.2／1.4／1.5 亦改為英文註解版（正常英文段落、無切塊縮排、無整段中文翻譯，只留重要語塊粗體＋括號簡短繁中註解）；連同先前已上線的 1.3，**五份皆為英文註解版**。manifest `20261215-4`，File ID／名稱／順序／深連結不變，未帶 `?s=` 預設仍為 1.1，bytes 更新為 1.1 165,316／1.2 283,092／1.3 250,780／1.4 211,464／1.5 213,632；`reader.js` 與 `index.html` `?v=20261215-4`，shell 與學習首頁 Muse 卡同步改標英文註解版。覆寫前 Drive 同層 `_backup` 備份舊 1.1／1.2／1.4／1.5（檔名含 `20261215-1236_before-english-only`，大小／MD5 與舊檔一致）；以 files update 保留原 File ID、名稱、父資料夾與權限，讀回四檔大小／MD5 與本機一致、shared=false、owner-only，1.3 未再修改。GPT 版未動。QA：manifest JSON 解析、順序與 id 唯一、reader.js 語法、`?v=` 一致與本機 mock 深連結 `?s=1.1`／`?s=1.2`／`?s=1.4`／`?s=1.5` 檢查；公開 repo 無講義正文。狀態仍為 SHELL＋CONTENT，**PRIVATE-E2E 與實機版面待 iPhone Safari 真實 Google OAuth 驗收**，未標 COMPLETE。Rollback：以 `_backup` 的 `20261215-1236_before-english-only` 四檔覆寫回原 File ID，並 revert 本次 GitHub commit。

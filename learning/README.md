@@ -346,3 +346,9 @@ GitHub Pages：公開、無教材正文的 index.html 閱讀器
 - 1.3 改為正常英文段落、無切塊縮排、無整段中文翻譯，只留重要語塊註解；其他節仍舊版。manifest `20261215-3`，File ID 與深連結不變，公開 repo 無正文。
 - Drive 覆寫前同層 `_backup` 備份並驗證 MD5；更新後讀回一致、shared=false、owner-only。GPT 版未動。
 - 狀態 SHELL＋CONTENT；PRIVATE-E2E 待 iPhone Safari 驗收，未標 COMPLETE。細節見 [PA Muse 版 README](./pa/README.md)。
+
+## 2026-12-15｜Exam PA Muse 版五節皆改英文註解版（learning/pa/）
+
+- 1.1／1.2／1.4／1.5 改為正常英文段落、無切塊縮排、無整段中文翻譯，只留重要語塊註解；連同先前的 1.3，五份皆為英文註解版。manifest `20261215-4`，File ID 與深連結不變，公開 repo 無正文。
+- Drive 覆寫前同層 `_backup` 備份四檔並驗證 MD5；更新後讀回一致、shared=false、owner-only。GPT 版未動。
+- 狀態 SHELL＋CONTENT；PRIVATE-E2E 待 iPhone Safari 驗收，未標 COMPLETE。細節見 [PA Muse 版 README](./pa/README.md)。
