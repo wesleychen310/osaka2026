@@ -98,13 +98,31 @@ article{padding:12px 18px 20px;margin-bottom:10px;border:0;border-bottom:1px sol
 
 .proofnote{font:16px/1.65 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);border-left:3px solid var(--gold);background:var(--shade);margin:.8em 0;padding:.55em .9em}
 .proofnote span,.proofnote strong:last-child{font-family:Georgia,serif}
-.glyph{display:inline-block;vertical-align:middle;background-image:var(--sheet);background-size:var(--sheet-size);background-repeat:no-repeat;color:transparent;-webkit-text-fill-color:transparent;white-space:nowrap;overflow:hidden;line-height:1;user-select:text;-webkit-user-select:text;background-color:transparent;max-width:none;border-radius:0}
-.glyph::selection{background-color:#66bce988;color:transparent}
-[data-tone=warm] .glyph{mix-blend-mode:multiply}
-[data-tone=dark] .glyph{filter:invert(1);mix-blend-mode:screen}
-mark.glyph{box-shadow:0 0 0 .09em #eeab39;outline-offset:1px}
-#tools #flow,#tools #text,#tools #scan{padding-inline:2px;white-space:nowrap;font-size:14px}
-.text p{line-height:1.65;overflow-x:auto;overflow-y:hidden;padding-bottom:.12em}
+
+#pages{max-width:920px}
+.article-top>div{flex:1;white-space:nowrap}
+.article-top button{color:var(--accent)}
+.text{font:var(--font)/1.72 Georgia,"Iowan Old Style","Times New Roman",serif;letter-spacing:.003em;word-break:normal;user-select:text;-webkit-user-select:text}
+.text p{margin:0 0 1em}
+.text p[lang=en],.text[lang=en]{hyphens:manual}
+.text h2{font-size:1.42em;margin:1.2em 0 .8em;line-height:1.26;font-weight:600;color:var(--ink);text-wrap:balance}
+.text h2:first-child{margin-top:.2em}.text h2:first-child:has(+h2){font:650 .8em/1.45 system-ui,sans-serif;color:var(--accent);letter-spacing:.09em;text-transform:uppercase;margin-bottom:.35em}
+.text h2+h2{margin-top:.18em;font-size:1.68em}
+.text h3{font:650 .88em/1.55 -apple-system,system-ui,sans-serif;margin:1.42em 0 .62em;color:var(--accent);letter-spacing:.014em}
+.text h3:first-child{margin-top:.2em}
+.text .special{border-left:3px solid var(--accent);padding:.15em 0 .15em 1em;margin:1.1em 0}
+.text .li{padding-left:1.05em;text-indent:-1.05em;margin-bottom:.8em}
+.text .li strong,.text .special strong{color:var(--accent)}
+.text .ex{background:var(--shade);padding:.8em 1em;border-radius:8px}
+.text .foot{font-size:.87em;line-height:1.58;border-top:1px solid var(--line);padding-top:.85em;color:var(--muted)}
+.text .cap,.text .diagram{font-size:.9em;line-height:1.5;color:var(--muted);margin:.4em 0 1.7em}
+.text .formula{font-family:"Cambria Math",STIXGeneral,Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;padding:.55em .2em;line-height:1.68;font-variant-numeric:tabular-nums}
+.text pre{background:var(--bg);font:.8em/1.64 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;white-space:pre;-webkit-overflow-scrolling:touch;tab-size:4;border:1px solid var(--line);padding:1em;border-radius:8px;margin:.9em 0 1.25em}
+.text pre code{font:inherit}.text .table{margin-bottom:.18em}
+.text .tableImage{margin-bottom:1em;border:0}.tableImage summary{font-family:system-ui,sans-serif;color:var(--accent)}
+.text .entry{border-bottom:1px solid var(--line);padding:.3em;margin:0}.text .contentsLink{font-size:.95em;border-bottom:1px solid var(--line)}
+.text .empty{text-align:center;padding:12vh 0}
+@media(max-width:480px){.article-top{gap:4px}.article-top button{padding-inline:4px;font-size:13px}.article-top b{font-size:16px;margin-right:6px}.text h2+h2{font-size:1.45em}}
 </style>
 </head>
 <body>
@@ -124,16 +142,16 @@ mark.glyph{box-shadow:0 0 0 .09em #eeab39;outline-offset:1px}
 <div class="cover" aria-hidden="true"><span>ACTEX<br>STUDY MANUAL</span><b>PA</b><span>14TH EDITION</span></div>
 <div><p class="eyebrow">PRIVATE LIBRARY　/　14TH EDITION</p><h1>Study Manual for Exam PA</h1>
 <p>Ambrose Lo</p>
-<p class="muted">英文原書　·　全 8 章與附錄 A、R<br>可調字級、放大圖表，並在這台裝置續讀。<br>原字重排保留書中文字、公式與圖表的原貌。</p>
+<p class="muted">英文原書　·　全 8 章與附錄 A、R<br>可調字級、放大圖表，並在這台裝置續讀。<br>英文全文可選取、複製與搜尋，點圖即可放大。</p>
 <button id="login" class="primary">Google 登入閱讀</button> <button id="pick">切換帳號</button></div></div>
 <div id="gateStatus" role="status">請使用存有原書的 Google 帳號登入。</div></div></section>
 <div id="pages" hidden></div><div id="bottom" hidden></div>
 </main>
 <section id="tools" hidden><div class="row"><strong>閱讀設定</strong><button id="done" style="flex:none">完成</button></div>
-<div class="row"><button id="flow">原字重排</button><button id="text">網頁文字</button><button id="scan">原版書頁</button></div>
+<div class="row"><button id="text">數位文字</button><button id="scan">原頁對照</button></div>
 <div class="row"><button id="less">A−</button><span id="size"></span><button id="more">A＋</button></div>
 <div class="row"><button id="plain">白紙</button><button id="warm">米色</button><button id="dark">夜間</button></div>
-<p class="muted">「原字重排」依螢幕寬度排列原書字形。「網頁文字」使用兩次辨識比對後的文字，其餘保留原字。複製時，未轉成文字的字形以 […] 標記。輕點圖表可放大。</p>
+<p class="muted">長按文字即可選取。程式碼與寬表格可左右滑動。點「對照原頁」查看原書排版。</p>
 <p><a href="../">← 私人學習</a>　<button id="switch">切換帳號</button></p></section>
 <div id="toast" role="status" hidden></div>
 </div>
@@ -150,9 +168,10 @@ const TOC="-31|封面與前言|Front Matter\n-23 Contents\n-17 Preface\n-16 P.1 
 const DIR="1M5yfa_090y86YMfvRG2ajrZhuqG5qpIn", KEY="pa.read.14.v1", AUTH="hanami-kyoto-google-token-v3"
 const $=id=>document.getElementById(id), make=(tag,cls='',txt='')=>{let el=document.createElement(tag);el.className=cls;el.textContent=txt;return el}
 const min=-31,max=1082,valid=n=>Number.isInteger(n)&&n>=min&&n<=max
-let proof={},prefs={}
+let book=null,prefs={}
 try{prefs=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-let {marks=[],tone='plain',font=20,scale=1,mode='flow',pos=0}=prefs
+let {marks=[],tone='plain',font=20,scale=1,pos=0}=prefs
+let mode='text'
 const start=Number(new URLSearchParams(location.search).get('p')||location.hash.slice(1).replace(/^p/,'')||(prefs.page??3))
 let page=valid(start)?start:3,access='',expires=0,client,links={},version=0,account=0,cache=new Map(),index=null,hit='',busy=false,paused=false,delay,notice
 if(location.search||location.hash)pos=0
@@ -219,12 +238,12 @@ function status(){
 function style(){
  document.documentElement.dataset.tone=tone
  document.documentElement.style.setProperty('--font',font+'px')
- for(let id of ['plain','warm','dark','flow','text','scan'])pressed($(id),id===tone||id===mode)
+ for(let id of ['plain','warm','dark','text','scan'])pressed($(id),id===tone||id===mode)
  $('size').textContent=mode!=='scan'?font+' px':Math.round(scale*100)+'%'
  for(let el of pages.querySelectorAll('.figure>div'))el.style.width=(mode==='scan'?scale:Math.max(1,font/22))*100+'%'
 }
 function lock(msg){
- access='';account++;version++;links={};proof={};cache.clear();index=null;busy=false;paused=false
+ access='';account++;version++;links={};book=null;cache.clear();index=null;busy=false;paused=false
  releasePages();pages.replaceChildren();$('results').replaceChildren();$('message').textContent='';$('query').value='';hit=''
  $('pages').hidden=$('bottom').hidden=$('tools').hidden=true;closeZoom()
  $('gate').hidden=false;$('login').disabled=false;$('gateStatus').textContent=msg;reader.scrollTop=0
@@ -272,10 +291,11 @@ async function openBook(token,until){
    files.push(...d.files);token=d.nextPageToken
   }while(token)
   links=Object.fromEntries(files.map(f=>[f.name,f.id]))
-  if(!links['v00.json']||!links['proof.json'])throw Error('找不到原書，請切換至存有教材的 Google 帳號。')
-  const corrections=await getFile('proof.json')
+  if(!links['reader.json'])throw Error('找不到原書，請切換至存有教材的 Google 帳號。')
+  const digital=await getFile('reader.json')
   if(a!==account)return
-  proof=corrections;go(page,pos,false)
+  if(digital.pages?.length!==1114)throw Error('未完整載入全書，請重新登入。')
+  book=digital;index=book.pages.map(plainPage);go(page,pos,false)
  }catch(e){if(a===account)lock(e.message||'載入失敗，請重新登入。')}
 }
 function getFile(name){
@@ -283,25 +303,33 @@ function getFile(name){
  if(!id)throw Error('找不到原書檔案，請重新登入。')
  return drive('/'+encodeURIComponent(id)+'?alt=media')
 }
-async function read(n){
- let i=Math.floor((n+31)/10)
- if(!cache.has(i)){
-  let obj=getFile('v'+String(i).padStart(2,'0')+'.json')
-  cache.set(i,obj)
+function plainPage(parts){
+ return parts.filter(z=>z[0]!=='img').map(z=>z[0]==='link'?z[1]+'  '+label(z[2]):z[1]).join('\n\n')
+}
+function cached(name){
+ if(!cache.has(name)){
+  let pending=getFile(name)
+  cache.set(name,pending)
   if(cache.size>3)cache.delete(cache.keys().next().value)
-  obj.catch(()=>{if(cache.get(i)===obj)cache.delete(i)})
+  pending.catch(()=>{if(cache.get(name)===pending)cache.delete(name)})
  }
- let p=(await cache.get(i))[(n+31)%10]
- if(p[0]!==n)throw Error('原書頁碼不符，請重試。')
- if(proof[n]&&!p.corrected){
-  let fixes=proof[n].fixes
-  for(let row of p[3])if(row.length===5)for(let token of row[3]){
-   let fix=fixes[row[0]+'.'+token[0]]
-   if(fix){token[2]=fix[0];token[3]=fix[1]}
-  }
-  p.corrected=true
+ return cache.get(name)
+}
+async function read(n){
+ const parts=book.pages[n+31]
+ if(mode==='scan'){
+  const pack=await cached('v'+String(Math.floor((n+31)/10)).padStart(2,'0')+'.json')
+  const scan=pack[(n+31)%10]
+  if(scan[0]!==n)throw Error('頁碼不符')
+  return [n,parts,{},scan]
  }
- return p
+ const imgs=parts.filter(z=>['img','diagram','table'].includes(z[0])).map(z=>z[z.length-1])
+ let graphics={}
+ for(const file of new Set(imgs.map(v=>book.images[v[0]]))){
+  let images=await cached(file)
+  for(let [i,id] of imgs)if(images[id])graphics[id]=images[id]
+ }
+ return [n,parts,graphics,null]
 }
 function highlight(el,t,q){
  if(!q){el.textContent=t;return}
@@ -333,65 +361,75 @@ function figure(src,W,H,r,full,n){
  return outer
 }
 function release(a){
- if(a?._src){URL.revokeObjectURL(a._src);a._src=null}
+ for(let src of a?._urls||[])URL.revokeObjectURL(src)
+ if(a)a._urls=[]
 }
 function releasePages(){for(let a of pages.children)release(a)}
-let preferred=mode==='text'?'text':'flow'
-function render([n,w,h,parts,data]){
- const src=URL.createObjectURL(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))],{type:'image/webp'}))
+function render([n,parts,graphics,scan]){
  const a=make('article'),top=make('div','row article-top'),cap=make('div'),body=make('div','text')
- a._src=src;a.dataset.n=n;a.style.setProperty('--sheet','url("'+src+'")')
+ a.dataset.n=n;a._urls=[];body.lang='en'
+ function imageUrl(data){
+  let url=URL.createObjectURL(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))],{type:'image/webp'}))
+  a._urls.push(url);return url
+ }
  cap.append(make('b','',label(n)),(n<=604?'上冊 PDF '+(n+32):'下冊 PDF '+(n-604)))
- let change=make('button','',mode==='scan'?(preferred==='flow'?'原字重排':'網頁文字'):'對照原頁')
- change.onclick=()=>setMode(mode==='scan'?preferred:'scan',n)
- top.append(cap,change);a.append(top,body)
- if(proof[n]?.note){
-  let [literal,fixed]=proof[n].note,box=make('div','proofnote')
-  box.append(make('strong','','校對註記　'),make('span','',literal),' 應讀作 ',make('strong','',fixed),'。')
-  body.append(box)
- }
- if(mode==='scan'||(parts.length===1&&parts[0].length===4)){
-  a.classList.add('original');body.append(figure(src,w,h,[0,0,w,h],true,n));return a
- }
- const unit=w*11.5/610
- const em=v=>v/unit+'em'
- body.style.setProperty('--sheet-size',em(w)+' '+em(h))
- let p=null,words=[]
- function paragraph(){
-  if(!words.length)return
-  const txt=words.map(r=>r[0][2]||'□').join(' ').toLowerCase(),term=hit.toLowerCase()
-  let match=term?txt.indexOf(term):-1,i=0
-  p=make('p');p.lang='en'
-  for(let [[x,ww,alt,ok],y,hh] of words){
-   if(i)p.append(' ')
-   let end=i+(alt||'□').length
-   while(match>=0&&i>=match+term.length)match=txt.indexOf(term,match+term.length)
-   const marked=match>=0&&match<end
-   if(mode==='text'&&ok===1&&alt)p.append(marked?make('mark','',alt):alt)
-   else{
-    const copy=ok||['¹Such','¹¹In','flexible¹¹','²In','R²','100,000.²','•','analytics?'].includes(alt)
-    let tile=make(marked?'mark':'span','glyph',copy?alt:'[…]')
-    if(!copy){tile.setAttribute('role','img');tile.setAttribute('aria-label','原書字形')}
-    tile.style.width=em(ww);tile.style.height=em(hh)
-    tile.style.backgroundPosition=em(-x)+' '+em(-y)
-    p.append(tile)
-   }
-   i=end+1
+ let change=make('button','',scan?'返回文字':'對照原頁')
+ change.onclick=()=>setMode(scan?'text':'scan',n)
+ top.append(cap)
+ if(!scan&&parts.length){
+  let copy=make('button','copy','複製本頁')
+  copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(plainPage(parts));note('已複製本頁文字')}
+   catch{const selection=window.getSelection(),range=document.createRange();range.selectNodeContents(body);selection.removeAllRanges();selection.addRange(range);note('已選取本頁，請按「複製」。')}
   }
-  body.append(p);words=[]
+  top.append(copy)
  }
- for(let r of parts){
-  if(r.length===4){
-   paragraph();body.append(figure(src,w,h,r,false,n));continue
+ top.append(change);a.append(top,body)
+ if(scan){
+  a.classList.add('original')
+  const [,w,h,,data]=scan
+  body.append(figure(imageUrl(data),w,h,[0,0,w,h],true,n));return a
+ }
+ if(!parts.length){body.append(make('p','muted empty','原書空白頁'));return a}
+ if(book.notes[n]){
+  let [literal,fixed]=book.notes[n],box=make('div','proofnote')
+  box.lang='zh-Hant';box.append(make('strong','','校對註記　'),'原書「'+literal+'」已校正為 ',make('strong','',fixed),'。')
+  top.after?top.after(box):body.append(box)
+ }
+ function picture(meta){
+  let [i,id,w,h]=meta
+  const src=imageUrl(graphics[id])
+  let fig=figure(src,w,h,[0,0,w,h],true,n)
+  fig.style.maxWidth=Math.round(w*(n<=604?1.36:.94))+'px'
+  fig.style.marginInline='auto'
+  return fig
+ }
+ for(let [kind,txt,aux] of parts){
+  if(kind==='img'){body.append(picture(txt));continue}
+  if(kind==='link'){
+   let b=make('button','navrow contentsLink'),name=make('span')
+   highlight(name,txt,hit);b.append(name,make('small','',label(aux)));b.onclick=()=>go(aux)
+   body.append(b);continue
   }
-  let [y,hh,br,tokens]=r
-  if(br)paragraph()
-  for(let token of tokens)words.push([token,y,hh])
+  if(kind==='diagram')body.append(picture(aux))
+  const tag=({h:'h2',s:'h3',code:'pre',table:'pre',ex:'p',foot:'p',formula:'p',cap:'p'})[kind]||'p'
+  let node=make(tag,kind)
+  if(kind==='code'||kind==='table'){
+   let code=make('code')
+   highlight(code,txt,hit);node.append(code);node.setAttribute('tabindex','0')
+  }else{
+   let lead=txt.match(/^(?:Example\.|Solution\.|Ambrose’s comments[.:]|What is predictive analytics\?|(?:• |▸ )?[^:，.!?]{2,51}:|Exercise [0-9.]+ |Step \d+\. |(?:Motivating examples|Classification of variables|Goodness of fit vs\. prediction accuracy|Model evaluation)\.)\s*/)
+   if(lead&&!hit&&!['h','s','formula','cap'].includes(kind))node.append(make('strong','',lead[0]),txt.slice(lead[0].length))
+   else highlight(node,txt,hit)
+  }
+  body.append(node)
+  if(kind==='table'){
+   const det=make('details','tableImage');det.append(make('summary','','查看原表'),picture(aux));body.append(det)
+  }
  }
- paragraph()
- if(!body.childElementCount)body.append(figure(src,w,h,[0,0,w,h],true,n))
  return a
 }
+
 function visible(){
  let arts=[...pages.children]
  if(!arts.length)return
@@ -444,7 +482,7 @@ async function go(n,offset=0,close=true,q=''){
  $('tools').hidden=true
  if(page!==n||!offset){page=n;pos=offset}
  status()
- if(!access||!links['v00.json']){
+ if(!access||!book){
   if(!access)$('gateStatus').textContent='登入後前往 '+title(n)+'（'+label(n)+'）。';return
  }
  let v=++version;busy=true;paused=false;hit=q
@@ -470,7 +508,6 @@ async function go(n,offset=0,close=true,q=''){
  }finally{clearTimeout(loading);if(v===version||!access)$('login').disabled=false}
 }
 function setMode(id,n=page){
- if(id!=='scan')preferred=id
  mode=id;style();save()
  if(!pages.hidden)go(n,n===page?pos:0)
 }
@@ -491,21 +528,21 @@ async function find(e){
  if(!q)return
  t.textContent='正在搜尋全書…'
  try{
-  let data=index||await getFile('search.json')
+  let data=index;if(!data){t.textContent='請等候全書載入。';return}
   if(a!==account||s!==searchVersion)return
   index=data
   let matches=[],term=q.toLowerCase()
   for(let i=0;i<data.length;i++){
-   let txt=data[i]+'\n'+(proof[i-31]?.note?.[1]||''),k=txt.toLowerCase().indexOf(term)
-   if(k!==-1)matches.push({n:i-31,txt:title(i-31)})
+   let txt=data[i],k=txt.toLowerCase().indexOf(term)
+   if(k!==-1)matches.push({n:i-31,txt:txt.slice(Math.max(0,k-35),k+q.length+54)})
   }
-  t.textContent='符合 '+matches.length+' 頁 · 依掃描辨識文字搜尋'
+  t.textContent='符合 '+matches.length+' 頁 · 全文搜尋'
   let j=0
   function batch(){
    let count=Math.min(matches.length,j+40)
    while(j<count){
     let {n,txt}=matches[j++],b=make('button','navrow'),part=make('span')
-    highlight(part,txt,q);b.append(make('b','',label(n)+' · '+group(n).c),part);b.onclick=()=>go(n,0,true,q);results.append(b)
+    highlight(part,txt,q);b.append(make('b','',label(n)+' · '+group(n).c),part);b.onclick=()=>{mode='text';style();return go(n,0,true,q)};results.append(b)
    }
    if(j<matches.length){let more=make('button','','更多結果');more.onclick=()=>{more.remove();batch()};results.append(more)}
   }
@@ -525,7 +562,7 @@ $('search').onclick=()=>tab(1)
 $('settings').onclick=()=>{if(slim.matches)closeMenu();$('tools').hidden=!$('tools').hidden}
 $('done').onclick=()=>$('tools').hidden=true
 for(let id of ['dark','warm','plain'])$(id).onclick=()=>{tone=id;style();save()}
-for(let id of ['flow','text','scan'])$(id).onclick=()=>setMode(id)
+for(let id of ['text','scan'])$(id).onclick=()=>setMode(id)
 $('less').onclick=()=>step(-1);$('more').onclick=()=>step(1)
 $('prev').onclick=()=>go(page-1);$('next').onclick=()=>go(page+1)
 $('num').onfocus=()=>$('num').select()
